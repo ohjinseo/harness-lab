@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"example-a"}
+{"type":"item.completed","item":{"type":"command_execution","command":"cat Settings.ts","exit_code":0}}
+{"type":"item.completed","item":{"type":"command_execution","command":"npm run test:unit","exit_code":0}}
+{"type":"item.completed","item":{"type":"command_execution","command":"npm run regression","exit_code":0}}
+{"type":"turn.completed","usage":{"input_tokens":8000,"cached_input_tokens":2000,"output_tokens":2000}}

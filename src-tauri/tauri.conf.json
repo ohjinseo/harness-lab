@@ -1,0 +1,30 @@
+{
+  "productName": "Harness Lab",
+  "version": "0.1.0",
+  "identifier": "dev.ohjinseo.harnesslab",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Harness Lab",
+        "width": 1240,
+        "height": 820,
+        "minWidth": 680,
+        "minHeight": 550
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "icon": ["icons/icon.icns", "icons/icon.png"]
+  }
+}
