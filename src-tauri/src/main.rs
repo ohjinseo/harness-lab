@@ -1,14 +1,35 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+mod report;
 mod trace;
 use tauri_plugin_dialog::DialogExt;
 
 #[tauri::command]
 async fn import_log(app: tauri::AppHandle) -> Result<Option<trace::Run>, String> {
+    pick(
+        app,
+        "Codex JSONL",
+        &["jsonl", "ndjson", "json"],
+        trace::parse,
+    )
+    .await
+}
+
+#[tauri::command]
+async fn import_report(app: tauri::AppHandle) -> Result<Option<report::Report>, String> {
+    pick(app, "JUnit XML", &["xml"], report::parse).await
+}
+
+async fn pick<T: Send + 'static>(
+    app: tauri::AppHandle,
+    label: &'static str,
+    extensions: &'static [&'static str],
+    parse: fn(std::fs::File, String) -> Result<T, String>,
+) -> Result<Option<T>, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let Some(selected) = app
             .dialog()
             .file()
-            .add_filter("Codex JSONL", &["jsonl", "ndjson", "json"])
+            .add_filter(label, extensions)
             .blocking_pick_file()
         else {
             return Ok(None);
@@ -25,7 +46,7 @@ async fn import_log(app: tauri::AppHandle) -> Result<Option<trace::Run>, String>
             .unwrap_or_default()
             .to_string_lossy()
             .to_string();
-        trace::parse(file, name).map(Some)
+        parse(file, name).map(Some)
     })
     .await
     .map_err(|_| "파일 처리 작업이 중단됐습니다.".to_owned())?
@@ -33,7 +54,7 @@ async fn import_log(app: tauri::AppHandle) -> Result<Option<trace::Run>, String>
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![import_log])
+        .invoke_handler(tauri::generate_handler![import_log, import_report])
         .run(tauri::generate_context!())
         .expect("Failed to start Harness Lab");
 }

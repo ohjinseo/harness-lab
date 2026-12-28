@@ -22,6 +22,11 @@ import {
   sample,
   align,
   demoChecks,
+  compareTests,
+  describe,
+  failed,
+  regression,
+  type Report,
   differs,
   type Run,
   type Pair,
@@ -42,11 +47,19 @@ function status(x?: Call) {
         ? "OK"
         : "오류 " + x.exit;
 }
-function Detail({ row, go }: { row: Row; go: () => void }) {
+function Detail({
+  row,
+  go,
+  reports,
+}: {
+  row: Row;
+  go: () => void;
+  reports?: Pair["reports"];
+}) {
   const check = row.check;
   const value = (e?: Call) =>
     e ? "L" + e.line + " · " + status(e) + "\n" + e.label : "실행 기록 없음";
-  const failed = check && !check[1];
+  const demoFailure = !reports && regression(row);
   return (
     <section className="panel inspect" aria-live="polite">
       <div className="tools">
@@ -60,22 +73,22 @@ function Detail({ row, go }: { row: Row; go: () => void }) {
       <div className="evidence">
         <p>
           {check
-            ? failed
+            ? demoFailure
               ? "설정 취소 후 다시 열었을 때 변경값이 남았습니다."
-              : "기대값과 일치합니다."
+              : describe(row)
             : (row.a || row.b)?.kind}
         </p>
         <div className="mini">
-          {(["a", "b"] as const).map((k) => (
-            <div key={k} className={k === "b" && failed ? "red" : ""}>
+          {(["a", "b"] as const).map((k, i) => (
+            <div key={k} className={check && failed(check[i]) ? "red" : ""}>
               <b>{k.toUpperCase()}</b>
               <code>
                 {check
-                  ? failed
+                  ? demoFailure
                     ? k === "a"
                       ? "light"
                       : "dark"
-                    : "통과"
+                    : [reports?.[i].name, check[i]].filter(Boolean).join(" · ")
                   : value(row[k])}
               </code>
             </div>
@@ -103,11 +116,24 @@ function App() {
     [busy, setBusy] = useState(false);
   const modal = useRef<HTMLDialogElement>(null);
   const calls = useMemo(() => align(a.events, b.events), [a, b]);
+  const [reports, setReports] = useState<(Report | null)[]>([null, null]);
+  const attaching = dialog === "reports";
+  const checks = useMemo(
+    () =>
+      pair.sample
+        ? demoChecks
+        : pair.reports
+          ? compareTests(...pair.reports)
+          : [],
+    [pair],
+  );
+  const regressions = checks.filter(regression).length;
+  const incomplete = checks.filter((r) =>
+    r.check?.some((v) => v === "—" || v === "SKIP"),
+  ).length;
   const rows =
     tab === 0
-      ? pair.sample
-        ? demoChecks
-        : []
+      ? checks
       : tab === 1
         ? diff
           ? calls.filter(differs)
@@ -123,18 +149,20 @@ function App() {
     );
   function navigate(n: number) {
     setTab(n);
-    select(n === 0 ? 4 : 0);
+    select(n === 0 ? Math.max(0, checks.findIndex(regression)) : 0);
     setDiff(false);
   }
   function choose(i: number) {
     setId(i);
     navigate(pairs[i]?.sample ? 0 : 1);
+    if (pairs[i]?.sample) select(4);
     setDialog("");
     if (innerWidth <= 680) setSidebar(false);
   }
   function open(mode: string) {
     setError("");
     setDraft([null, null]);
+    setReports(pair.reports ?? [null, null]);
     query("");
     setCursor(0);
     setDialog(mode);
@@ -178,6 +206,12 @@ function App() {
     try {
       if (!isTauri())
         throw new Error("파일을 열려면 데스크톱 앱으로 실행하세요.");
+      if (attaching) {
+        const report = await invoke<Report | null>("import_report");
+        if (report)
+          setReports((old) => old.map((r, j) => (i === j ? report : r)));
+        return;
+      }
       const x = await invoke<Run | null>("import_log");
       if (x) setDraft((old) => old.map((r, j) => (i === j ? x : r)));
     } catch (e) {
@@ -187,6 +221,16 @@ function App() {
     }
   }
   function save() {
+    if (attaching) {
+      const [left, right] = reports;
+      if (!left || !right) return;
+      setPairs(
+        pairs.map((p, i) => (i === id ? { ...p, reports: [left, right] } : p)),
+      );
+      select(Math.max(0, compareTests(left, right).findIndex(regression)));
+      setDialog("");
+      return;
+    }
     const [left, right] = draft;
     if (!left || !right) return;
     setPairs([
@@ -261,12 +305,16 @@ function App() {
             </div>
             <div className="title">
               <h1 title={pair.title}>{pair.title}</h1>
-              {pair.sample && <span className="red status">회귀 1건</span>}
+              {regressions > 0 && (
+                <span className="red status">회귀 {regressions}건</span>
+              )}
             </div>
             <div className="meta">
               {pair.sample
                 ? "합성 데이터 · 설정 취소 동작"
-                : "사용자가 선택한 기록 · 독립 채점 없음"}
+                : pair.reports
+                  ? `JUnit · 회귀 ${regressions}건 · 비교 불가 ${incomplete}건`
+                  : "사용자가 선택한 기록 · 검사 보고서 없음"}
             </div>
           </div>
           {(a.failed || b.failed || a.warnings + b.warnings > 0) && (
@@ -283,7 +331,9 @@ function App() {
                 onClick={() => navigate(i)}
               >
                 {t}
-                {i === 0 && pair.sample && <span className="count">5</span>}
+                {i === 0 && checks.length > 0 && (
+                  <span className="count">{checks.length}</span>
+                )}
               </button>
             ))}
           </div>
@@ -296,6 +346,14 @@ function App() {
                 <span className="key b" title={b.name}>
                   B · {b.name}
                 </span>
+                {tab === 0 && !pair.sample && (
+                  <button
+                    className="action end"
+                    onClick={() => open("reports")}
+                  >
+                    {pair.reports ? "보고서 변경" : "JUnit 연결"}
+                  </button>
+                )}
                 {tab === 1 && (
                   <button
                     id="only"
@@ -328,7 +386,7 @@ function App() {
               ) : (
                 <>
                   <div className="tr axis test">
-                    <span>{tab ? "도구 호출" : "독립 검사"}</span>
+                    <span>{tab ? "도구 호출" : "테스트"}</span>
                     <span>기준 A</span>
                     <span>후보 B</span>
                   </div>
@@ -342,10 +400,12 @@ function App() {
                     >
                       <span>
                         {row.check ? (
-                          row.check[1] ? (
+                          row.check[1] === "PASS" ? (
                             <Check />
-                          ) : (
+                          ) : failed(row.check[1]) ? (
                             <CircleX className="red" />
+                          ) : (
+                            <span>–</span>
                           )
                         ) : (
                           <Terminal />
@@ -357,19 +417,17 @@ function App() {
                           key={k}
                           className={
                             row.check
-                              ? row.check[j]
+                              ? row.check[j] === "PASS"
                                 ? "green"
-                                : "red"
+                                : failed(row.check[j])
+                                  ? "red"
+                                  : ""
                               : row[k]?.exit
                                 ? "red"
                                 : ""
                           }
                         >
-                          {row.check
-                            ? row.check[j]
-                              ? "PASS"
-                              : "FAIL"
-                            : status(row[k])}
+                          {row.check ? row.check[j] : status(row[k])}
                         </span>
                       ))}
                     </button>
@@ -378,7 +436,7 @@ function App() {
                     <div className="task">
                       {tab
                         ? "표시할 호출이 없습니다."
-                        : "독립 검사 결과가 없습니다. 명령 종료만으로 구현 성공을 판정하지 않습니다."}
+                        : "JUnit 연결에서 두 실행의 테스트 보고서를 선택하세요."}
                     </div>
                   )}
                 </>
@@ -387,9 +445,10 @@ function App() {
             {rows[selected] ? (
               <Detail
                 row={rows[selected]}
+                reports={pair.reports}
                 go={() => {
                   navigate(1);
-                  select(Math.max(0, calls.length - 1));
+                  if (pair.sample) select(Math.max(0, calls.length - 1));
                 }}
               />
             ) : (
@@ -428,24 +487,35 @@ function App() {
           오프라인<span className="end">↑ ↓ 항목 이동</span>
         </footer>
       </main>
-      <dialog ref={modal} onCancel={() => setDialog("")}>
+      <dialog
+        ref={modal}
+        onCancel={(e) => (busy ? e.preventDefault() : setDialog(""))}
+      >
         <div className="dialoghead row">
-          <h2>{dialog === "new" ? "두 실행 비교" : "비교 검색"}</h2>
+          <h2>
+            {attaching
+              ? "JUnit 보고서 연결"
+              : dialog === "new"
+                ? "두 실행 비교"
+                : "비교 검색"}
+          </h2>
           <button
             aria-label="닫기"
+            disabled={busy}
             className="end"
             onClick={() => setDialog("")}
           >
             <X />
           </button>
         </div>
-        {dialog === "new" ? (
+        {dialog === "new" || attaching ? (
           <div className="form">
             <p className="sub">
-              Codex exec --json 형식의 파일을 선택하세요. 명령에 민감한 정보가
-              포함될 수 있습니다.
+              {attaching
+                ? "각 로그와 같은 실행에서 생성된 JUnit XML을 선택하세요. 앱은 보고서의 출처를 검증하지 않습니다."
+                : "Codex exec --json 형식의 파일을 선택하세요. 명령에 민감한 정보가 포함될 수 있습니다."}
             </p>
-            {draft.map((x, i) => (
+            {(attaching ? reports : draft).map((x, i) => (
               <button
                 key={i}
                 disabled={busy}
@@ -454,11 +524,20 @@ function App() {
               >
                 <FileText />
                 <span>
-                  {i ? "B 후보" : "A 기준"} · {x?.name || "파일 선택"}
+                  {i ? "B 후보" : "A 기준"}
+                  {attaching ? " (" + (i ? b : a).name + ")" : ""} ·{" "}
+                  {x?.name || "파일 선택"}
                 </span>
               </button>
             ))}
-            <button onClick={() => setDraft([...draft].reverse())}>
+            <button
+              disabled={busy}
+              onClick={() =>
+                attaching
+                  ? setReports([...reports].reverse())
+                  : setDraft([...draft].reverse())
+              }
+            >
               <ArrowLeftRight />
               기준과 후보 교체
             </button>
@@ -467,10 +546,10 @@ function App() {
             </p>
             <button
               className="primary end"
-              disabled={busy || draft.some((x) => !x)}
+              disabled={busy || (attaching ? reports : draft).some((x) => !x)}
               onClick={save}
             >
-              비교 열기
+              {attaching ? "보고서 적용" : "비교 열기"}
             </button>
           </div>
         ) : (

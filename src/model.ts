@@ -12,12 +12,26 @@ export type Run = {
   warnings: number;
   failed: boolean;
 };
-export type Pair = { title: string; a: Run; b: Run; sample?: boolean };
+type Verdict = "PASS" | "FAIL" | "ERROR" | "SKIP" | "—";
+type TestCase = {
+  suite: string;
+  class: string;
+  name: string;
+  status: Exclude<Verdict, "—">;
+};
+export type Report = { name: string; cases: TestCase[] };
+export type Pair = {
+  title: string;
+  a: Run;
+  b: Run;
+  sample?: boolean;
+  reports?: [Report, Report];
+};
 export type Row = {
   name: string;
   a?: Call;
   b?: Call;
-  check?: [boolean, boolean];
+  check?: [Verdict, Verdict];
 };
 function example(name: string, commands: string[], tokens: number): Run {
   return {
@@ -47,7 +61,7 @@ export const demoChecks: Row[] = [
   "기본값 표시",
   "저장 후 재실행",
   "취소 후 재실행",
-].map((name, i) => ({ name, check: [true, i !== 4] }));
+].map((name, i) => ({ name, check: ["PASS", i === 4 ? "FAIL" : "PASS"] }));
 
 // Pair by occurrence, keeping both original line numbers. Reordered calls remain visible.
 export function align(a: Call[], b: Call[]): Row[] {
@@ -71,4 +85,40 @@ export function align(a: Call[], b: Call[]): Row[] {
 }
 export function differs(row: Row) {
   return !row.a || !row.b || row.a.exit !== row.b.exit;
+}
+
+export function compareTests(a: Report, b: Report): Row[] {
+  const rows = new Map<string, Row>();
+  [a, b].forEach((report, i) => {
+    for (const test of report.cases) {
+      const parts = [test.suite, test.class, test.name];
+      const key = JSON.stringify(parts);
+      const row: Row = rows.get(key) ?? {
+        name: parts.filter(Boolean).join(" › "),
+        check: ["—", "—"],
+      };
+      row.check![i] = test.status;
+      rows.set(key, row);
+    }
+  });
+  return [...rows.values()];
+}
+
+export function failed(status: string) {
+  return status === "FAIL" || status === "ERROR";
+}
+export function regression({ check }: Row) {
+  return check?.[0] === "PASS" && failed(check[1]);
+}
+export function describe({ check }: Row) {
+  if (!check) return "";
+  const [a, b] = check;
+  if (a === "—") return "후보 보고서에만 있는 테스트입니다.";
+  if (b === "—") return "후보 보고서에 결과가 없습니다.";
+  if (check.includes("SKIP")) return "건너뛴 테스트가 있어 판정을 보류합니다.";
+  if (a === "PASS" && failed(b))
+    return "기준에서 통과한 테스트가 후보에서 실패했습니다.";
+  if (failed(a) && b === "PASS")
+    return "기준에서 실패한 테스트가 후보에서 통과했습니다.";
+  return failed(b) ? "양쪽 모두 실패했습니다." : "양쪽 모두 통과했습니다.";
 }

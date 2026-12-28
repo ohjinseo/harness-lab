@@ -1,0 +1,5 @@
+<testsuite name="Settings" tests="3" failures="0">
+  <testcase name="값 저장"/>
+  <testcase name="취소 후 재실행"/>
+  <testcase name="기본값 표시"/>
+</testsuite>

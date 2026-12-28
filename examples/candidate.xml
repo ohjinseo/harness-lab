@@ -1,0 +1,4 @@
+<testsuite name="Settings" tests="2" failures="1">
+  <testcase name="취소 후 재실행"><failure message="Expected light, received dark"/></testcase>
+  <testcase name="값 저장"/>
+</testsuite>

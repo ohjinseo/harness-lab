@@ -18,3 +18,38 @@ test("different kinds with the same label stay separate", () => {
   const e = sample.a.events[0];
   assert.equal(align([e], [{ ...e, kind: "file_change" }]).length, 2);
 });
+
+import { compareTests, regression, describe } from "../src/model.ts";
+const report = (...cases) => ({
+  name: "report.xml",
+  cases: cases.map(([name, status, suite = "s"]) => ({
+    name,
+    status,
+    suite,
+    class: "test",
+  })),
+});
+test("only PASS to FAIL or ERROR counts as regression regardless of order", () => {
+  const rows = compareTests(
+    report(["x", "PASS"], ["y", "PASS"], ["z", "FAIL"]),
+    report(["z", "FAIL"], ["y", "ERROR"], ["x", "FAIL"]),
+  );
+  assert.deepEqual(rows.map(regression), [true, true, false]);
+  assert.deepEqual(rows[1].check, ["PASS", "ERROR"]);
+});
+test("missing, skipped and different suites stay ungraded", () => {
+  const rows = compareTests(
+    report(["x", "PASS"], ["y", "PASS"]),
+    report(["x", "FAIL", "other"], ["y", "SKIP"]),
+  );
+  assert.deepEqual(
+    rows.map((r) => r.check),
+    [
+      ["PASS", "—"],
+      ["PASS", "SKIP"],
+      ["—", "FAIL"],
+    ],
+  );
+  assert.equal(rows.some(regression), false);
+  assert.equal(new Set(rows.map(describe)).size, 3);
+});
