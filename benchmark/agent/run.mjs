@@ -11,12 +11,21 @@ import {
   boundaryHints,
   withBoundaries,
 } from "../../src/selection/boundaries.mjs";
+import {
+  semanticHints,
+  prioritizeSemantic,
+} from "../../src/selection/semantic.mjs";
+const fresh = process.argv.includes("--validation");
+const profile = process.argv.includes("--profile");
+const corpus = process.env.HARNESS_CPYTHON_TESTS;
+if (fresh && !corpus)
+  throw Error("Provide HARNESS_CPYTHON_TESTS for validation");
 const verified = process.argv.includes("--verified");
 const hypo = process.argv.includes("--hypothesis");
 if (hypo && !verified) throw Error("Use --verified with --hypothesis");
-const whiteBox = verified || process.argv.includes("--boundaries");
+const whiteBox = profile || verified || process.argv.includes("--boundaries");
 const replication = verified || process.argv.includes("--replication"),
-  latest = replication || process.argv.includes("--v4"),
+  latest = profile || replication || process.argv.includes("--v4"),
   transfer = replication || process.argv.includes("--transfer"),
   enhanced = latest || transfer || process.argv.includes("--enhanced"),
   holdout = transfer || process.argv.includes("--holdout"),
@@ -33,20 +42,24 @@ import { compareTests, regression } from "../../src/model.ts";
 
 const here = (name) => fileURLToPath(new URL(name, import.meta.url));
 const submissions = JSON.parse(
-  readFileSync(
-    here(
-      verified
-        ? "verified.json"
-        : replication
-          ? "replication.json"
-          : transfer
-            ? "transfer.json"
-            : holdout
-              ? "holdout.json"
-              : "codex.json",
-    ),
-    "utf8",
-  ),
+  verified
+    ? execFileSync(
+        process.env.PYTHON || "python3",
+        ["-B", here("build_verified.py")],
+        { maxBuffer: 4000000, encoding: "utf8" },
+      )
+    : readFileSync(
+        here(
+          replication
+            ? "replication.json"
+            : transfer
+              ? "transfer.json"
+              : holdout
+                ? "holdout.json"
+                : "codex.json",
+        ),
+        "utf8",
+      ),
 );
 for (const [id, v] of Object.entries(submissions)) {
   if (
@@ -67,6 +80,8 @@ const ref = JSON.parse(
     [
       "-B",
       here("oracle.py"),
+      ...(corpus ? ["--corpus", corpus] : []),
+      ...(fresh ? ["--validation"] : []),
       ...(replication ? ["--replication"] : []),
       ...(verified ? ["--verified"] : []),
       ...(latest ? ["--v4"] : []),
@@ -112,17 +127,17 @@ function shuffle(a, rand) {
 }
 async function samples(pool, seed) {
   const count = Math.min(pool.length, budget);
-  if (pool.length <= budget) return [pool, pool];
+  if (pool.length <= (profile ? 1 : budget)) return [pool, pool];
   const a = await fc.sample(fc.integer({ min: 0, max: pool.length - 1 }), {
     seed,
-    numRuns: 64,
+    numRuns: profile ? 128 : 64,
   });
   const rand = random(seed);
   jsc.random.setStateString(
     "00" + shuffle([..."0123456789abcdef"], rand).join(""),
   );
   const gen = jsc.integer(0, pool.length - 1).generator;
-  const b = Array.from({ length: 64 }, () => gen(10));
+  const b = Array.from({ length: profile ? 128 : 64 }, () => gen(10));
   return [a, b].map((indexes) => {
     const picks = [...new Set(indexes)].slice(0, count).map((i) => pool[i]);
     if (picks.length !== count) throw Error("Insufficient distinct samples");
@@ -145,6 +160,8 @@ const runtimeDiff = enhanced
           [
             "-B",
             here("oracle.py"),
+            ...(corpus ? ["--corpus", corpus] : []),
+            ...(fresh ? ["--validation"] : []),
             "--extended",
             "--features",
             ...(holdout ? ["--holdout"] : []),
@@ -165,6 +182,7 @@ const runtimeDiff = enhanced
 if (enhanced)
   methods.push("shortest", "fastCheckStratified", "jsVerifyStratified");
 if (verified) methods.push("blackBox");
+if (profile) methods.push("unmodified");
 if (hypo) methods.push("hypothesisStratified");
 const cache = new Map();
 const sensitivity = process.argv
@@ -196,8 +214,8 @@ for (const [id, fn] of Object.entries(submissions)) {
       ys.push(ref.expected[id][i]);
     }
   });
-  const probes = proxies(id);
-  if (!original && !transfer) {
+  const probes = profile ? [] : proxies(id);
+  if (!original && !transfer && !profile) {
     const values = exercise(portableSource(id), xs);
     if (values.some((v) => v != null)) {
       const cache = new Map(xs.map((x, i) => [x, values[i]]));
@@ -211,15 +229,20 @@ for (const [id, fn] of Object.entries(submissions)) {
     : !enhanced
       ? standard
       : portfolio(xs, ys, ranked, standard, budget);
-  if (whiteBox && !replication)
+  if (whiteBox && !profile && !replication)
     throw Error("Use --replication with --boundaries");
   const hints = whiteBox ? boundaryHints(fn.fn, xs, ys) : new Map();
-  const selected = whiteBox
+  const baseOrder = whiteBox
     ? withBoundaries(originalOrder, hints, budget)
     : originalOrder;
+  const tags = profile ? xs.map((x, i) => semanticHints(x, ys[i], fn.fn)) : [];
+  const selected = profile
+    ? prioritizeSemantic(xs, baseOrder, tags, budget)
+    : baseOrder;
   const pool = xs.map((_, i) => i);
   const diff = pool.filter(
     (i) =>
+      (profile && tags[i].length > 0) ||
       hints.has(i) ||
       (enhanced && drift[i].includes("1")) ||
       probes.some((p) => !equal(p(xs[i]), ys[i])),
@@ -232,8 +255,9 @@ for (const [id, fn] of Object.entries(submissions)) {
       const key = whiteBox
         ? drift[i] + "|" + [...(hints.get(i) ?? [])].sort().join(",")
         : drift[i];
-      if (!strata.has(key)) strata.set(key, []);
-      strata.get(key).push(i);
+      const group = profile ? key + "|" + tags[i].join(",") : key;
+      if (!strata.has(group)) strata.set(group, []);
+      strata.get(group).push(i);
     }
   }
   const sets = {
@@ -255,6 +279,7 @@ for (const [id, fn] of Object.entries(submissions)) {
     sets.jsVerifyStratified = [];
   }
   if (verified) sets.blackBox = [originalOrder];
+  if (profile) sets.unmodified = [baseOrder];
   if (hypo) {
     const groups = [...strata.values()];
     const cfg = JSON.stringify([groups.map((g) => g.length), repeats, budget]);
@@ -424,6 +449,9 @@ console.log(
       holdout,
       original,
       inputs: ref.inputs.length - excluded.size,
+      ...(fresh ? { fresh } : {}),
+      ...(profile ? { profile } : {}),
+      ...(corpus ? { corpus: "cpython-3.13.13" } : {}),
       ...(verified ? { verified } : {}),
       ...(whiteBox ? { whiteBox } : {}),
       ...(sensitivity ? { sensitivity } : {}),

@@ -42,5 +42,16 @@
       "output_tokens": 4571,
       "reasoning_output_tokens": 72
     }
+  },
+  {
+    "sample": "verified",
+    "toolCalls": 9,
+    "usage": {
+      "input_tokens": 185251,
+      "cached_input_tokens": 173771,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4087,
+      "reasoning_output_tokens": 116
+    }
   }
 ]

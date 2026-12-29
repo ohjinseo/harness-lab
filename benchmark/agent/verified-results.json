@@ -1,0 +1,3405 @@
+{
+  "replication": true,
+  "latest": true,
+  "enhanced": true,
+  "transfer": true,
+  "holdout": true,
+  "original": false,
+  "inputs": 9362,
+  "verified": true,
+  "whiteBox": true,
+  "budget": 8,
+  "repeats": 200,
+  "functions": 24,
+  "smokeFailures": 0,
+  "missed": 1,
+  "clean": 23,
+  "summary": {
+    "lab": {
+      "recall": 1,
+      "accuracy": 1,
+      "fp": 0,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "curve": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "meanRecall": 0.75,
+      "meanDelta": 0,
+      "meanInterval": [
+        0,
+        0
+      ]
+    },
+    "fastCheck": {
+      "recall": 0,
+      "accuracy": 0.9583333333333334,
+      "fp": 0,
+      "delta": 1,
+      "interval": [
+        1,
+        1
+      ],
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "meanRecall": 0,
+      "meanDelta": 0.75,
+      "meanInterval": [
+        0.75,
+        0.75
+      ]
+    },
+    "jsVerify": {
+      "recall": 0.005,
+      "accuracy": 0.9585416666666666,
+      "fp": 0,
+      "delta": 0.995,
+      "interval": [
+        0.995,
+        0.995
+      ],
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0.005,
+        0.005,
+        0.005,
+        0.005
+      ],
+      "meanRecall": 0.0025,
+      "meanDelta": 0.7475,
+      "meanInterval": [
+        0.7475,
+        0.7475
+      ]
+    },
+    "fastCheckGuided": {
+      "recall": 0.02,
+      "accuracy": 0.9591666666666666,
+      "fp": 0,
+      "delta": 0.98,
+      "interval": [
+        0.98,
+        0.98
+      ],
+      "curve": [
+        0,
+        0,
+        0.005,
+        0.01,
+        0.015,
+        0.015,
+        0.015,
+        0.02
+      ],
+      "meanRecall": 0.01,
+      "meanDelta": 0.74,
+      "meanInterval": [
+        0.74,
+        0.74
+      ]
+    },
+    "jsVerifyGuided": {
+      "recall": 0.11,
+      "accuracy": 0.9629166666666666,
+      "fp": 0,
+      "delta": 0.89,
+      "interval": [
+        0.89,
+        0.89
+      ],
+      "curve": [
+        0.02,
+        0.035,
+        0.04,
+        0.05,
+        0.08,
+        0.08,
+        0.1,
+        0.11
+      ],
+      "meanRecall": 0.064375,
+      "meanDelta": 0.685625,
+      "meanInterval": [
+        0.685625,
+        0.685625
+      ]
+    },
+    "shortest": {
+      "recall": 0,
+      "accuracy": 0.9583333333333334,
+      "fp": 0,
+      "delta": 1,
+      "interval": [
+        1,
+        1
+      ],
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "meanRecall": 0,
+      "meanDelta": 0.75,
+      "meanInterval": [
+        0.75,
+        0.75
+      ]
+    },
+    "fastCheckStratified": {
+      "recall": 1,
+      "accuracy": 1,
+      "fp": 0,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "curve": [
+        0.16,
+        0.31,
+        0.495,
+        0.62,
+        0.755,
+        0.9,
+        1,
+        1
+      ],
+      "meanRecall": 0.655,
+      "meanDelta": 0.09499999999999997,
+      "meanInterval": [
+        0.09499999999999997,
+        0.09499999999999997
+      ]
+    },
+    "jsVerifyStratified": {
+      "recall": 1,
+      "accuracy": 1,
+      "fp": 0,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "curve": [
+        0.16,
+        0.31,
+        0.495,
+        0.62,
+        0.755,
+        0.9,
+        1,
+        1
+      ],
+      "meanRecall": 0.655,
+      "meanDelta": 0.09499999999999997,
+      "meanInterval": [
+        0.09499999999999997,
+        0.09499999999999997
+      ]
+    },
+    "blackBox": {
+      "recall": 1,
+      "accuracy": 1,
+      "fp": 0,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "curve": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "meanRecall": 0.75,
+      "meanDelta": 0,
+      "meanInterval": [
+        0,
+        0
+      ]
+    },
+    "hypothesisStratified": {
+      "recall": 1,
+      "accuracy": 1,
+      "fp": 0,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "curve": [
+        0.13,
+        0.25,
+        0.315,
+        0.45,
+        0.61,
+        0.83,
+        0.865,
+        1
+      ],
+      "meanRecall": 0.55625,
+      "meanDelta": 0.19374999999999998,
+      "meanInterval": [
+        0.19374999999999998,
+        0.19374999999999998
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "capitalize_identifier",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "&#32;hello-world",
+        "\ta b c d e f g",
+        "%2BA\n  B"
+      ],
+      "example": null
+    },
+    {
+      "id": "is_bare_key",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "t0t",
+        "\ta b c d e f g",
+        "abc123_"
+      ],
+      "example": null
+    },
+    {
+      "id": "safe_field",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "a:b:cabcdefghi",
+        "\ta b c d e f g",
+        "́0́"
+      ],
+      "example": null
+    },
+    {
+      "id": "normalize_spaces",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0.005,
+          0.005,
+          0.005,
+          0.005
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0.005,
+          0.01,
+          0.015,
+          0.015,
+          0.015,
+          0.02
+        ],
+        "jsVerifyGuided": [
+          0.02,
+          0.035,
+          0.04,
+          0.05,
+          0.08,
+          0.08,
+          0.1,
+          0.11
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0.16,
+          0.31,
+          0.495,
+          0.62,
+          0.755,
+          0.9,
+          1,
+          1
+        ],
+        "jsVerifyStratified": [
+          0.16,
+          0.31,
+          0.495,
+          0.62,
+          0.755,
+          0.9,
+          1,
+          1
+        ],
+        "blackBox": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hypothesisStratified": [
+          0.13,
+          0.25,
+          0.315,
+          0.45,
+          0.61,
+          0.83,
+          0.865,
+          1
+        ]
+      },
+      "smokePass": true,
+      "bug": true,
+      "hit": {
+        "lab": 1,
+        "fastCheck": 0,
+        "jsVerify": 0.005,
+        "fastCheckGuided": 0.02,
+        "jsVerifyGuided": 0.11,
+        "shortest": 0,
+        "fastCheckStratified": 1,
+        "jsVerifyStratified": 1,
+        "blackBox": 1,
+        "hypothesisStratified": 1
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "X𝟡",
+        "\ta b c d e f g",
+        "́0́"
+      ],
+      "example": {
+        "input": "꟱",
+        "expected": "꟱",
+        "observed": "S"
+      }
+    },
+    {
+      "id": "case_history",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "&#32;hello-world",
+        "\ta b c d e f g",
+        "Á\nB"
+      ],
+      "example": null
+    },
+    {
+      "id": "non_ascii_letters",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "\ta b c d e f g",
+        "́0́",
+        "0"
+      ],
+      "example": null
+    },
+    {
+      "id": "word_lengths",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "123456789012class",
+        "\t123456789012",
+        "a b c d e f ga b c d e f g"
+      ],
+      "example": null
+    },
+    {
+      "id": "has_mixed_case",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "f0f",
+        "\ta b c d e f g",
+        "áB"
+      ],
+      "example": null
+    },
+    {
+      "id": "first_cased",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "\ta b c d e f g",
+        "a b c d e f ga b c d e f g",
+        "hello-worldhello-world"
+      ],
+      "example": null
+    },
+    {
+      "id": "alphabetical",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "abcdefghabcdefghi",
+        "\ta b c d e f g",
+        "a b c d e f ga b c d e f g"
+      ],
+      "example": null
+    },
+    {
+      "id": "compact_path",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "\ta b c d e f g",
+        "Á\nB",
+        "////"
+      ],
+      "example": null
+    },
+    {
+      "id": "display_width",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "12345678hello-world",
+        "\ta b c d e f g",
+        "a b c d e f ga b c d e f g"
+      ],
+      "example": null
+    },
+    {
+      "id": "remove_marks",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "áB",
+        "\ta b c d e f g",
+        "Á\nB"
+      ],
+      "example": null
+    },
+    {
+      "id": "numeric_codes",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "1.23hello-world",
+        "\ta b c d e f g",
+        "a b c d e f ga b c d e f g"
+      ],
+      "example": null
+    },
+    {
+      "id": "mask_number",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "\"a,b\"123456789012",
+        "\ta b c d e f g",
+        "A𝟡\nB"
+      ],
+      "example": null
+    },
+    {
+      "id": "decimal_runs",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "1.23hello-world",
+        "\ta b c d e f g",
+        "́0́"
+      ],
+      "example": null
+    },
+    {
+      "id": "clean_html",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "&amp;&#32;",
+        "\ta b c d e f g",
+        "&#32;&#32;"
+      ],
+      "example": null
+    },
+    {
+      "id": "escape_part",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "ŉ",
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "a,b123456789012",
+        "\ta b c d e f g"
+      ],
+      "example": null
+    },
+    {
+      "id": "unquote_path",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "&amp;%20",
+        "\ta b c d e f g",
+        "Á\nB"
+      ],
+      "example": null
+    },
+    {
+      "id": "trim_lines",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "a\u001cB",
+        "\ta b c d e f g",
+        "A\n  BA\n  B"
+      ],
+      "example": null
+    },
+    {
+      "id": "banner",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "=0=",
+        "\ta b c d e f g",
+        "a b c d e f ga b c d e f g"
+      ],
+      "example": null
+    },
+    {
+      "id": "abbrev",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "hello-world123456789012",
+        "\t123456789012",
+        "a b c d e f ga b c d e f g"
+      ],
+      "example": null
+    },
+    {
+      "id": "columns",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "\ta b c d e f g",
+        "a b c d e f ga b c d e f g",
+        "hello-worldhello-world"
+      ],
+      "example": null
+    },
+    {
+      "id": "json_string",
+      "curve": {
+        "lab": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheck": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerify": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyGuided": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "shortest": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fastCheckStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "jsVerifyStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blackBox": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hypothesisStratified": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0,
+        "shortest": 0,
+        "fastCheckStratified": 0,
+        "jsVerifyStratified": 0,
+        "blackBox": 0,
+        "hypothesisStratified": 0
+      },
+      "inputs": [
+        "Ᲊ",
+        "꟏",
+        "꟱",
+        "ࢗ",
+        "\u001c",
+        "\"a,b\"123456789012",
+        "𝟡\tX",
+        "\"a,b\"\"a,b\""
+      ],
+      "example": null
+    }
+  ]
+}

@@ -17,16 +17,33 @@ const suites = {
   holdout: ["--holdout"],
   transfer: ["--transfer"],
   replication: ["--replication"],
+  verified: ["--verified"],
 };
 const args = process.argv.slice(2);
-const target = args[0] ?? "replication";
+const target = args[0] ?? "verified";
+const hypothesis = process.env.HARNESS_HYPOTHESIS === "1";
 if (![...Object.keys(suites), "all"].includes(target) || args.length > 1)
-  throw Error("Choose development, holdout, transfer, replication or all");
+  throw Error(
+    "Choose development, holdout, transfer, replication, verified or all",
+  );
 for (const [name, flags] of Object.entries(suites)) {
   if (target !== "all" && target !== name) continue;
   const expected = JSON.parse(
     readFileSync(new URL(name + "-results.json", import.meta.url)),
   );
+  if (name === "verified") {
+    if (hypothesis) flags.push("--hypothesis");
+    else {
+      delete expected.summary.hypothesisStratified;
+      for (const row of expected.rows) {
+        delete row.hit.hypothesisStratified;
+        delete row.curve.hypothesisStratified;
+      }
+      console.log(
+        "Optional Hypothesis replay skipped. See docs/agent-benchmark.md.",
+      );
+    }
+  }
   const actual = JSON.parse(
     execFileSync(
       node,

@@ -118,6 +118,12 @@ if "--verified" in sys.argv:
     from tasks import operations
 
     methods = operations
+if "--corpus" in sys.argv:
+    from corpus import extract
+
+    inputs = extract(
+        sys.argv[sys.argv.index("--corpus") + 1], "--validation" in sys.argv
+    )
 if "--features" in sys.argv:
 
     def signals(s):

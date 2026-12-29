@@ -59,3 +59,31 @@ test("recompute cumulative recall from every recorded per-function detection", (
     assert.equal(entry.curve.at(-1), entry.recall);
   }
 });
+
+import { boundaryHints, withBoundaries } from "../src/selection/boundaries.mjs";
+test("source hints prioritize a gap in a numeric range without evaluating the candidate", () => {
+  const xs = ["a", "b", "c", "d", "e"];
+  const source =
+    "throw new Error('must not run'); if (n >= 0x61 && n <= 100){}";
+  const hints = boundaryHints(source, xs, [1, 2, 0, 1, 2]);
+  assert.ok(hints.get(2).has("nonlinear"));
+  assert.equal(hints.get(4).has("adjacent"), true);
+  assert.deepEqual(withBoundaries([0, 1, 2], hints, 3), [2, 0, 1]);
+  assert.deepEqual(withBoundaries([2, 0, 1], hints, 3), [2, 0, 1]);
+});
+test("do not infer a numeric discontinuity across unrelated variables", () => {
+  const hints = boundaryHints("a>=97 && b<=100", ["a", "b", "c"], [1, 2, 0]);
+  assert.equal(
+    [...hints.values()].some((s) => s.has("nonlinear")),
+    false,
+  );
+});
+test("case mapping expansion uses character data, not a hard-coded input ID", () => {
+  const hints = boundaryHints(
+    "s=>s.toUpperCase()",
+    ["X", "ŉ", "aa", "Q"],
+    ["X", "ʼN", "AA", "Q"],
+  );
+  assert.ok(hints.get(1).has("caseExpansion"));
+  assert.deepEqual(withBoundaries([3, 0], hints, 2), [1, 3]);
+});
