@@ -1,0 +1,46 @@
+[
+  {
+    "sample": "codex",
+    "toolCalls": 0,
+    "usage": {
+      "input_tokens": 14799,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3664,
+      "reasoning_output_tokens": 51
+    }
+  },
+  {
+    "sample": "holdout",
+    "toolCalls": 0,
+    "usage": {
+      "input_tokens": 14926,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5042,
+      "reasoning_output_tokens": 48
+    }
+  },
+  {
+    "sample": "transfer",
+    "toolCalls": 0,
+    "usage": {
+      "input_tokens": 15173,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5706,
+      "reasoning_output_tokens": 245
+    }
+  },
+  {
+    "sample": "replication",
+    "toolCalls": 0,
+    "usage": {
+      "input_tokens": 15029,
+      "cached_input_tokens": 9472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4571,
+      "reasoning_output_tokens": 72
+    }
+  }
+]

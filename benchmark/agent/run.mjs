@@ -6,11 +6,11 @@ import {
   classify,
   diverse,
   portfolio,
-} from "./drift.mjs";
+} from "../../src/selection/priority.mjs";
 const replication = process.argv.includes("--replication"),
   latest = replication || process.argv.includes("--v4"),
   transfer = replication || process.argv.includes("--transfer"),
-  enhanced = transfer || process.argv.includes("--enhanced"),
+  enhanced = latest || transfer || process.argv.includes("--enhanced"),
   holdout = transfer || process.argv.includes("--holdout"),
   original = process.argv.includes("--v1");
 import { execFileSync } from "node:child_process";
@@ -38,6 +38,16 @@ const submissions = JSON.parse(
     "utf8",
   ),
 );
+for (const [id, v] of Object.entries(submissions)) {
+  if (
+    typeof v.fn !== "string" ||
+    !Array.isArray(v.smoke) ||
+    v.smoke.length !== 2 ||
+    new Set(v.smoke).size !== 2 ||
+    v.smoke.some((x) => typeof x !== "string")
+  )
+    throw Error("Invalid submission: " + id);
+}
 const smoke = Object.fromEntries(
   Object.entries(submissions).map(([id, v]) => [id, v.smoke]),
 );
@@ -56,6 +66,8 @@ const ref = JSON.parse(
     { input: JSON.stringify(smoke), maxBuffer: 64000000 },
   ),
 );
+if (process.argv.includes("--initial") && enhanced)
+  throw Error("Initial corpus does not support runtime profiles");
 const engine = await getQuickJS();
 const budget = 8,
   repeats = 200;
@@ -69,7 +81,7 @@ function exercise(fn, xs) {
   return JSON.parse(
     engine.evalCode(code, {
       memoryLimitBytes: 32 * 1024 * 1024,
-      shouldInterrupt: shouldInterruptAfterDeadline(Date.now() + 3000),
+      shouldInterrupt: shouldInterruptAfterDeadline(Date.now() + 15000),
     }),
   );
 }
@@ -140,13 +152,30 @@ const runtimeDiff = enhanced
   : [];
 if (enhanced)
   methods.push("shortest", "fastCheckStratified", "jsVerifyStratified");
+const sensitivity = process.argv
+  .find((arg) => arg.startsWith("--exclude="))
+  ?.split("=")[1];
+if (
+  sensitivity &&
+  (!replication || !["first", "three", "drift"].includes(sensitivity))
+)
+  throw Error("Use --replication with --exclude=first, three or drift");
+const excluded = new Set();
+ref.inputs.forEach((x, i) => {
+  if (
+    (sensitivity === "first" && x === "\u1C89") ||
+    (sensitivity === "three" && ["\u1C89", "\uA7CF", "\uA7F1"].includes(x)) ||
+    (sensitivity === "drift" && runtimeDiff[i].includes("1"))
+  )
+    excluded.add(i);
+});
 const rows = [];
 for (const [id, fn] of Object.entries(submissions)) {
   const drift = [],
     xs = [],
     ys = [];
   ref.inputs.forEach((x, i) => {
-    if (!smoke[id].includes(x)) {
+    if (!excluded.has(i) && !smoke[id].includes(x)) {
       drift.push(runtimeDiff[i]);
       xs.push(x);
       ys.push(ref.expected[id][i]);
@@ -192,8 +221,8 @@ for (const [id, fn] of Object.entries(submissions)) {
   };
   if (enhanced) {
     sets.shortest = [
-      [...diff, ...rest]
-        .slice(0, diff.length)
+      diff
+        .slice()
         .sort((a, b) => xs[a].length - xs[b].length || a - b)
         .concat(rest)
         .slice(0, budget),
@@ -232,6 +261,20 @@ for (const [id, fn] of Object.entries(submissions)) {
     }
   }
   const outputs = exercise(fn.fn, smoke[id].concat(xs));
+  if (!Array.isArray(outputs) || outputs.length !== xs.length + 2)
+    throw Error("Invalid candidate output: " + id);
+  // Re-run selected inputs without the corpus in a fresh VM. A stateful answer
+  // must not benefit from running after the labels were generated.
+  if (
+    !equal(
+      exercise(
+        fn.fn,
+        selected.map((i) => xs[i]),
+      ),
+      selected.map((i) => outputs[i + 2]),
+    )
+  )
+    throw Error("Order-dependent answer: " + id);
   const smokePass = equal(outputs.slice(0, 2), ref.smoke[id]);
 
   const wrong = ys.map((y, i) => !equal(y, outputs[i + 2]));
@@ -336,7 +379,8 @@ console.log(
       ...(enhanced ? { enhanced, transfer } : {}),
       holdout,
       original,
-      inputs: ref.inputs.length,
+      inputs: ref.inputs.length - excluded.size,
+      ...(sensitivity ? { sensitivity } : {}),
       budget,
       repeats,
       functions: rows.length,

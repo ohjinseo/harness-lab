@@ -1,0 +1,7 @@
+[
+  {"id":"ascii","input":"OK","expected":"ok","signals":[]},
+  {"id":"line-break","input":"A\r\nB","expected":"a\r\nb","signals":["multiline"]},
+  {"id":"title-case","input":"ǅ","expected":"ǆ","signals":["case"]},
+  {"id":"mixed","input":"İ\nA","expected":"i̇\na","signals":["case","multiline"]},
+  {"id":"tab","input":"A\tB","expected":"a\tb","signals":["layout"]}
+]

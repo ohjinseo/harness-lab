@@ -8,7 +8,8 @@
     "tauri": "tauri",
     "benchmark": "node --experimental-strip-types benchmark/run.mjs",
     "score": "node --experimental-strip-types benchmark/score.mjs",
-    "benchmark:agent": "node --experimental-strip-types benchmark/agent/run.mjs"
+    "benchmark:agent": "node benchmark/agent/verify.mjs",
+    "plan": "node src/selection/plan.mjs"
   },
   "type": "module",
   "dependencies": {
