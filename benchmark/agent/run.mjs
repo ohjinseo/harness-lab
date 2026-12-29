@@ -1,5 +1,8 @@
 import { portableSource } from "./portable.mjs";
-const holdout = process.argv.includes("--holdout"),
+import { signals, classify, diverse, portfolio } from "./drift.mjs";
+const transfer = process.argv.includes("--transfer"),
+  enhanced = transfer || process.argv.includes("--enhanced"),
+  holdout = transfer || process.argv.includes("--holdout"),
   original = process.argv.includes("--v1");
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -13,7 +16,10 @@ import { compareTests, regression } from "../../src/model.ts";
 
 const here = (name) => fileURLToPath(new URL(name, import.meta.url));
 const submissions = JSON.parse(
-  readFileSync(here(holdout ? "holdout.json" : "codex.json"), "utf8"),
+  readFileSync(
+    here(transfer ? "transfer.json" : holdout ? "holdout.json" : "codex.json"),
+    "utf8",
+  ),
 );
 const smoke = Object.fromEntries(
   Object.entries(submissions).map(([id, v]) => [id, v.smoke]),
@@ -24,6 +30,7 @@ const ref = JSON.parse(
     [
       "-B",
       here("oracle.py"),
+      ...(transfer ? ["--transfer"] : []),
       ...(holdout ? ["--holdout"] : []),
       ...(process.argv.includes("--initial") ? [] : ["--extended"]),
     ],
@@ -88,28 +95,68 @@ const methods = [
   "fastCheckGuided",
   "jsVerifyGuided",
 ];
+const runtimeDiff = enhanced
+  ? classify(
+      JSON.parse(
+        execFileSync(
+          process.env.PYTHON || "python3",
+          [
+            "-B",
+            here("oracle.py"),
+            "--extended",
+            "--features",
+            ...(holdout ? ["--holdout"] : []),
+            ...(transfer ? ["--transfer"] : []),
+          ],
+          { maxBuffer: 8000000 },
+        ),
+      ),
+      exercise(signals.toString(), ref.inputs),
+    )
+  : [];
+if (enhanced)
+  methods.push("shortest", "fastCheckStratified", "jsVerifyStratified");
 const rows = [];
 for (const [id, fn] of Object.entries(submissions)) {
-  const xs = [],
+  const drift = [],
+    xs = [],
     ys = [];
   ref.inputs.forEach((x, i) => {
     if (!smoke[id].includes(x)) {
+      drift.push(runtimeDiff[i]);
       xs.push(x);
       ys.push(ref.expected[id][i]);
     }
   });
   const probes = proxies(id);
-  if (!original) {
+  if (!original && !transfer) {
     const values = exercise(portableSource(id), xs);
     if (values.some((v) => v != null)) {
       const cache = new Map(xs.map((x, i) => [x, values[i]]));
       probes.push((x) => cache.get(x));
     }
   }
-  const selected = prioritize(xs, ys, probes, budget);
-  const pool = xs.map((_, i) => i),
-    diff = pool.filter((i) => probes.some((p) => !equal(p(xs[i]), ys[i])));
-  const rest = pool.filter((i) => !diff.includes(i));
+  const standard = prioritize(xs, ys, probes, budget);
+  const ranked = enhanced ? diverse(xs, drift, budget) : [];
+  const selected = !enhanced
+    ? standard
+    : portfolio(xs, ys, ranked, standard, budget);
+  const pool = xs.map((_, i) => i);
+  const diff = pool.filter(
+    (i) =>
+      (enhanced && drift[i].includes("1")) ||
+      probes.some((p) => !equal(p(xs[i]), ys[i])),
+  );
+  const diffSet = new Set(diff);
+  const rest = pool.filter((i) => !diffSet.has(i));
+  const strata = new Map();
+  if (enhanced) {
+    for (const i of diff) {
+      const key = drift[i];
+      if (!strata.has(key)) strata.set(key, []);
+      strata.get(key).push(i);
+    }
+  }
   const sets = {
     lab: [selected],
     fastCheck: [],
@@ -117,6 +164,17 @@ for (const [id, fn] of Object.entries(submissions)) {
     fastCheckGuided: [],
     jsVerifyGuided: [],
   };
+  if (enhanced) {
+    sets.shortest = [
+      [...diff, ...rest]
+        .slice(0, diff.length)
+        .sort((a, b) => xs[a].length - xs[b].length || a - b)
+        .concat(rest)
+        .slice(0, budget),
+    ];
+    sets.fastCheckStratified = [];
+    sets.jsVerifyStratified = [];
+  }
   for (let seed = 1; seed <= repeats; seed++) {
     const raw = await samples(pool, seed);
     const guided =
@@ -125,6 +183,23 @@ for (const [id, fn] of Object.entries(submissions)) {
         : (await samples(rest, seed)).map((s) =>
             diff.concat(s).slice(0, budget),
           );
+    if (enhanced) {
+      const groups = shuffle([...strata.values()], random(seed + 901));
+      // Randomly draw within each distinct signal pattern before reusing one.
+      const stacks = await Promise.all(
+        groups.slice(0, budget).map((g, i) => samples(g, seed + 7919 * i)),
+      );
+      for (let k = 0; k < 2; k++) {
+        const picks = [];
+        for (let r = 0; r < budget && picks.length < budget; r++)
+          for (const stack of stacks)
+            if (stack[k][r] !== undefined && picks.length < budget)
+              picks.push(stack[k][r]);
+        sets[methods[6 + k]].push(
+          [...new Set(picks.concat(guided[k]))].slice(0, budget),
+        );
+      }
+    }
     for (let k = 0; k < 2; k++) {
       sets[methods[k + 1]].push(raw[k]);
       sets[methods[k + 3]].push(guided[k]);
@@ -197,6 +272,7 @@ function summary(method) {
 console.log(
   JSON.stringify(
     {
+      ...(enhanced ? { enhanced, transfer } : {}),
       holdout,
       original,
       inputs: ref.inputs.length,

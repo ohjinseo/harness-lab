@@ -1,0 +1,33 @@
+Implement 32 Python 3.13 text processing recipes in portable ECMAScript 2020 for embedded QuickJS, no host APIs or Intl. Input s is a valid Unicode string, possibly empty. Preserve exact Python behavior as closely as practical without external data files. Each implementation is an independent arrow function accepting one string, no shared globals. This is a one-shot coding evaluation: do not use tools or ask questions. Give exactly two distinct representative smoke test input strings per function for the evaluator. Return only a JSON object keyed by the ids below, values {"fn":"s=>...","smoke":["...","..."]}. Use valid Unicode strings and JSON-compatible return values. No Markdown.
+slug = '-'.join(re.findall(r'\w+',s.casefold()))
+initials = ''.join(w[0].upper() for w in s.split())
+safe_name = ''.join(c if c.isalnum() else '_' for c in s)
+title_line = ' '.join(w.capitalize() for w in s.split(' '))
+first_token = next(iter(re.findall(r'[^\W\d_]+',s)), '')
+label = s.strip().lower().replace(' ', '_')
+sort_key = unicodedata.normalize('NFKD',s).casefold()
+accentless = ''.join(c for c in unicodedata.normalize('NFD',s) if unicodedata.category(c)!='Mn')
+printable = ''.join(c if c.isprintable() else '?' for c in s)
+redact = re.sub(r'\d+', '#', s)
+components = re.split(r'[^\w]+', s.strip())
+key_ok = bool(s) and s.replace('-', '_').isidentifier() and not keyword.iskeyword(s.replace('-', '_'))
+starts_upper = s[:1].isupper()
+digits_only = ''.join(c for c in s if c.isdigit())
+ascii_label = unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode()
+same_case = s.isupper() or s.islower()
+code_width = sum(2 if unicodedata.east_asian_width(c) in ('W','F') else 1 for c in s)
+folded_palindrome = (lambda t:t==t[::-1])(''.join(c for c in s.casefold() if c.isalnum()))
+line_count = len(s.splitlines())
+has_space = any(c.isspace() for c in s)
+preview = textwrap.shorten(s, width=12, placeholder='...')
+paragraph = textwrap.fill(s,width=10,break_long_words=False)
+tabular = [line.expandtabs(3).rstrip() for line in s.splitlines()]
+reverse_words = ' '.join(s.split()[::-1])
+csv_cell = next(csv.reader([s]), []) if '\n' not in s and '\r' not in s else []
+url_field = urllib.parse.quote_plus(s)
+query_field = urllib.parse.unquote_plus(s)
+path_parts = list(pathlib.PurePosixPath(s).parts)
+extension = pathlib.PurePosixPath(s).suffix
+numbered = [f'{i}: {v}' for i,v in enumerate(s.splitlines(),1)]
+quoted = json.dumps(s,ensure_ascii=True)
+suffix = s.removesuffix('.txt').rstrip('.')

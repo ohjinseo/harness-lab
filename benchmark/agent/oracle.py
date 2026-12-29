@@ -36,6 +36,19 @@ if holdout:
     from holdout import operations, tokens
     methods=operations
     inputs=list(dict.fromkeys(inputs+[a+b for a in tokens for b in tokens]))
+if "--transfer" in sys.argv:
+    from transfer import operations
+    methods=operations
+    extra=['hello-world', 'a,b', '"a,b"', 'a+b', '%2B', '1.23', 'class', '123456789012', 'a b c d e f g']
+    inputs=list(dict.fromkeys(inputs+[a+b for a in extra+tokens for b in extra+tokens]))
+if "--features" in sys.argv:
+    def signals(s):
+        return [s.lower(), s.upper(), ''.join(c for c in s if c.isalpha()),
+                ''.join(c for c in s if c.isalnum()), ''.join(c for c in s if c.isprintable()),
+                ''.join(c for c in s if c.isspace()), ''.join(c for c in s if c.isdecimal()),
+                unicodedata.normalize("NFKC",s), s.isidentifier()]
+    print(json.dumps([signals(s) for s in inputs]))
+    sys.exit()
 smoke=json.load(sys.stdin)
 if set(methods)!=set(smoke):
     sys.exit(f"Unexpected methods: {set(methods)^set(smoke)}")
