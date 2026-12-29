@@ -1,0 +1,2921 @@
+{
+  "revision": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+  "sources": {
+    "verified": {
+      "kinds": {
+        "full": 7,
+        "partial": 6,
+        "lists": 122,
+        "details": 40
+      },
+      "missing": [
+        "20250720_mini-v0.0.0-Llama-4-Scout-17B-Instruct",
+        "20250720_mini-v0.0.0-gpt-4o-2024-11-20",
+        "20250720_mini-v0.0.0_gpt-4.1-mini-2025-04-14",
+        "20250726_mini-v1.0.0_gemini-2.0-flash",
+        "20250726_mini-v1.0.0_gemini-2.5-flash",
+        "20250726_mini-v1.0.0_gpt-4.1-2025-04-14",
+        "20260219_mini-v2.0.0_gpt-5-2-codex"
+      ],
+      "agents": 175,
+      "tasks": 500,
+      "hash": "9c4b8c57b5bec6d31e8462d71c655eaf3f700da8339fefdd2ad022dde91c507c"
+    },
+    "lite": {
+      "kinds": {
+        "full": 18,
+        "partial": 7,
+        "lists": 59
+      },
+      "missing": [],
+      "agents": 84,
+      "tasks": 300,
+      "hash": "d78879ced7f599bff7a3b324cf15d4dddfc78900a5c07b6c45c35c94c410122f"
+    },
+    "test": {
+      "kinds": {
+        "full": 4,
+        "partial": 9,
+        "lists": 11
+      },
+      "missing": [],
+      "agents": 24,
+      "tasks": 2294,
+      "hash": "26a779832d6dcf5f94846abc680d1fcdc9a05bafabbc8035279d85f43ae4c8c7"
+    }
+  },
+  "verified": {
+    "summary": {
+      "overall": {
+        "regretPP": 1.5929951212733204,
+        "accuracy": 0.8837942656164658,
+        "weightedWins": 4,
+        "weightedLosses": 3,
+        "p": 1.0
+      },
+      "local": {
+        "regretPP": 1.70226569199944,
+        "accuracy": 0.8755496626469728,
+        "weightedWins": 7,
+        "weightedLosses": 0,
+        "p": 0.015625
+      },
+      "weighted": {
+        "regretPP": 1.4772016969342732,
+        "accuracy": 0.8874819946218562
+      }
+    },
+    "byRepo": {
+      "astropy__astropy": {
+        "overall": {
+          "regretPP": 1.6765188834154352,
+          "accuracy": 0.8908603716839811
+        },
+        "local": {
+          "regretPP": 1.8108374384236452,
+          "accuracy": 0.883708774224653
+        },
+        "weighted": {
+          "regretPP": 1.482430213464696,
+          "accuracy": 0.9023377521170017
+        }
+      },
+      "django__django": {
+        "overall": {
+          "regretPP": 0.3622784352504599,
+          "accuracy": 0.9274778761161273
+        },
+        "local": {
+          "regretPP": 0.3759427277242838,
+          "accuracy": 0.9261150515597376
+        },
+        "weighted": {
+          "regretPP": 0.3639912566513096,
+          "accuracy": 0.9273327114516998
+        }
+      },
+      "matplotlib__matplotlib": {
+        "overall": {
+          "regretPP": 2.256564234889358,
+          "accuracy": 0.8623232351145392
+        },
+        "local": {
+          "regretPP": 2.0560638048322777,
+          "accuracy": 0.8639874692010344
+        },
+        "weighted": {
+          "regretPP": 1.837328954570334,
+          "accuracy": 0.8743131573345916
+        }
+      },
+      "pydata__xarray": {
+        "overall": {
+          "regretPP": 2.5139573070607555,
+          "accuracy": 0.8589887448056301
+        },
+        "local": {
+          "regretPP": 2.646633825944171,
+          "accuracy": 0.8517256662028305
+        },
+        "weighted": {
+          "regretPP": 2.3251231527093594,
+          "accuracy": 0.8658295381914096
+        }
+      },
+      "scikit-learn__scikit-learn": {
+        "overall": {
+          "regretPP": 1.951442646023927,
+          "accuracy": 0.8574626823539876
+        },
+        "local": {
+          "regretPP": 2.476847290640394,
+          "accuracy": 0.8260583088896188
+        },
+        "weighted": {
+          "regretPP": 2.00561419970287,
+          "accuracy": 0.8525627514436317
+        }
+      },
+      "sphinx-doc__sphinx": {
+        "overall": {
+          "regretPP": 1.3888250319284803,
+          "accuracy": 0.8961035800342791
+        },
+        "local": {
+          "regretPP": 1.419376026272578,
+          "accuracy": 0.8913834029598897
+        },
+        "weighted": {
+          "regretPP": 1.2949005655902208,
+          "accuracy": 0.8983405496594266
+        }
+      },
+      "sympy__sympy": {
+        "overall": {
+          "regretPP": 1.0013793103448276,
+          "accuracy": 0.8933433692067162
+        },
+        "local": {
+          "regretPP": 1.1301587301587301,
+          "accuracy": 0.885868965491045
+        },
+        "weighted": {
+          "regretPP": 1.031023535851122,
+          "accuracy": 0.8916575021552325
+        }
+      }
+    },
+    "folds": {
+      "astropy__astropy": [
+        {
+          "train": 395,
+          "local": {
+            "regretPP": 1.347783251231527,
+            "accuracy": 0.9115762273901808,
+            "ties": 579
+          },
+          "test": 5,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 9675,
+          "overall": {
+            "regretPP": 1.3221674876847291,
+            "accuracy": 0.9124031007751938,
+            "ties": 17
+          },
+          "weighted": {
+            "regretPP": 1.095566502463054,
+            "accuracy": 0.9273385012919897,
+            "ties": 0
+          }
+        },
+        {
+          "train": 397,
+          "local": {
+            "regretPP": 2.2738916256157635,
+            "accuracy": 0.855841321059125,
+            "ties": 824
+          },
+          "test": 5,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 10537,
+          "overall": {
+            "regretPP": 2.030870279146141,
+            "accuracy": 0.8693176425927683,
+            "ties": 32
+          },
+          "weighted": {
+            "regretPP": 1.8692939244663382,
+            "accuracy": 0.8773370029420139,
+            "ties": 17
+          }
+        }
+      ],
+      "django__django": [
+        {
+          "train": 395,
+          "local": {
+            "regretPP": 0.27537295182196136,
+            "accuracy": 0.9426980786204087,
+            "ties": 120
+          },
+          "test": 47,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 14729,
+          "overall": {
+            "regretPP": 0.291723439192258,
+            "accuracy": 0.9406273338312173,
+            "ties": 59
+          },
+          "weighted": {
+            "regretPP": 0.26887468120043323,
+            "accuracy": 0.9436825310611718,
+            "ties": 3
+          }
+        },
+        {
+          "train": 397,
+          "local": {
+            "regretPP": 0.4477047190690369,
+            "accuracy": 0.9078089617786317,
+            "ties": 121
+          },
+          "test": 46,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 14573,
+          "overall": {
+            "regretPP": 0.455343756693082,
+            "accuracy": 0.9074315514993481,
+            "ties": 72
+          },
+          "weighted": {
+            "regretPP": 0.44227886056971516,
+            "accuracy": 0.9082549921086942,
+            "ties": 4
+          }
+        },
+        {
+          "train": 401,
+          "local": {
+            "regretPP": 0.47354893981580637,
+            "accuracy": 0.9148456705818082,
+            "ties": 120
+          },
+          "test": 46,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 14644,
+          "overall": {
+            "regretPP": 0.41693438994788323,
+            "accuracy": 0.9210939633979787,
+            "ties": 61
+          },
+          "weighted": {
+            "regretPP": 0.4575569358178054,
+            "accuracy": 0.9164162797049986,
+            "ties": 6
+          }
+        },
+        {
+          "train": 402,
+          "local": {
+            "regretPP": 0.40965231669879343,
+            "accuracy": 0.925218451534241,
+            "ties": 132
+          },
+          "test": 46,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 14763,
+          "overall": {
+            "regretPP": 0.3456129078317984,
+            "accuracy": 0.9327372485267222,
+            "ties": 64
+          },
+          "weighted": {
+            "regretPP": 0.3849503819518812,
+            "accuracy": 0.9276231118336381,
+            "ties": 5
+          }
+        },
+        {
+          "train": 405,
+          "local": {
+            "regretPP": 0.2734347112158207,
+            "accuracy": 0.9400040952835984,
+            "ties": 128
+          },
+          "test": 46,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 14651,
+          "overall": {
+            "regretPP": 0.3017776825872778,
+            "accuracy": 0.9354992833253702,
+            "ties": 46
+          },
+          "weighted": {
+            "regretPP": 0.26629542371671305,
+            "accuracy": 0.9406866425499966,
+            "ties": 8
+          }
+        }
+      ],
+      "matplotlib__matplotlib": [
+        {
+          "train": 395,
+          "local": {
+            "regretPP": 2.7492376260849167,
+            "accuracy": 0.8506295307134681,
+            "ties": 681
+          },
+          "test": 7,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 13105,
+          "overall": {
+            "regretPP": 2.763781374618813,
+            "accuracy": 0.8561236169400992,
+            "ties": 53
+          },
+          "weighted": {
+            "regretPP": 2.350926577527563,
+            "accuracy": 0.8662724151087371,
+            "ties": 7
+          }
+        },
+        {
+          "train": 397,
+          "local": {
+            "regretPP": 1.976073187895848,
+            "accuracy": 0.855121293800539,
+            "ties": 554
+          },
+          "test": 7,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 11872,
+          "overall": {
+            "regretPP": 2.3711001642036127,
+            "accuracy": 0.8380222371967655,
+            "ties": 56
+          },
+          "weighted": {
+            "regretPP": 1.9211822660098523,
+            "accuracy": 0.8578588274932615,
+            "ties": 11
+          }
+        },
+        {
+          "train": 401,
+          "local": {
+            "regretPP": 1.8114004222378606,
+            "accuracy": 0.8732998104030995,
+            "ties": 476
+          },
+          "test": 7,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 12131,
+          "overall": {
+            "regretPP": 1.6800375322542809,
+            "accuracy": 0.8874783612233121,
+            "ties": 40
+          },
+          "weighted": {
+            "regretPP": 1.4787708186722965,
+            "accuracy": 0.8912702992333691,
+            "ties": 4
+          }
+        },
+        {
+          "train": 402,
+          "local": {
+            "regretPP": 1.6762843068261788,
+            "accuracy": 0.8907419459811259,
+            "ties": 464
+          },
+          "test": 7,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 12292,
+          "overall": {
+            "regretPP": 2.000469153178513,
+            "accuracy": 0.8861047835990888,
+            "ties": 30
+          },
+          "weighted": {
+            "regretPP": 1.4478067088904527,
+            "accuracy": 0.9020501138952164,
+            "ties": 4
+          }
+        },
+        {
+          "train": 405,
+          "local": {
+            "regretPP": 2.0673234811165844,
+            "accuracy": 0.8501447651069394,
+            "ties": 413
+          },
+          "test": 6,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 10707,
+          "overall": {
+            "regretPP": 2.467432950191571,
+            "accuracy": 0.8438871766134305,
+            "ties": 35
+          },
+          "weighted": {
+            "regretPP": 1.9879584017515053,
+            "accuracy": 0.8541141309423741,
+            "ties": 4
+          }
+        }
+      ],
+      "pydata__xarray": [
+        {
+          "train": 395,
+          "local": {
+            "regretPP": 1.9592775041050903,
+            "accuracy": 0.8968192729766804,
+            "ties": 661
+          },
+          "test": 5,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 11664,
+          "overall": {
+            "regretPP": 1.8620689655172413,
+            "accuracy": 0.903335048010974,
+            "ties": 35
+          },
+          "weighted": {
+            "regretPP": 1.5809523809523809,
+            "accuracy": 0.9137945816186557,
+            "ties": 5
+          }
+        },
+        {
+          "train": 397,
+          "local": {
+            "regretPP": 3.3339901477832514,
+            "accuracy": 0.8066320594289805,
+            "ties": 749
+          },
+          "test": 5,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 11173,
+          "overall": {
+            "regretPP": 3.1658456486042694,
+            "accuracy": 0.8146424416002864,
+            "ties": 56
+          },
+          "weighted": {
+            "regretPP": 3.069293924466338,
+            "accuracy": 0.8178644947641636,
+            "ties": 22
+          }
+        }
+      ],
+      "scikit-learn__scikit-learn": [
+        {
+          "train": 395,
+          "local": {
+            "regretPP": 2.3532723434201266,
+            "accuracy": 0.8312697463922808,
+            "ties": 744
+          },
+          "test": 7,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 11711,
+          "overall": {
+            "regretPP": 2.0168895144264605,
+            "accuracy": 0.8555631457603962,
+            "ties": 43
+          },
+          "weighted": {
+            "regretPP": 2.0103213699272815,
+            "accuracy": 0.8530441465289045,
+            "ties": 10
+          }
+        },
+        {
+          "train": 397,
+          "local": {
+            "regretPP": 2.605676753460005,
+            "accuracy": 0.8205498678996037,
+            "ties": 819
+          },
+          "test": 7,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 12112,
+          "overall": {
+            "regretPP": 1.965282664790054,
+            "accuracy": 0.8618312417437253,
+            "ties": 47
+          },
+          "weighted": {
+            "regretPP": 2.0708421299554303,
+            "accuracy": 0.8519649933949802,
+            "ties": 10
+          }
+        },
+        {
+          "train": 401,
+          "local": {
+            "regretPP": 2.642583470169677,
+            "accuracy": 0.8451430472388556,
+            "ties": 820
+          },
+          "test": 6,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 12024,
+          "overall": {
+            "regretPP": 1.7805145046524355,
+            "accuracy": 0.8868512974051896,
+            "ties": 41
+          },
+          "weighted": {
+            "regretPP": 1.9014778325123152,
+            "accuracy": 0.8814038589487692,
+            "ties": 12
+          }
+        },
+        {
+          "train": 402,
+          "local": {
+            "regretPP": 2.0952380952380953,
+            "accuracy": 0.8645370686709942,
+            "ties": 732
+          },
+          "test": 6,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 11708,
+          "overall": {
+            "regretPP": 1.350848385331144,
+            "accuracy": 0.9082251451998633,
+            "ties": 31
+          },
+          "weighted": {
+            "regretPP": 1.4389709906951285,
+            "accuracy": 0.9006235052955244,
+            "ties": 5
+          }
+        },
+        {
+          "train": 405,
+          "local": {
+            "regretPP": 2.6874657909140667,
+            "accuracy": 0.7687918142463597,
+            "ties": 538
+          },
+          "test": 6,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 10164,
+          "overall": {
+            "regretPP": 2.6436781609195403,
+            "accuracy": 0.7748425816607635,
+            "ties": 35
+          },
+          "weighted": {
+            "regretPP": 2.606458675424193,
+            "accuracy": 0.7757772530499804,
+            "ties": 6
+          }
+        }
+      ],
+      "sphinx-doc__sphinx": [
+        {
+          "train": 395,
+          "local": {
+            "regretPP": 1.2129173508483855,
+            "accuracy": 0.9023037213961014,
+            "ties": 406
+          },
+          "test": 9,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 12979,
+          "overall": {
+            "regretPP": 1.3482941069147965,
+            "accuracy": 0.8973726789429077,
+            "ties": 44
+          },
+          "weighted": {
+            "regretPP": 1.138113482941069,
+            "accuracy": 0.9068495261576393,
+            "ties": 16
+          }
+        },
+        {
+          "train": 397,
+          "local": {
+            "regretPP": 1.7285166940339356,
+            "accuracy": 0.8632611742719203,
+            "ties": 392
+          },
+          "test": 9,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 12842,
+          "overall": {
+            "regretPP": 1.590585659551177,
+            "accuracy": 0.879224419872294,
+            "ties": 48
+          },
+          "weighted": {
+            "regretPP": 1.5635832877212188,
+            "accuracy": 0.8717489487618751,
+            "ties": 8
+          }
+        },
+        {
+          "train": 401,
+          "local": {
+            "regretPP": 1.4555738004013865,
+            "accuracy": 0.8884959191605131,
+            "ties": 445
+          },
+          "test": 9,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 12865,
+          "overall": {
+            "regretPP": 1.3869731800766285,
+            "accuracy": 0.8954916439953362,
+            "ties": 43
+          },
+          "weighted": {
+            "regretPP": 1.331873745666849,
+            "accuracy": 0.8970073843762145,
+            "ties": 8
+          }
+        },
+        {
+          "train": 402,
+          "local": {
+            "regretPP": 1.3763911694946178,
+            "accuracy": 0.9018411712511092,
+            "ties": 441
+          },
+          "test": 9,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 13524,
+          "overall": {
+            "regretPP": 1.444626892902755,
+            "accuracy": 0.8971458148476782,
+            "ties": 54
+          },
+          "weighted": {
+            "regretPP": 1.290275497172049,
+            "accuracy": 0.9057971014492754,
+            "ties": 2
+          }
+        },
+        {
+          "train": 405,
+          "local": {
+            "regretPP": 1.3234811165845648,
+            "accuracy": 0.9010150287198049,
+            "ties": 366
+          },
+          "test": 8,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 12709,
+          "overall": {
+            "regretPP": 1.1736453201970443,
+            "accuracy": 0.9112833425131797,
+            "ties": 39
+          },
+          "weighted": {
+            "regretPP": 1.1506568144499179,
+            "accuracy": 0.9102997875521284,
+            "ties": 4
+          }
+        }
+      ],
+      "sympy__sympy": [
+        {
+          "train": 395,
+          "local": {
+            "regretPP": 0.9613574165298303,
+            "accuracy": 0.8930073025005533,
+            "ties": 269
+          },
+          "test": 15,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 13557,
+          "overall": {
+            "regretPP": 0.9451559934318555,
+            "accuracy": 0.8946669617171941,
+            "ties": 52
+          },
+          "weighted": {
+            "regretPP": 0.9191023535851123,
+            "accuracy": 0.8963635022497602,
+            "ties": 4
+          }
+        },
+        {
+          "train": 397,
+          "local": {
+            "regretPP": 1.2740010946907498,
+            "accuracy": 0.8817652555164235,
+            "ties": 300
+          },
+          "test": 15,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 13913,
+          "overall": {
+            "regretPP": 1.1513957307060756,
+            "accuracy": 0.8858621433191979,
+            "ties": 68
+          },
+          "weighted": {
+            "regretPP": 1.1605911330049261,
+            "accuracy": 0.8877308991590599,
+            "ties": 6
+          }
+        },
+        {
+          "train": 401,
+          "local": {
+            "regretPP": 1.1548987411056375,
+            "accuracy": 0.8899364253720561,
+            "ties": 287
+          },
+          "test": 15,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 13842,
+          "overall": {
+            "regretPP": 0.8341543513957307,
+            "accuracy": 0.9104898136107499,
+            "ties": 56
+          },
+          "weighted": {
+            "regretPP": 0.9795292829775589,
+            "accuracy": 0.8992920098251698,
+            "ties": 2
+          }
+        },
+        {
+          "train": 402,
+          "local": {
+            "regretPP": 1.2313081554460865,
+            "accuracy": 0.8675273749630068,
+            "ties": 277
+          },
+          "test": 15,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 13516,
+          "overall": {
+            "regretPP": 1.2118226600985222,
+            "accuracy": 0.869635986978396,
+            "ties": 50
+          },
+          "weighted": {
+            "regretPP": 1.1857690202517788,
+            "accuracy": 0.8709307487422314,
+            "ties": 7
+          }
+        },
+        {
+          "train": 405,
+          "local": {
+            "regretPP": 1.0292282430213464,
+            "accuracy": 0.8971084691031851,
+            "ties": 314
+          },
+          "test": 15,
+          "agents": 175,
+          "pairs": 15225,
+          "different": 13626,
+          "overall": {
+            "regretPP": 0.864367816091954,
+            "accuracy": 0.9060619404080434,
+            "ties": 42
+          },
+          "weighted": {
+            "regretPP": 0.9101258894362342,
+            "accuracy": 0.9039703507999413,
+            "ties": 1
+          }
+        }
+      ]
+    },
+    "withinTwoPP": {
+      "summary": {
+        "overall": {
+          "regretPP": 4.809824523473612,
+          "accuracy": 0.5406464941852323,
+          "weightedWins": 7,
+          "weightedLosses": 0,
+          "p": 0.015625
+        },
+        "local": {
+          "regretPP": 4.080979017938189,
+          "accuracy": 0.5838828574864444,
+          "weightedWins": 7,
+          "weightedLosses": 0,
+          "p": 0.015625
+        },
+        "weighted": {
+          "regretPP": 4.027198293301895,
+          "accuracy": 0.5883608220101088
+        }
+      },
+      "byRepo": {
+        "astropy__astropy": {
+          "overall": {
+            "regretPP": 4.360480670194206,
+            "accuracy": 0.529537037037037
+          },
+          "local": {
+            "regretPP": 3.10888744933701,
+            "accuracy": 0.6516666666666666
+          },
+          "weighted": {
+            "regretPP": 3.103269375189897,
+            "accuracy": 0.6502469135802469
+          }
+        },
+        "django__django": {
+          "overall": {
+            "regretPP": 2.0493698121293717,
+            "accuracy": 0.5736401866773891
+          },
+          "local": {
+            "regretPP": 1.9994632906698313,
+            "accuracy": 0.5818935266163576
+          },
+          "weighted": {
+            "regretPP": 1.9868120794439486,
+            "accuracy": 0.5840805297571243
+          }
+        },
+        "matplotlib__matplotlib": {
+          "overall": {
+            "regretPP": 6.13995853483748,
+            "accuracy": 0.5321999075360078
+          },
+          "local": {
+            "regretPP": 4.593518155846871,
+            "accuracy": 0.5938076696119533
+          },
+          "weighted": {
+            "regretPP": 4.524948616423479,
+            "accuracy": 0.6000333909977514
+          }
+        },
+        "pydata__xarray": {
+          "overall": {
+            "regretPP": 6.703800416960469,
+            "accuracy": 0.5490328469434962
+          },
+          "local": {
+            "regretPP": 5.595687841455655,
+            "accuracy": 0.6036860597421758
+          },
+          "weighted": {
+            "regretPP": 5.405060279642507,
+            "accuracy": 0.6197758418045188
+          }
+        },
+        "scikit-learn__scikit-learn": {
+          "overall": {
+            "regretPP": 5.363988091284381,
+            "accuracy": 0.5150019470468251
+          },
+          "local": {
+            "regretPP": 5.157333916467642,
+            "accuracy": 0.5144092058124373
+          },
+          "weighted": {
+            "regretPP": 5.150629837792467,
+            "accuracy": 0.5154275383790434
+          }
+        },
+        "sphinx-doc__sphinx": {
+          "overall": {
+            "regretPP": 4.979794013916347,
+            "accuracy": 0.5523230136171106
+          },
+          "local": {
+            "regretPP": 4.330340178110582,
+            "accuracy": 0.5789060503425689
+          },
+          "weighted": {
+            "regretPP": 4.2510740187868565,
+            "accuracy": 0.5861561139901106
+          }
+        },
+        "sympy__sympy": {
+          "overall": {
+            "regretPP": 4.071380124993027,
+            "accuracy": 0.5327905204387601
+          },
+          "local": {
+            "regretPP": 3.7816222936797326,
+            "accuracy": 0.5628108236129514
+          },
+          "weighted": {
+            "regretPP": 3.7685938458341104,
+            "accuracy": 0.562805425561966
+          }
+        }
+      },
+      "folds": {
+        "astropy__astropy": [
+          {
+            "train": 395,
+            "local": {
+              "regretPP": 1.8975332068311195,
+              "accuracy": 0.7222222222222222,
+              "ties": 66
+            },
+            "test": 5,
+            "agents": 175,
+            "pairs": 1054,
+            "different": 324,
+            "overall": {
+              "regretPP": 3.444022770398482,
+              "accuracy": 0.5324074074074074,
+              "ties": 17
+            },
+            "weighted": {
+              "regretPP": 1.9165085388994307,
+              "accuracy": 0.7160493827160493,
+              "ties": 0
+            }
+          },
+          {
+            "train": 397,
+            "local": {
+              "regretPP": 4.3202416918429005,
+              "accuracy": 0.5811111111111111,
+              "ties": 101
+            },
+            "test": 5,
+            "agents": 175,
+            "pairs": 993,
+            "different": 450,
+            "overall": {
+              "regretPP": 5.276938569989929,
+              "accuracy": 0.5266666666666666,
+              "ties": 32
+            },
+            "weighted": {
+              "regretPP": 4.290030211480363,
+              "accuracy": 0.5844444444444444,
+              "ties": 6
+            }
+          }
+        ],
+        "django__django": [
+          {
+            "train": 395,
+            "local": {
+              "regretPP": 1.6926399935403125,
+              "accuracy": 0.6119733924611973,
+              "ties": 62
+            },
+            "test": 47,
+            "agents": 175,
+            "pairs": 1054,
+            "different": 902,
+            "overall": {
+              "regretPP": 1.8319270055311074,
+              "accuracy": 0.5881374722838137,
+              "ties": 59
+            },
+            "weighted": {
+              "regretPP": 1.6593322298033832,
+              "accuracy": 0.6191796008869179,
+              "ties": 3
+            }
+          },
+          {
+            "train": 397,
+            "local": {
+              "regretPP": 2.120276719646219,
+              "accuracy": 0.5739030023094688,
+              "ties": 60
+            },
+            "test": 46,
+            "agents": 175,
+            "pairs": 993,
+            "different": 866,
+            "overall": {
+              "regretPP": 2.3643767240246945,
+              "accuracy": 0.546189376443418,
+              "ties": 72
+            },
+            "weighted": {
+              "regretPP": 2.150926047550243,
+              "accuracy": 0.5681293302540416,
+              "ties": 4
+            }
+          },
+          {
+            "train": 401,
+            "local": {
+              "regretPP": 2.407667134174848,
+              "accuracy": 0.5312825860271115,
+              "ties": 67
+            },
+            "test": 46,
+            "agents": 175,
+            "pairs": 1116,
+            "different": 959,
+            "overall": {
+              "regretPP": 2.1291101760947484,
+              "accuracy": 0.572992700729927,
+              "ties": 61
+            },
+            "weighted": {
+              "regretPP": 2.400849306529531,
+              "accuracy": 0.5338894681960376,
+              "ties": 6
+            }
+          },
+          {
+            "train": 402,
+            "local": {
+              "regretPP": 2.410813823857302,
+              "accuracy": 0.5350418410041841,
+              "ties": 73
+            },
+            "test": 46,
+            "agents": 175,
+            "pairs": 1092,
+            "different": 956,
+            "overall": {
+              "regretPP": 2.14902850772416,
+              "accuracy": 0.5784518828451883,
+              "ties": 64
+            },
+            "weighted": {
+              "regretPP": 2.388915432393693,
+              "accuracy": 0.5392259414225942,
+              "ties": 5
+            }
+          },
+          {
+            "train": 405,
+            "local": {
+              "regretPP": 1.3659187821304746,
+              "accuracy": 0.6572668112798264,
+              "ties": 70
+            },
+            "test": 46,
+            "agents": 175,
+            "pairs": 1091,
+            "different": 922,
+            "overall": {
+              "regretPP": 1.7724066472721476,
+              "accuracy": 0.5824295010845987,
+              "ties": 46
+            },
+            "weighted": {
+              "regretPP": 1.3340373809428925,
+              "accuracy": 0.6599783080260304,
+              "ties": 5
+            }
+          }
+        ],
+        "matplotlib__matplotlib": [
+          {
+            "train": 395,
+            "local": {
+              "regretPP": 6.546489563567363,
+              "accuracy": 0.5809585492227979,
+              "ties": 137
+            },
+            "test": 7,
+            "agents": 175,
+            "pairs": 1054,
+            "different": 772,
+            "overall": {
+              "regretPP": 8.694768229872594,
+              "accuracy": 0.5058290155440415,
+              "ties": 53
+            },
+            "weighted": {
+              "regretPP": 6.526158850637029,
+              "accuracy": 0.5848445595854922,
+              "ties": 7
+            }
+          },
+          {
+            "train": 397,
+            "local": {
+              "regretPP": 4.51014242555028,
+              "accuracy": 0.6268996960486323,
+              "ties": 115
+            },
+            "test": 7,
+            "agents": 175,
+            "pairs": 993,
+            "different": 658,
+            "overall": {
+              "regretPP": 5.653862753560639,
+              "accuracy": 0.5759878419452887,
+              "ties": 56
+            },
+            "weighted": {
+              "regretPP": 4.121709106603366,
+              "accuracy": 0.6542553191489362,
+              "ties": 11
+            }
+          },
+          {
+            "train": 401,
+            "local": {
+              "regretPP": 4.352278545826933,
+              "accuracy": 0.569047619047619,
+              "ties": 79
+            },
+            "test": 7,
+            "agents": 175,
+            "pairs": 1116,
+            "different": 630,
+            "overall": {
+              "regretPP": 5.062724014336918,
+              "accuracy": 0.5444444444444444,
+              "ties": 40
+            },
+            "weighted": {
+              "regretPP": 4.237071172555043,
+              "accuracy": 0.5825396825396826,
+              "ties": 4
+            }
+          },
+          {
+            "train": 402,
+            "local": {
+              "regretPP": 3.47985347985348,
+              "accuracy": 0.6175468483816013,
+              "ties": 71
+            },
+            "test": 7,
+            "agents": 175,
+            "pairs": 1092,
+            "different": 587,
+            "overall": {
+              "regretPP": 5.743066457352172,
+              "accuracy": 0.514480408858603,
+              "ties": 30
+            },
+            "weighted": {
+              "regretPP": 3.4929356357927785,
+              "accuracy": 0.6149914821124361,
+              "ties": 4
+            }
+          },
+          {
+            "train": 405,
+            "local": {
+              "regretPP": 4.078826764436297,
+              "accuracy": 0.574585635359116,
+              "ties": 64
+            },
+            "test": 6,
+            "agents": 175,
+            "pairs": 1091,
+            "different": 543,
+            "overall": {
+              "regretPP": 5.545371219065078,
+              "accuracy": 0.5202578268876611,
+              "ties": 35
+            },
+            "weighted": {
+              "regretPP": 4.246868316529178,
+              "accuracy": 0.56353591160221,
+              "ties": 4
+            }
+          }
+        ],
+        "pydata__xarray": [
+          {
+            "train": 395,
+            "local": {
+              "regretPP": 4.212523719165086,
+              "accuracy": 0.6570576540755467,
+              "ties": 95
+            },
+            "test": 5,
+            "agents": 175,
+            "pairs": 1054,
+            "different": 503,
+            "overall": {
+              "regretPP": 5.512333965844403,
+              "accuracy": 0.5854870775347912,
+              "ties": 35
+            },
+            "weighted": {
+              "regretPP": 3.861480075901328,
+              "accuracy": 0.6868787276341949,
+              "ties": 5
+            }
+          },
+          {
+            "train": 397,
+            "local": {
+              "regretPP": 6.978851963746224,
+              "accuracy": 0.550314465408805,
+              "ties": 156
+            },
+            "test": 5,
+            "agents": 175,
+            "pairs": 993,
+            "different": 636,
+            "overall": {
+              "regretPP": 7.895266868076535,
+              "accuracy": 0.5125786163522013,
+              "ties": 56
+            },
+            "weighted": {
+              "regretPP": 6.948640483383686,
+              "accuracy": 0.5526729559748428,
+              "ties": 13
+            }
+          }
+        ],
+        "scikit-learn__scikit-learn": [
+          {
+            "train": 395,
+            "local": {
+              "regretPP": 5.2521008403361344,
+              "accuracy": 0.5163551401869159,
+              "ties": 155
+            },
+            "test": 7,
+            "agents": 175,
+            "pairs": 1054,
+            "different": 642,
+            "overall": {
+              "regretPP": 5.455407969639468,
+              "accuracy": 0.5412772585669782,
+              "ties": 43
+            },
+            "weighted": {
+              "regretPP": 5.136893467064246,
+              "accuracy": 0.5295950155763239,
+              "ties": 8
+            }
+          },
+          {
+            "train": 397,
+            "local": {
+              "regretPP": 5.876852251474608,
+              "accuracy": 0.4630541871921182,
+              "ties": 106
+            },
+            "test": 7,
+            "agents": 175,
+            "pairs": 993,
+            "different": 609,
+            "overall": {
+              "regretPP": 5.718601640051791,
+              "accuracy": 0.5016420361247947,
+              "ties": 47
+            },
+            "weighted": {
+              "regretPP": 5.898431880304992,
+              "accuracy": 0.458128078817734,
+              "ties": 10
+            }
+          },
+          {
+            "train": 401,
+            "local": {
+              "regretPP": 5.488351254480286,
+              "accuracy": 0.5463525835866262,
+              "ties": 135
+            },
+            "test": 6,
+            "agents": 175,
+            "pairs": 1116,
+            "different": 658,
+            "overall": {
+              "regretPP": 6.025985663082437,
+              "accuracy": 0.49012158054711247,
+              "ties": 41
+            },
+            "weighted": {
+              "regretPP": 5.5331541218638,
+              "accuracy": 0.5417933130699089,
+              "ties": 11
+            }
+          },
+          {
+            "train": 402,
+            "local": {
+              "regretPP": 4.555860805860806,
+              "accuracy": 0.5262172284644194,
+              "ties": 108
+            },
+            "test": 6,
+            "agents": 175,
+            "pairs": 1092,
+            "different": 534,
+            "overall": {
+              "regretPP": 4.63980463980464,
+              "accuracy": 0.5327715355805244,
+              "ties": 31
+            },
+            "weighted": {
+              "regretPP": 4.525335775335775,
+              "accuracy": 0.5308988764044944,
+              "ties": 5
+            }
+          },
+          {
+            "train": 405,
+            "local": {
+              "regretPP": 4.6135044301863735,
+              "accuracy": 0.520066889632107,
+              "ties": 122
+            },
+            "test": 6,
+            "agents": 175,
+            "pairs": 1091,
+            "different": 598,
+            "overall": {
+              "regretPP": 4.980140543843568,
+              "accuracy": 0.5091973244147158,
+              "ties": 35
+            },
+            "weighted": {
+              "regretPP": 4.659333944393523,
+              "accuracy": 0.5167224080267558,
+              "ties": 6
+            }
+          }
+        ],
+        "sphinx-doc__sphinx": [
+          {
+            "train": 395,
+            "local": {
+              "regretPP": 3.3681214421252372,
+              "accuracy": 0.6402077151335311,
+              "ties": 123
+            },
+            "test": 9,
+            "agents": 175,
+            "pairs": 1054,
+            "different": 674,
+            "overall": {
+              "regretPP": 4.485557663925785,
+              "accuracy": 0.5786350148367952,
+              "ties": 44
+            },
+            "weighted": {
+              "regretPP": 3.1678262702930633,
+              "accuracy": 0.6543026706231454,
+              "ties": 6
+            }
+          },
+          {
+            "train": 397,
+            "local": {
+              "regretPP": 4.671590019022043,
+              "accuracy": 0.5053929121725732,
+              "ties": 108
+            },
+            "test": 9,
+            "agents": 175,
+            "pairs": 993,
+            "different": 649,
+            "overall": {
+              "regretPP": 5.029652008503972,
+              "accuracy": 0.5454545454545454,
+              "ties": 48
+            },
+            "weighted": {
+              "regretPP": 4.626832270336802,
+              "accuracy": 0.5115562403697997,
+              "ties": 8
+            }
+          },
+          {
+            "train": 401,
+            "local": {
+              "regretPP": 4.729191557148546,
+              "accuracy": 0.5764546684709067,
+              "ties": 126
+            },
+            "test": 9,
+            "agents": 175,
+            "pairs": 1116,
+            "different": 739,
+            "overall": {
+              "regretPP": 5.112504978096376,
+              "accuracy": 0.547361299052774,
+              "ties": 43
+            },
+            "weighted": {
+              "regretPP": 4.520111509358821,
+              "accuracy": 0.5953991880920162,
+              "ties": 8
+            }
+          },
+          {
+            "train": 402,
+            "local": {
+              "regretPP": 4.7008547008547,
+              "accuracy": 0.6109022556390977,
+              "ties": 121
+            },
+            "test": 9,
+            "agents": 175,
+            "pairs": 1092,
+            "different": 798,
+            "overall": {
+              "regretPP": 5.865893365893366,
+              "accuracy": 0.5300751879699248,
+              "ties": 54
+            },
+            "weighted": {
+              "regretPP": 4.833129833129833,
+              "accuracy": 0.6027568922305765,
+              "ties": 2
+            }
+          },
+          {
+            "train": 405,
+            "local": {
+              "regretPP": 4.181943171402383,
+              "accuracy": 0.5615727002967359,
+              "ties": 103
+            },
+            "test": 8,
+            "agents": 175,
+            "pairs": 1091,
+            "different": 674,
+            "overall": {
+              "regretPP": 4.405362053162237,
+              "accuracy": 0.5600890207715133,
+              "ties": 39
+            },
+            "weighted": {
+              "regretPP": 4.107470210815765,
+              "accuracy": 0.5667655786350149,
+              "ties": 4
+            }
+          }
+        ],
+        "sympy__sympy": [
+          {
+            "train": 395,
+            "local": {
+              "regretPP": 3.178368121442125,
+              "accuracy": 0.5887198986058302,
+              "ties": 79
+            },
+            "test": 15,
+            "agents": 175,
+            "pairs": 1054,
+            "different": 789,
+            "overall": {
+              "regretPP": 3.4060721062618597,
+              "accuracy": 0.5652724968314322,
+              "ties": 52
+            },
+            "weighted": {
+              "regretPP": 3.1246046805819105,
+              "accuracy": 0.5931558935361216,
+              "ties": 4
+            }
+          },
+          {
+            "train": 397,
+            "local": {
+              "regretPP": 4.239677744209466,
+              "accuracy": 0.5773130544993663,
+              "ties": 75
+            },
+            "test": 15,
+            "agents": 175,
+            "pairs": 993,
+            "different": 789,
+            "overall": {
+              "regretPP": 4.662638469284995,
+              "accuracy": 0.523447401774398,
+              "ties": 68
+            },
+            "weighted": {
+              "regretPP": 4.192682108089962,
+              "accuracy": 0.5830164765525983,
+              "ties": 6
+            }
+          },
+          {
+            "train": 401,
+            "local": {
+              "regretPP": 4.026284348864993,
+              "accuracy": 0.517814726840855,
+              "ties": 78
+            },
+            "test": 15,
+            "agents": 175,
+            "pairs": 1116,
+            "different": 842,
+            "overall": {
+              "regretPP": 3.7037037037037033,
+              "accuracy": 0.5570071258907363,
+              "ties": 56
+            },
+            "weighted": {
+              "regretPP": 3.9366786140979686,
+              "accuracy": 0.5213776722090261,
+              "ties": 2
+            }
+          },
+          {
+            "train": 402,
+            "local": {
+              "regretPP": 3.681318681318681,
+              "accuracy": 0.5457831325301205,
+              "ties": 82
+            },
+            "test": 15,
+            "agents": 175,
+            "pairs": 1092,
+            "different": 830,
+            "overall": {
+              "regretPP": 4.325396825396825,
+              "accuracy": 0.4843373493975904,
+              "ties": 50
+            },
+            "weighted": {
+              "regretPP": 3.7301587301587302,
+              "accuracy": 0.541566265060241,
+              "ties": 7
+            }
+          },
+          {
+            "train": 405,
+            "local": {
+              "regretPP": 3.782462572563398,
+              "accuracy": 0.584423305588585,
+              "ties": 85
+            },
+            "test": 15,
+            "agents": 175,
+            "pairs": 1091,
+            "different": 841,
+            "overall": {
+              "regretPP": 4.259089520317752,
+              "accuracy": 0.5338882282996433,
+              "ties": 42
+            },
+            "weighted": {
+              "regretPP": 3.85884509624198,
+              "accuracy": 0.574910820451843,
+              "ties": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "lite": {
+    "summary": {
+      "overall": {
+        "regretPP": 1.0048943371629488,
+        "accuracy": 0.889560414507501,
+        "weightedWins": 3,
+        "weightedLosses": 4,
+        "p": 1.0
+      },
+      "local": {
+        "regretPP": 1.9425881197385222,
+        "accuracy": 0.8523353476792923,
+        "weightedWins": 5,
+        "weightedLosses": 2,
+        "p": 0.453125
+      },
+      "weighted": {
+        "regretPP": 0.9416785120758964,
+        "accuracy": 0.8973341967766982
+      }
+    },
+    "byRepo": {
+      "django__django": {
+        "overall": {
+          "regretPP": 0.20657276995305165,
+          "accuracy": 0.9482758620689655
+        },
+        "local": {
+          "regretPP": 0.2323943661971831,
+          "accuracy": 0.9431034482758621
+        },
+        "weighted": {
+          "regretPP": 0.23943661971830987,
+          "accuracy": 0.9413793103448276
+        }
+      },
+      "matplotlib__matplotlib": {
+        "overall": {
+          "regretPP": 0.7708333333333334,
+          "accuracy": 0.8888888888888888
+        },
+        "local": {
+          "regretPP": 0.59375,
+          "accuracy": 0.9027777777777778
+        },
+        "weighted": {
+          "regretPP": 0.5208333333333334,
+          "accuracy": 0.9166666666666666
+        }
+      },
+      "pylint-dev__pylint": {
+        "overall": {
+          "regretPP": 1.6666666666666667,
+          "accuracy": 0.9023809523809524
+        },
+        "local": {
+          "regretPP": 8.533333333333333,
+          "accuracy": 0.6333333333333333
+        },
+        "weighted": {
+          "regretPP": 1.8666666666666667,
+          "accuracy": 0.8904761904761904
+        }
+      },
+      "pytest-dev__pytest": {
+        "overall": {
+          "regretPP": 1.5555555555555556,
+          "accuracy": 0.8142857142857143
+        },
+        "local": {
+          "regretPP": 0.9222222222222223,
+          "accuracy": 0.8551020408163266
+        },
+        "weighted": {
+          "regretPP": 1.2222222222222223,
+          "accuracy": 0.8387755102040816
+        }
+      },
+      "scikit-learn__scikit-learn": {
+        "overall": {
+          "regretPP": 0.9285714285714285,
+          "accuracy": 0.9049429657794676
+        },
+        "local": {
+          "regretPP": 1.2380952380952381,
+          "accuracy": 0.8726235741444867
+        },
+        "weighted": {
+          "regretPP": 0.9523809523809524,
+          "accuracy": 0.8973384030418251
+        }
+      },
+      "sphinx-doc__sphinx": {
+        "overall": {
+          "regretPP": 1.6666666666666667,
+          "accuracy": 0.8398268398268398
+        },
+        "local": {
+          "regretPP": 1.7692307692307692,
+          "accuracy": 0.8398268398268398
+        },
+        "weighted": {
+          "regretPP": 1.487179487179487,
+          "accuracy": 0.8701298701298701
+        }
+      },
+      "sympy__sympy": {
+        "overall": {
+          "regretPP": 0.23939393939393938,
+          "accuracy": 0.9283216783216783
+        },
+        "local": {
+          "regretPP": 0.30909090909090914,
+          "accuracy": 0.9195804195804196
+        },
+        "weighted": {
+          "regretPP": 0.30303030303030304,
+          "accuracy": 0.9265734265734266
+        }
+      }
+    },
+    "folds": {
+      "django__django": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.2323943661971831,
+            "accuracy": 0.9431034482758621,
+            "ties": 1
+          },
+          "test": 71,
+          "agents": 25,
+          "pairs": 300,
+          "different": 290,
+          "overall": {
+            "regretPP": 0.20657276995305165,
+            "accuracy": 0.9482758620689655,
+            "ties": 2
+          },
+          "weighted": {
+            "regretPP": 0.23943661971830987,
+            "accuracy": 0.9413793103448276,
+            "ties": 0
+          }
+        }
+      ],
+      "matplotlib__matplotlib": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.59375,
+            "accuracy": 0.9027777777777778,
+            "ties": 5
+          },
+          "test": 16,
+          "agents": 25,
+          "pairs": 300,
+          "different": 252,
+          "overall": {
+            "regretPP": 0.7708333333333334,
+            "accuracy": 0.8888888888888888,
+            "ties": 2
+          },
+          "weighted": {
+            "regretPP": 0.5208333333333334,
+            "accuracy": 0.9166666666666666,
+            "ties": 0
+          }
+        }
+      ],
+      "pylint-dev__pylint": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 8.533333333333333,
+            "accuracy": 0.6333333333333333,
+            "ties": 60
+          },
+          "test": 5,
+          "agents": 25,
+          "pairs": 300,
+          "different": 210,
+          "overall": {
+            "regretPP": 1.6666666666666667,
+            "accuracy": 0.9023809523809524,
+            "ties": 1
+          },
+          "weighted": {
+            "regretPP": 1.8666666666666667,
+            "accuracy": 0.8904761904761904,
+            "ties": 0
+          }
+        }
+      ],
+      "pytest-dev__pytest": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.9222222222222223,
+            "accuracy": 0.8551020408163266,
+            "ties": 21
+          },
+          "test": 15,
+          "agents": 25,
+          "pairs": 300,
+          "different": 245,
+          "overall": {
+            "regretPP": 1.5555555555555556,
+            "accuracy": 0.8142857142857143,
+            "ties": 1
+          },
+          "weighted": {
+            "regretPP": 1.2222222222222223,
+            "accuracy": 0.8387755102040816,
+            "ties": 1
+          }
+        }
+      ],
+      "scikit-learn__scikit-learn": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 1.2380952380952381,
+            "accuracy": 0.8726235741444867,
+            "ties": 9
+          },
+          "test": 14,
+          "agents": 25,
+          "pairs": 300,
+          "different": 263,
+          "overall": {
+            "regretPP": 0.9285714285714285,
+            "accuracy": 0.9049429657794676,
+            "ties": 2
+          },
+          "weighted": {
+            "regretPP": 0.9523809523809524,
+            "accuracy": 0.8973384030418251,
+            "ties": 0
+          }
+        }
+      ],
+      "sphinx-doc__sphinx": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 1.7692307692307692,
+            "accuracy": 0.8398268398268398,
+            "ties": 10
+          },
+          "test": 13,
+          "agents": 25,
+          "pairs": 300,
+          "different": 231,
+          "overall": {
+            "regretPP": 1.6666666666666667,
+            "accuracy": 0.8398268398268398,
+            "ties": 0
+          },
+          "weighted": {
+            "regretPP": 1.487179487179487,
+            "accuracy": 0.8701298701298701,
+            "ties": 0
+          }
+        }
+      ],
+      "sympy__sympy": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.30909090909090914,
+            "accuracy": 0.9195804195804196,
+            "ties": 8
+          },
+          "test": 55,
+          "agents": 25,
+          "pairs": 300,
+          "different": 286,
+          "overall": {
+            "regretPP": 0.23939393939393938,
+            "accuracy": 0.9283216783216783,
+            "ties": 1
+          },
+          "weighted": {
+            "regretPP": 0.30303030303030304,
+            "accuracy": 0.9265734265734266,
+            "ties": 0
+          }
+        }
+      ]
+    },
+    "withinTwoPP": {
+      "summary": {
+        "overall": {
+          "regretPP": 3.2819559297174994,
+          "accuracy": 0.5182050092764379,
+          "weightedWins": 4,
+          "weightedLosses": 3,
+          "p": 1.0
+        },
+        "local": {
+          "regretPP": 2.246574099944321,
+          "accuracy": 0.650664811379097,
+          "weightedWins": 2,
+          "weightedLosses": 3,
+          "p": 1.0
+        },
+        "weighted": {
+          "regretPP": 2.3966150382146356,
+          "accuracy": 0.6296382189239332
+        }
+      },
+      "byRepo": {
+        "django__django": {
+          "overall": {
+            "regretPP": 1.056338028169014,
+            "accuracy": 0.7142857142857143
+          },
+          "local": {
+            "regretPP": 1.3028169014084507,
+            "accuracy": 0.6071428571428571
+          },
+          "weighted": {
+            "regretPP": 1.267605633802817,
+            "accuracy": 0.6428571428571429
+          }
+        },
+        "matplotlib__matplotlib": {
+          "overall": {
+            "regretPP": 3.4375,
+            "accuracy": 0.4166666666666667
+          },
+          "local": {
+            "regretPP": 1.875,
+            "accuracy": 0.6666666666666666
+          },
+          "weighted": {
+            "regretPP": 1.875,
+            "accuracy": 0.6666666666666666
+          }
+        },
+        "pylint-dev__pylint": {
+          "overall": {
+            "regretPP": 5.0,
+            "accuracy": 0.4375
+          },
+          "local": {
+            "regretPP": 6.0,
+            "accuracy": 0.375
+          },
+          "weighted": {
+            "regretPP": 7.0,
+            "accuracy": 0.25
+          }
+        },
+        "pytest-dev__pytest": {
+          "overall": {
+            "regretPP": 2.666666666666667,
+            "accuracy": 0.5416666666666666
+          },
+          "local": {
+            "regretPP": 1.5,
+            "accuracy": 0.6666666666666666
+          },
+          "weighted": {
+            "regretPP": 1.6666666666666667,
+            "accuracy": 0.625
+          }
+        },
+        "scikit-learn__scikit-learn": {
+          "overall": {
+            "regretPP": 3.9285714285714284,
+            "accuracy": 0.6363636363636364
+          },
+          "local": {
+            "regretPP": 1.9642857142857142,
+            "accuracy": 0.7272727272727273
+          },
+          "weighted": {
+            "regretPP": 1.4285714285714286,
+            "accuracy": 0.8181818181818182
+          }
+        },
+        "sphinx-doc__sphinx": {
+          "overall": {
+            "regretPP": 5.384615384615385,
+            "accuracy": 0.4166666666666667
+          },
+          "local": {
+            "regretPP": 1.5384615384615385,
+            "accuracy": 0.8333333333333334
+          },
+          "weighted": {
+            "regretPP": 1.5384615384615385,
+            "accuracy": 0.8333333333333334
+          }
+        },
+        "sympy__sympy": {
+          "overall": {
+            "regretPP": 1.5,
+            "accuracy": 0.4642857142857143
+          },
+          "local": {
+            "regretPP": 1.5454545454545454,
+            "accuracy": 0.6785714285714286
+          },
+          "weighted": {
+            "regretPP": 2.0,
+            "accuracy": 0.5714285714285714
+          }
+        }
+      },
+      "folds": {
+        "django__django": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 1.3028169014084507,
+              "accuracy": 0.6071428571428571,
+              "ties": 1
+            },
+            "test": 71,
+            "agents": 25,
+            "pairs": 20,
+            "different": 14,
+            "overall": {
+              "regretPP": 1.056338028169014,
+              "accuracy": 0.7142857142857143,
+              "ties": 2
+            },
+            "weighted": {
+              "regretPP": 1.267605633802817,
+              "accuracy": 0.6428571428571429,
+              "ties": 0
+            }
+          }
+        ],
+        "matplotlib__matplotlib": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 1.875,
+              "accuracy": 0.6666666666666666,
+              "ties": 0
+            },
+            "test": 16,
+            "agents": 25,
+            "pairs": 20,
+            "different": 12,
+            "overall": {
+              "regretPP": 3.4375,
+              "accuracy": 0.4166666666666667,
+              "ties": 2
+            },
+            "weighted": {
+              "regretPP": 1.875,
+              "accuracy": 0.6666666666666666,
+              "ties": 0
+            }
+          }
+        ],
+        "pylint-dev__pylint": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 6.0,
+              "accuracy": 0.375,
+              "ties": 2
+            },
+            "test": 5,
+            "agents": 25,
+            "pairs": 20,
+            "different": 8,
+            "overall": {
+              "regretPP": 5.0,
+              "accuracy": 0.4375,
+              "ties": 1
+            },
+            "weighted": {
+              "regretPP": 7.0,
+              "accuracy": 0.25,
+              "ties": 0
+            }
+          }
+        ],
+        "pytest-dev__pytest": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 1.5,
+              "accuracy": 0.6666666666666666,
+              "ties": 4
+            },
+            "test": 15,
+            "agents": 25,
+            "pairs": 20,
+            "different": 12,
+            "overall": {
+              "regretPP": 2.666666666666667,
+              "accuracy": 0.5416666666666666,
+              "ties": 1
+            },
+            "weighted": {
+              "regretPP": 1.6666666666666667,
+              "accuracy": 0.625,
+              "ties": 1
+            }
+          }
+        ],
+        "scikit-learn__scikit-learn": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 1.9642857142857142,
+              "accuracy": 0.7272727272727273,
+              "ties": 2
+            },
+            "test": 14,
+            "agents": 25,
+            "pairs": 20,
+            "different": 11,
+            "overall": {
+              "regretPP": 3.9285714285714284,
+              "accuracy": 0.6363636363636364,
+              "ties": 2
+            },
+            "weighted": {
+              "regretPP": 1.4285714285714286,
+              "accuracy": 0.8181818181818182,
+              "ties": 0
+            }
+          }
+        ],
+        "sphinx-doc__sphinx": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 1.5384615384615385,
+              "accuracy": 0.8333333333333334,
+              "ties": 0
+            },
+            "test": 13,
+            "agents": 25,
+            "pairs": 20,
+            "different": 12,
+            "overall": {
+              "regretPP": 5.384615384615385,
+              "accuracy": 0.4166666666666667,
+              "ties": 0
+            },
+            "weighted": {
+              "regretPP": 1.5384615384615385,
+              "accuracy": 0.8333333333333334,
+              "ties": 0
+            }
+          }
+        ],
+        "sympy__sympy": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 1.5454545454545454,
+              "accuracy": 0.6785714285714286,
+              "ties": 3
+            },
+            "test": 55,
+            "agents": 25,
+            "pairs": 20,
+            "different": 14,
+            "overall": {
+              "regretPP": 1.5,
+              "accuracy": 0.4642857142857143,
+              "ties": 1
+            },
+            "weighted": {
+              "regretPP": 2.0,
+              "accuracy": 0.5714285714285714,
+              "ties": 0
+            }
+          }
+        ]
+      }
+    },
+    "unseen": 207
+  },
+  "test": {
+    "summary": {
+      "overall": {
+        "regretPP": 0.28186257125275554,
+        "accuracy": 0.8582463802961863,
+        "weightedWins": 6,
+        "weightedLosses": 3,
+        "p": 0.5078125
+      },
+      "local": {
+        "regretPP": 0.23946763998883874,
+        "accuracy": 0.8707151303556803,
+        "weightedWins": 3,
+        "weightedLosses": 4,
+        "p": 1.0
+      },
+      "weighted": {
+        "regretPP": 0.2406552662501895,
+        "accuracy": 0.8694561333200986
+      }
+    },
+    "byRepo": {
+      "astropy__astropy": {
+        "overall": {
+          "regretPP": 0.3169014084507042,
+          "accuracy": 0.8584070796460177
+        },
+        "local": {
+          "regretPP": 0.39906103286384975,
+          "accuracy": 0.8495575221238938
+        },
+        "weighted": {
+          "regretPP": 0.36384976525821594,
+          "accuracy": 0.8495575221238938
+        }
+      },
+      "django__django": {
+        "overall": {
+          "regretPP": 0.04257907542579076,
+          "accuracy": 0.9661016949152542
+        },
+        "local": {
+          "regretPP": 0.05626520681265206,
+          "accuracy": 0.9661016949152542
+        },
+        "weighted": {
+          "regretPP": 0.05626520681265206,
+          "accuracy": 0.9661016949152542
+        }
+      },
+      "matplotlib__matplotlib": {
+        "overall": {
+          "regretPP": 0.34203980099502485,
+          "accuracy": 0.8363636363636363
+        },
+        "local": {
+          "regretPP": 0.18967661691542287,
+          "accuracy": 0.8681818181818182
+        },
+        "weighted": {
+          "regretPP": 0.19278606965174128,
+          "accuracy": 0.8636363636363636
+        }
+      },
+      "pydata__xarray": {
+        "overall": {
+          "regretPP": 0.3670634920634921,
+          "accuracy": 0.8468468468468469
+        },
+        "local": {
+          "regretPP": 0.33730158730158727,
+          "accuracy": 0.8558558558558559
+        },
+        "weighted": {
+          "regretPP": 0.3472222222222222,
+          "accuracy": 0.8558558558558559
+        }
+      },
+      "pylint-dev__pylint": {
+        "overall": {
+          "regretPP": 0.37698412698412703,
+          "accuracy": 0.8192771084337349
+        },
+        "local": {
+          "regretPP": 0.2976190476190476,
+          "accuracy": 0.8433734939759037
+        },
+        "weighted": {
+          "regretPP": 0.3571428571428571,
+          "accuracy": 0.8192771084337349
+        }
+      },
+      "pytest-dev__pytest": {
+        "overall": {
+          "regretPP": 0.411764705882353,
+          "accuracy": 0.7714285714285715
+        },
+        "local": {
+          "regretPP": 0.3480392156862745,
+          "accuracy": 0.8
+        },
+        "weighted": {
+          "regretPP": 0.3529411764705882,
+          "accuracy": 0.8
+        }
+      },
+      "scikit-learn__scikit-learn": {
+        "overall": {
+          "regretPP": 0.13661202185792348,
+          "accuracy": 0.9043478260869565
+        },
+        "local": {
+          "regretPP": 0.15710382513661203,
+          "accuracy": 0.8869565217391304
+        },
+        "weighted": {
+          "regretPP": 0.1320582877959927,
+          "accuracy": 0.9043478260869565
+        }
+      },
+      "sphinx-doc__sphinx": {
+        "overall": {
+          "regretPP": 0.46794871794871795,
+          "accuracy": 0.8018018018018018
+        },
+        "local": {
+          "regretPP": 0.2692307692307692,
+          "accuracy": 0.8378378378378378
+        },
+        "weighted": {
+          "regretPP": 0.2692307692307692,
+          "accuracy": 0.8288288288288288
+        }
+      },
+      "sympy__sympy": {
+        "overall": {
+          "regretPP": 0.07486979166666667,
+          "accuracy": 0.9196428571428571
+        },
+        "local": {
+          "regretPP": 0.10091145833333333,
+          "accuracy": 0.9285714285714286
+        },
+        "weighted": {
+          "regretPP": 0.09440104166666667,
+          "accuracy": 0.9375
+        }
+      }
+    },
+    "folds": {
+      "astropy__astropy": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.39906103286384975,
+            "accuracy": 0.8495575221238938,
+            "ties": 8
+          },
+          "test": 71,
+          "agents": 16,
+          "pairs": 120,
+          "different": 113,
+          "overall": {
+            "regretPP": 0.3169014084507042,
+            "accuracy": 0.8584070796460177,
+            "ties": 0
+          },
+          "weighted": {
+            "regretPP": 0.36384976525821594,
+            "accuracy": 0.8495575221238938,
+            "ties": 0
+          }
+        }
+      ],
+      "django__django": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.05626520681265206,
+            "accuracy": 0.9661016949152542,
+            "ties": 0
+          },
+          "test": 548,
+          "agents": 16,
+          "pairs": 120,
+          "different": 118,
+          "overall": {
+            "regretPP": 0.04257907542579076,
+            "accuracy": 0.9661016949152542,
+            "ties": 0
+          },
+          "weighted": {
+            "regretPP": 0.05626520681265206,
+            "accuracy": 0.9661016949152542,
+            "ties": 0
+          }
+        }
+      ],
+      "matplotlib__matplotlib": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.18967661691542287,
+            "accuracy": 0.8681818181818182,
+            "ties": 17
+          },
+          "test": 134,
+          "agents": 16,
+          "pairs": 120,
+          "different": 110,
+          "overall": {
+            "regretPP": 0.34203980099502485,
+            "accuracy": 0.8363636363636363,
+            "ties": 0
+          },
+          "weighted": {
+            "regretPP": 0.19278606965174128,
+            "accuracy": 0.8636363636363636,
+            "ties": 0
+          }
+        }
+      ],
+      "pydata__xarray": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.33730158730158727,
+            "accuracy": 0.8558558558558559,
+            "ties": 8
+          },
+          "test": 84,
+          "agents": 16,
+          "pairs": 120,
+          "different": 111,
+          "overall": {
+            "regretPP": 0.3670634920634921,
+            "accuracy": 0.8468468468468469,
+            "ties": 0
+          },
+          "weighted": {
+            "regretPP": 0.3472222222222222,
+            "accuracy": 0.8558558558558559,
+            "ties": 0
+          }
+        }
+      ],
+      "pylint-dev__pylint": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.2976190476190476,
+            "accuracy": 0.8433734939759037,
+            "ties": 18
+          },
+          "test": 42,
+          "agents": 16,
+          "pairs": 120,
+          "different": 83,
+          "overall": {
+            "regretPP": 0.37698412698412703,
+            "accuracy": 0.8192771084337349,
+            "ties": 0
+          },
+          "weighted": {
+            "regretPP": 0.3571428571428571,
+            "accuracy": 0.8192771084337349,
+            "ties": 0
+          }
+        }
+      ],
+      "pytest-dev__pytest": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.3480392156862745,
+            "accuracy": 0.8,
+            "ties": 10
+          },
+          "test": 85,
+          "agents": 16,
+          "pairs": 120,
+          "different": 105,
+          "overall": {
+            "regretPP": 0.411764705882353,
+            "accuracy": 0.7714285714285715,
+            "ties": 0
+          },
+          "weighted": {
+            "regretPP": 0.3529411764705882,
+            "accuracy": 0.8,
+            "ties": 0
+          }
+        }
+      ],
+      "scikit-learn__scikit-learn": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.15710382513661203,
+            "accuracy": 0.8869565217391304,
+            "ties": 2
+          },
+          "test": 183,
+          "agents": 16,
+          "pairs": 120,
+          "different": 115,
+          "overall": {
+            "regretPP": 0.13661202185792348,
+            "accuracy": 0.9043478260869565,
+            "ties": 0
+          },
+          "weighted": {
+            "regretPP": 0.1320582877959927,
+            "accuracy": 0.9043478260869565,
+            "ties": 0
+          }
+        }
+      ],
+      "sphinx-doc__sphinx": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.2692307692307692,
+            "accuracy": 0.8378378378378378,
+            "ties": 28
+          },
+          "test": 130,
+          "agents": 16,
+          "pairs": 120,
+          "different": 111,
+          "overall": {
+            "regretPP": 0.46794871794871795,
+            "accuracy": 0.8018018018018018,
+            "ties": 0
+          },
+          "weighted": {
+            "regretPP": 0.2692307692307692,
+            "accuracy": 0.8288288288288288,
+            "ties": 0
+          }
+        }
+      ],
+      "sympy__sympy": [
+        {
+          "train": 500,
+          "local": {
+            "regretPP": 0.10091145833333333,
+            "accuracy": 0.9285714285714286,
+            "ties": 2
+          },
+          "test": 256,
+          "agents": 16,
+          "pairs": 120,
+          "different": 112,
+          "overall": {
+            "regretPP": 0.07486979166666667,
+            "accuracy": 0.9196428571428571,
+            "ties": 0
+          },
+          "weighted": {
+            "regretPP": 0.09440104166666667,
+            "accuracy": 0.9375,
+            "ties": 0
+          }
+        }
+      ]
+    },
+    "withinTwoPP": {
+      "summary": {
+        "overall": {
+          "regretPP": 0.640322023069016,
+          "accuracy": 0.5756734006734007,
+          "weightedWins": 4,
+          "weightedLosses": 3,
+          "p": 1.0
+        },
+        "local": {
+          "regretPP": 0.5353714814563325,
+          "accuracy": 0.6395903479236813,
+          "weightedWins": 5,
+          "weightedLosses": 2,
+          "p": 0.453125
+        },
+        "weighted": {
+          "regretPP": 0.5150907009524774,
+          "accuracy": 0.6471099887766555
+        }
+      },
+      "byRepo": {
+        "astropy__astropy": {
+          "overall": {
+            "regretPP": 1.0563380281690142,
+            "accuracy": 0.5454545454545454
+          },
+          "local": {
+            "regretPP": 0.7629107981220656,
+            "accuracy": 0.6818181818181818
+          },
+          "weighted": {
+            "regretPP": 0.704225352112676,
+            "accuracy": 0.7272727272727273
+          }
+        },
+        "django__django": {
+          "overall": {
+            "regretPP": 0.3193430656934307,
+            "accuracy": 0.7272727272727273
+          },
+          "local": {
+            "regretPP": 0.4562043795620438,
+            "accuracy": 0.7272727272727273
+          },
+          "weighted": {
+            "regretPP": 0.4562043795620438,
+            "accuracy": 0.7272727272727273
+          }
+        },
+        "matplotlib__matplotlib": {
+          "overall": {
+            "regretPP": 1.181592039800995,
+            "accuracy": 0.375
+          },
+          "local": {
+            "regretPP": 0.40422885572139305,
+            "accuracy": 0.625
+          },
+          "weighted": {
+            "regretPP": 0.3109452736318408,
+            "accuracy": 0.625
+          }
+        },
+        "pydata__xarray": {
+          "overall": {
+            "regretPP": 0.7936507936507936,
+            "accuracy": 0.6
+          },
+          "local": {
+            "regretPP": 1.4384920634920635,
+            "accuracy": 0.45
+          },
+          "weighted": {
+            "regretPP": 1.1904761904761905,
+            "accuracy": 0.6
+          }
+        },
+        "pylint-dev__pylint": {
+          "overall": {
+            "regretPP": 0.7936507936507936,
+            "accuracy": 0.5
+          },
+          "local": {
+            "regretPP": 0.3968253968253968,
+            "accuracy": 0.6666666666666666
+          },
+          "weighted": {
+            "regretPP": 0.5952380952380952,
+            "accuracy": 0.5
+          }
+        },
+        "pytest-dev__pytest": {
+          "overall": {
+            "regretPP": 0.4901960784313726,
+            "accuracy": 0.5
+          },
+          "local": {
+            "regretPP": 0.29411764705882354,
+            "accuracy": 0.6666666666666666
+          },
+          "weighted": {
+            "regretPP": 0.4901960784313726,
+            "accuracy": 0.5
+          }
+        },
+        "scikit-learn__scikit-learn": {
+          "overall": {
+            "regretPP": 0.22768670309653916,
+            "accuracy": 0.8888888888888888
+          },
+          "local": {
+            "regretPP": 0.5009107468123861,
+            "accuracy": 0.7777777777777778
+          },
+          "weighted": {
+            "regretPP": 0.5009107468123861,
+            "accuracy": 0.7777777777777778
+          }
+        },
+        "sphinx-doc__sphinx": {
+          "overall": {
+            "regretPP": 0.7051282051282052,
+            "accuracy": 0.6
+          },
+          "local": {
+            "regretPP": 0.32051282051282054,
+            "accuracy": 0.55
+          },
+          "weighted": {
+            "regretPP": 0.1923076923076923,
+            "accuracy": 0.7
+          }
+        },
+        "sympy__sympy": {
+          "overall": {
+            "regretPP": 0.1953125,
+            "accuracy": 0.4444444444444444
+          },
+          "local": {
+            "regretPP": 0.244140625,
+            "accuracy": 0.6111111111111112
+          },
+          "weighted": {
+            "regretPP": 0.1953125,
+            "accuracy": 0.6666666666666666
+          }
+        }
+      },
+      "folds": {
+        "astropy__astropy": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 0.7629107981220656,
+              "accuracy": 0.6818181818181818,
+              "ties": 3
+            },
+            "test": 71,
+            "agents": 16,
+            "pairs": 12,
+            "different": 11,
+            "overall": {
+              "regretPP": 1.0563380281690142,
+              "accuracy": 0.5454545454545454,
+              "ties": 0
+            },
+            "weighted": {
+              "regretPP": 0.704225352112676,
+              "accuracy": 0.7272727272727273,
+              "ties": 0
+            }
+          }
+        ],
+        "django__django": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 0.4562043795620438,
+              "accuracy": 0.7272727272727273,
+              "ties": 0
+            },
+            "test": 548,
+            "agents": 16,
+            "pairs": 12,
+            "different": 11,
+            "overall": {
+              "regretPP": 0.3193430656934307,
+              "accuracy": 0.7272727272727273,
+              "ties": 0
+            },
+            "weighted": {
+              "regretPP": 0.4562043795620438,
+              "accuracy": 0.7272727272727273,
+              "ties": 0
+            }
+          }
+        ],
+        "matplotlib__matplotlib": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 0.40422885572139305,
+              "accuracy": 0.625,
+              "ties": 4
+            },
+            "test": 134,
+            "agents": 16,
+            "pairs": 12,
+            "different": 8,
+            "overall": {
+              "regretPP": 1.181592039800995,
+              "accuracy": 0.375,
+              "ties": 0
+            },
+            "weighted": {
+              "regretPP": 0.3109452736318408,
+              "accuracy": 0.625,
+              "ties": 0
+            }
+          }
+        ],
+        "pydata__xarray": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 1.4384920634920635,
+              "accuracy": 0.45,
+              "ties": 3
+            },
+            "test": 84,
+            "agents": 16,
+            "pairs": 12,
+            "different": 10,
+            "overall": {
+              "regretPP": 0.7936507936507936,
+              "accuracy": 0.6,
+              "ties": 0
+            },
+            "weighted": {
+              "regretPP": 1.1904761904761905,
+              "accuracy": 0.6,
+              "ties": 0
+            }
+          }
+        ],
+        "pylint-dev__pylint": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 0.3968253968253968,
+              "accuracy": 0.6666666666666666,
+              "ties": 2
+            },
+            "test": 42,
+            "agents": 16,
+            "pairs": 12,
+            "different": 6,
+            "overall": {
+              "regretPP": 0.7936507936507936,
+              "accuracy": 0.5,
+              "ties": 0
+            },
+            "weighted": {
+              "regretPP": 0.5952380952380952,
+              "accuracy": 0.5,
+              "ties": 0
+            }
+          }
+        ],
+        "pytest-dev__pytest": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 0.29411764705882354,
+              "accuracy": 0.6666666666666666,
+              "ties": 2
+            },
+            "test": 85,
+            "agents": 16,
+            "pairs": 12,
+            "different": 6,
+            "overall": {
+              "regretPP": 0.4901960784313726,
+              "accuracy": 0.5,
+              "ties": 0
+            },
+            "weighted": {
+              "regretPP": 0.4901960784313726,
+              "accuracy": 0.5,
+              "ties": 0
+            }
+          }
+        ],
+        "scikit-learn__scikit-learn": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 0.5009107468123861,
+              "accuracy": 0.7777777777777778,
+              "ties": 0
+            },
+            "test": 183,
+            "agents": 16,
+            "pairs": 12,
+            "different": 9,
+            "overall": {
+              "regretPP": 0.22768670309653916,
+              "accuracy": 0.8888888888888888,
+              "ties": 0
+            },
+            "weighted": {
+              "regretPP": 0.5009107468123861,
+              "accuracy": 0.7777777777777778,
+              "ties": 0
+            }
+          }
+        ],
+        "sphinx-doc__sphinx": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 0.32051282051282054,
+              "accuracy": 0.55,
+              "ties": 5
+            },
+            "test": 130,
+            "agents": 16,
+            "pairs": 12,
+            "different": 10,
+            "overall": {
+              "regretPP": 0.7051282051282052,
+              "accuracy": 0.6,
+              "ties": 0
+            },
+            "weighted": {
+              "regretPP": 0.1923076923076923,
+              "accuracy": 0.7,
+              "ties": 0
+            }
+          }
+        ],
+        "sympy__sympy": [
+          {
+            "train": 500,
+            "local": {
+              "regretPP": 0.244140625,
+              "accuracy": 0.6111111111111112,
+              "ties": 1
+            },
+            "test": 256,
+            "agents": 16,
+            "pairs": 12,
+            "different": 9,
+            "overall": {
+              "regretPP": 0.1953125,
+              "accuracy": 0.4444444444444444,
+              "ties": 0
+            },
+            "weighted": {
+              "regretPP": 0.1953125,
+              "accuracy": 0.6666666666666666,
+              "ties": 0
+            }
+          }
+        ]
+      }
+    },
+    "unseen": 1587
+  }
+}

@@ -1,0 +1,1030 @@
+{
+  "verified": {
+    "folds": {
+      "astropy__astropy": [
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 20.0
+          },
+          "local": {
+            "agents": [
+              "20250928_trae_doubao_seed_code",
+              "20260901_mini-v2.4.2_gemini-3-5-flash"
+            ],
+            "regretPP": 10.0
+          },
+          "weighted": {
+            "agents": [
+              "20250928_trae_doubao_seed_code"
+            ],
+            "regretPP": 20.0
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 40.0
+          },
+          "local": {
+            "agents": [
+              "20250928_trae_doubao_seed_code",
+              "20260901_mini-v2.4.2_gemini-3-5-flash"
+            ],
+            "regretPP": 10.0
+          },
+          "weighted": {
+            "agents": [
+              "20250928_trae_doubao_seed_code"
+            ],
+            "regretPP": 20.0
+          }
+        }
+      ],
+      "django__django": [
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20250819_ACoder"
+            ],
+            "regretPP": 10.638297872340425
+          },
+          "weighted": {
+            "agents": [
+              "20250819_ACoder"
+            ],
+            "regretPP": 10.638297872340425
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 4.3478260869565215
+          },
+          "local": {
+            "agents": [
+              "20251205_sonar-foundation-agent_claude-opus-4-5",
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 3.260869565217391
+          },
+          "weighted": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 4.3478260869565215
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 8.695652173913043
+          },
+          "local": {
+            "agents": [
+              "20251120_livesweagent_gemini-3-pro-preview"
+            ],
+            "regretPP": 13.043478260869565
+          },
+          "weighted": {
+            "agents": [
+              "20251120_livesweagent_gemini-3-pro-preview"
+            ],
+            "regretPP": 13.043478260869565
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20250928_trae_doubao_seed_code",
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 3.260869565217391
+          },
+          "local": {
+            "agents": [
+              "20251120_livesweagent_gemini-3-pro-preview"
+            ],
+            "regretPP": 2.1739130434782608
+          },
+          "weighted": {
+            "agents": [
+              "20251120_livesweagent_gemini-3-pro-preview"
+            ],
+            "regretPP": 2.1739130434782608
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 6.521739130434782
+          },
+          "local": {
+            "agents": [
+              "20251205_sonar-foundation-agent_claude-opus-4-5",
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 5.434782608695652
+          },
+          "weighted": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 6.521739130434782
+          }
+        }
+      ],
+      "matplotlib__matplotlib": [
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 14.285714285714286
+          },
+          "local": {
+            "agents": [
+              "20250902_atlassian-rovo-dev"
+            ],
+            "regretPP": 28.571428571428573
+          },
+          "weighted": {
+            "agents": [
+              "20250902_atlassian-rovo-dev"
+            ],
+            "regretPP": 28.571428571428573
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20250928_trae_doubao_seed_code",
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 0.0
+          },
+          "weighted": {
+            "agents": [
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 0.0
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20250928_trae_doubao_seed_code"
+            ],
+            "regretPP": 14.285714285714286
+          },
+          "weighted": {
+            "agents": [
+              "20250928_trae_doubao_seed_code"
+            ],
+            "regretPP": 14.285714285714286
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20250928_trae_doubao_seed_code",
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 14.285714285714286
+          },
+          "local": {
+            "agents": [
+              "20250928_trae_doubao_seed_code",
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 14.285714285714286
+          },
+          "weighted": {
+            "agents": [
+              "20250928_trae_doubao_seed_code"
+            ],
+            "regretPP": 14.285714285714286
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 16.666666666666668
+          },
+          "local": {
+            "agents": [
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 16.666666666666668
+          },
+          "weighted": {
+            "agents": [
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 16.666666666666668
+          }
+        }
+      ],
+      "pydata__xarray": [
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20250928_trae_doubao_seed_code"
+            ],
+            "regretPP": 0.0
+          },
+          "weighted": {
+            "agents": [
+              "20250928_trae_doubao_seed_code"
+            ],
+            "regretPP": 0.0
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 20.0
+          },
+          "local": {
+            "agents": [
+              "20250603_Refact_Agent_claude-4-sonnet",
+              "20250612_trae",
+              "20250710_bloop",
+              "20250915_JoyCode",
+              "20250928_trae_doubao_seed_code",
+              "20251021_SalesforceAIResearch_SAGE_bash_only",
+              "20251127_openhands_claude-opus-4-5",
+              "20251205_sonar-foundation-agent_claude-opus-4-5",
+              "20251215_livesweagent_claude-opus-4-5",
+              "20260217_mini-v2.0.0_claude-4-5-opus-high",
+              "20260217_mini-v2.0.0_minimax-2-5-high"
+            ],
+            "regretPP": 23.636363636363633
+          },
+          "weighted": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 20.0
+          }
+        }
+      ],
+      "scikit-learn__scikit-learn": [
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 14.285714285714286
+          },
+          "local": {
+            "agents": [
+              "20251015_Prometheus_v1.2.1_gpt5",
+              "20251127_openhands_claude-opus-4-5",
+              "20251205_sonar-foundation-agent_claude-opus-4-5",
+              "20251215_livesweagent_claude-opus-4-5",
+              "20260217_mini-v2.0.0_claude-4-5-opus-high"
+            ],
+            "regretPP": 11.428571428571427
+          },
+          "weighted": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 14.285714285714286
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20260217_mini-v2.0.0_claude-4-5-opus-high",
+              "20260217_mini-v2.0.0_claude-4-6-opus"
+            ],
+            "regretPP": 7.142857142857143
+          },
+          "weighted": {
+            "agents": [
+              "20260217_mini-v2.0.0_claude-4-5-opus-high"
+            ],
+            "regretPP": 0.0
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20260217_mini-v2.0.0_claude-4-5-opus-high"
+            ],
+            "regretPP": 0.0
+          },
+          "weighted": {
+            "agents": [
+              "20260217_mini-v2.0.0_claude-4-5-opus-high"
+            ],
+            "regretPP": 0.0
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20250928_trae_doubao_seed_code",
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20260217_mini-v2.0.0_claude-4-5-opus-high"
+            ],
+            "regretPP": 0.0
+          },
+          "weighted": {
+            "agents": [
+              "20260217_mini-v2.0.0_claude-4-5-opus-high"
+            ],
+            "regretPP": 0.0
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20250519_trae",
+              "20250612_trae",
+              "20250928_trae_doubao_seed_code",
+              "20260217_mini-v2.0.0_claude-4-5-opus-high"
+            ],
+            "regretPP": 12.5
+          },
+          "weighted": {
+            "agents": [
+              "20250928_trae_doubao_seed_code"
+            ],
+            "regretPP": 16.666666666666668
+          }
+        }
+      ],
+      "sphinx-doc__sphinx": [
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 11.11111111111111
+          },
+          "local": {
+            "agents": [
+              "20251015_Prometheus_v1.2.1_gpt5",
+              "20251124_mini-v1.16.0_claude-opus-4-5-20251101",
+              "20251215_livesweagent_claude-opus-4-5",
+              "20260217_mini-v2.0.0_claude-4-5-opus-high",
+              "20260217_mini-v2.0.0_minimax-2-5-high",
+              "20260901_mini-v2.4.2_gemini-3-5-flash"
+            ],
+            "regretPP": 5.555555555555555
+          },
+          "weighted": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 11.11111111111111
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 11.11111111111111
+          },
+          "local": {
+            "agents": [
+              "20260217_mini-v2.0.0_minimax-2-5-high",
+              "20260901_mini-v2.4.2_gemini-3-5-flash"
+            ],
+            "regretPP": 11.11111111111111
+          },
+          "weighted": {
+            "agents": [
+              "20260217_mini-v2.0.0_minimax-2-5-high"
+            ],
+            "regretPP": 11.11111111111111
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 33.333333333333336
+          },
+          "local": {
+            "agents": [
+              "20260217_mini-v2.0.0_claude-4-5-opus-high"
+            ],
+            "regretPP": 33.333333333333336
+          },
+          "weighted": {
+            "agents": [
+              "20260217_mini-v2.0.0_claude-4-5-opus-high"
+            ],
+            "regretPP": 33.333333333333336
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20250928_trae_doubao_seed_code",
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 11.11111111111111
+          },
+          "local": {
+            "agents": [
+              "20251015_Prometheus_v1.2.1_gpt5",
+              "20260901_mini-v2.4.2_gemini-3-5-flash"
+            ],
+            "regretPP": 16.666666666666668
+          },
+          "weighted": {
+            "agents": [
+              "20251015_Prometheus_v1.2.1_gpt5"
+            ],
+            "regretPP": 22.22222222222222
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20260901_mini-v2.4.2_gemini-3-5-flash"
+            ],
+            "regretPP": 25.0
+          },
+          "weighted": {
+            "agents": [
+              "20260217_mini-v2.0.0_claude-4-5-opus-high"
+            ],
+            "regretPP": 12.5
+          }
+        }
+      ],
+      "sympy__sympy": [
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20250804_epam-ai-run-claude-4-sonnet",
+              "20250819_ACoder",
+              "20250915_JoyCode",
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 6.666666666666667
+          },
+          "weighted": {
+            "agents": [
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 6.666666666666667
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 13.333333333333334
+          },
+          "local": {
+            "agents": [
+              "20251127_openhands_claude-opus-4-5",
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 16.666666666666668
+          },
+          "weighted": {
+            "agents": [
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 13.333333333333334
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251205_sonar-foundation-agent_claude-opus-4-5"
+            ],
+            "regretPP": 6.666666666666667
+          },
+          "local": {
+            "agents": [
+              "20250804_epam-ai-run-claude-4-sonnet"
+            ],
+            "regretPP": 13.333333333333334
+          },
+          "weighted": {
+            "agents": [
+              "20250804_epam-ai-run-claude-4-sonnet"
+            ],
+            "regretPP": 13.333333333333334
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20250928_trae_doubao_seed_code",
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 13.333333333333334
+          },
+          "local": {
+            "agents": [
+              "20250804_epam-ai-run-claude-4-sonnet"
+            ],
+            "regretPP": 13.333333333333334
+          },
+          "weighted": {
+            "agents": [
+              "20250804_epam-ai-run-claude-4-sonnet"
+            ],
+            "regretPP": 13.333333333333334
+          }
+        },
+        {
+          "overall": {
+            "agents": [
+              "20251215_livesweagent_claude-opus-4-5"
+            ],
+            "regretPP": 13.333333333333334
+          },
+          "local": {
+            "agents": [
+              "20250915_JoyCode",
+              "20260217_mini-v2.0.0_claude-4-6-opus"
+            ],
+            "regretPP": 16.666666666666668
+          },
+          "weighted": {
+            "agents": [
+              "20260217_mini-v2.0.0_claude-4-6-opus"
+            ],
+            "regretPP": 13.333333333333334
+          }
+        }
+      ]
+    },
+    "regretPP": {
+      "overall": 11.305235137533275,
+      "local": 11.624472461594175,
+      "weighted": 12.621855340964633
+    }
+  },
+  "lite": {
+    "folds": {
+      "django__django": [
+        {
+          "overall": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20241208_gru"
+            ],
+            "regretPP": 5.633802816901408
+          },
+          "weighted": {
+            "agents": [
+              "20241208_gru"
+            ],
+            "regretPP": 5.633802816901408
+          }
+        }
+      ],
+      "matplotlib__matplotlib": [
+        {
+          "overall": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 12.5
+          },
+          "local": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 12.5
+          },
+          "weighted": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 12.5
+          }
+        }
+      ],
+      "pylint-dev__pylint": [
+        {
+          "overall": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20240509_amazon-q-developer-agent-20240430-dev",
+              "20240612_MASAI_gpt4o",
+              "20240615_appmap-navie_gpt4o",
+              "20240617_factory_code_droid",
+              "20240721_amazon-q-developer-agent-20240719-dev",
+              "20240728_sweagent_gpt4o",
+              "20241208_gru",
+              "20250214_agentless_lite_o3_mini",
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 35.55555555555556
+          },
+          "weighted": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 0.0
+          }
+        }
+      ],
+      "pytest-dev__pytest": [
+        {
+          "overall": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 13.333333333333334
+          },
+          "local": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 13.333333333333334
+          },
+          "weighted": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 13.333333333333334
+          }
+        }
+      ],
+      "scikit-learn__scikit-learn": [
+        {
+          "overall": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+              "20250901_entroPO_R2E_QwenCoder30BA3B",
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 7.142857142857143
+          },
+          "weighted": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 0.0
+          }
+        }
+      ],
+      "sphinx-doc__sphinx": [
+        {
+          "overall": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 0.0
+          },
+          "weighted": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 0.0
+          }
+        }
+      ],
+      "sympy__sympy": [
+        {
+          "overall": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 5.454545454545454
+          },
+          "local": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 5.454545454545454
+          },
+          "weighted": {
+            "agents": [
+              "20250901_entroPO_R2E_QwenCoder30BA3B_tts"
+            ],
+            "regretPP": 5.454545454545454
+          }
+        }
+      ]
+    },
+    "regretPP": {
+      "overall": 4.46969696969697,
+      "local": 11.374299186170413,
+      "weighted": 5.274525943540028
+    }
+  },
+  "test": {
+    "folds": {
+      "astropy__astropy": [
+        {
+          "overall": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20240617_factory_code_droid"
+            ],
+            "regretPP": 2.816901408450704
+          },
+          "weighted": {
+            "agents": [
+              "20240617_factory_code_droid"
+            ],
+            "regretPP": 2.816901408450704
+          }
+        }
+      ],
+      "django__django": [
+        {
+          "overall": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 0.0
+          },
+          "weighted": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 0.0
+          }
+        }
+      ],
+      "matplotlib__matplotlib": [
+        {
+          "overall": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 3.7313432835820897
+          },
+          "local": {
+            "agents": [
+              "20240721_amazon-q-developer-agent-20240719-dev"
+            ],
+            "regretPP": 2.2388059701492535
+          },
+          "weighted": {
+            "agents": [
+              "20240721_amazon-q-developer-agent-20240719-dev"
+            ],
+            "regretPP": 2.2388059701492535
+          }
+        }
+      ],
+      "pydata__xarray": [
+        {
+          "overall": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20240620_sweagent_claude3.5sonnet"
+            ],
+            "regretPP": 0.0
+          },
+          "weighted": {
+            "agents": [
+              "20240721_amazon-q-developer-agent-20240719-dev"
+            ],
+            "regretPP": 5.9523809523809526
+          }
+        }
+      ],
+      "pylint-dev__pylint": [
+        {
+          "overall": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20240509_amazon-q-developer-agent-20240430-dev",
+              "20240615_appmap-navie_gpt4o",
+              "20240617_factory_code_droid",
+              "20240721_amazon-q-developer-agent-20240719-dev",
+              "20240728_sweagent_gpt4o"
+            ],
+            "regretPP": 0.9523809523809522
+          },
+          "weighted": {
+            "agents": [
+              "20240721_amazon-q-developer-agent-20240719-dev"
+            ],
+            "regretPP": 2.380952380952381
+          }
+        }
+      ],
+      "pytest-dev__pytest": [
+        {
+          "overall": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 4.705882352941177
+          },
+          "local": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 4.705882352941177
+          },
+          "weighted": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 4.705882352941177
+          }
+        }
+      ],
+      "scikit-learn__scikit-learn": [
+        {
+          "overall": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 2.73224043715847
+          },
+          "local": {
+            "agents": [
+              "20240628_autocoderover-v20240620"
+            ],
+            "regretPP": 3.278688524590164
+          },
+          "weighted": {
+            "agents": [
+              "20240628_autocoderover-v20240620"
+            ],
+            "regretPP": 3.278688524590164
+          }
+        }
+      ],
+      "sphinx-doc__sphinx": [
+        {
+          "overall": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 0.0
+          },
+          "weighted": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 0.0
+          }
+        }
+      ],
+      "sympy__sympy": [
+        {
+          "overall": {
+            "agents": [
+              "20240820_honeycomb"
+            ],
+            "regretPP": 0.0
+          },
+          "local": {
+            "agents": [
+              "20240628_autocoderover-v20240620"
+            ],
+            "regretPP": 2.734375
+          },
+          "weighted": {
+            "agents": [
+              "20240628_autocoderover-v20240620"
+            ],
+            "regretPP": 2.734375
+          }
+        }
+      ]
+    },
+    "regretPP": {
+      "overall": 1.2410517859646373,
+      "local": 1.8585593565013612,
+      "weighted": 2.6786651766071814
+    }
+  }
+}

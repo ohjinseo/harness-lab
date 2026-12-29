@@ -22,6 +22,12 @@ CSV의 열은 `agent,task,run,success`입니다. 구성 이름, 과제 ID, 실�
 
 [비교 조건과 도입 한계](docs/commercial-review.md) · [사전 실험 계획](benchmark/scale/protocol.md) · [전체 판정과 측정값](benchmark/scale/results.json)
 
+## 프로젝트에 맞는 후보 고르기
+
+공개 제출물 175개를 대상으로 지난 실적이 다음 과제의 결과를 얼마나 잘 예측하는지 확인했습니다. 전체 해결률이 2%p 이내로 비슷한 후보끼리 비교하면 프로젝트 실적을 반영한 방식도 방향 적중률이 58.84%에 그쳤습니다. 여러 후보 중 하나를 고를 때는 세 평가 세트 모두 전체 해결률 순위의 평균 손실이 더 작았습니다.
+
+`npm run target -- history.csv my-repo estimates.json`으로 전체 순위와 프로젝트별 순위가 다른지 확인할 수 있습니다. 입력 형식과 스킬 미사용 대조군을 두는 방법은 [프로젝트별 선택 실험과 스킬 평가 절차](docs/transfer.md)에 정리했습니다.
+
 ## Python과 Rust 프로젝트에서 재현하기
 
 Django ORM과 clap 명령행 파서의 버그를 각각 두 하네스에 맡겼습니다. 원본에서 실패하는 공식 회귀 검사를 먼저 확인하고, 제출물이 기존 동작을 보존하는지 별도 검사로 확인합니다. 대상은 Django의 ORM 관련 9개 테스트 묶음과 clap의 builder 테스트입니다.

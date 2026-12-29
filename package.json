@@ -21,7 +21,9 @@
     "benchmark:invariant": "node --experimental-strip-types experiment/invariant.mjs",
     "benchmark:native": "node --experimental-strip-types experiment/native-replay.mjs",
     "analyze": "node experiment/analyze.mjs",
-    "benchmark:scale": "uv run --no-project --python 3.13 --with-requirements benchmark/scale/requirements.txt python -B benchmark/scale/reference.py agentstats scipy numpy && node benchmark/scale/validate.mjs && node benchmark/scale/projects.mjs && node benchmark/scale/splits.mjs"
+    "benchmark:scale": "uv run --no-project --python 3.13 --with-requirements benchmark/scale/requirements.txt python -B benchmark/scale/reference.py agentstats scipy numpy && node benchmark/scale/validate.mjs && node benchmark/scale/projects.mjs && node benchmark/scale/splits.mjs",
+    "target": "python3 -B experiment/target.py",
+    "benchmark:transfer": "python3 -B benchmark/transfer/download.py && uv run --no-project --python 3.13 --with scipy==1.18.1 python -B benchmark/transfer/check.py && uv run --no-project --python 3.13 --with scipy==1.18.1 python -B benchmark/transfer/evaluate.py"
   },
   "type": "module",
   "dependencies": {
