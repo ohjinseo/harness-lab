@@ -1,6 +1,6 @@
 import type { Pair, Report, Run } from "./model";
 type Attempt = {
-  ms: number;
+  ms: number | null;
   tokens: number | null;
   error: string | null;
   checks: ("PASS" | "FAIL" | "ERROR")[];
@@ -18,6 +18,10 @@ type Experiment = {
   fingerprint: string;
   repeats: number;
   taskCount: number;
+  projects?: Record<
+    string,
+    { repo: string; base: string; kinds: ("fix" | "regression")[] }
+  >;
   trials: Trial[];
 };
 const arms = ["a", "b"] as const;
@@ -78,7 +82,7 @@ export function summarize(x: Experiment) {
     for (const k of arms) {
       const r = t[k];
       requireValid(
-        valid(r.ms) &&
+        (r.ms === null || valid(r.ms)) &&
           (r.tokens === null || valid(r.tokens)) &&
           (r.error === null ||
             (typeof r.error === "string" && r.error.length)) &&
@@ -104,7 +108,9 @@ export function summarize(x: Experiment) {
       solved: runs.filter(ok).length,
       errors: runs.filter((r) => r.error).length,
       passed: runs.flatMap((r) => r.checks).filter((v) => v === "PASS").length,
-      ms: runs.reduce((s, r) => s + r.ms, 0),
+      ms: runs.some((r) => r.ms === null)
+        ? null
+        : runs.reduce((s, r) => s + r.ms!, 0),
       tokens: runs.some((r) => r.tokens === null)
         ? null
         : runs.reduce((s, r) => s + r.tokens!, 0),
@@ -123,11 +129,60 @@ export function summarize(x: Experiment) {
         : deltaPP > 0
           ? "B 해결률 우세"
           : "A 해결률 우세";
+  const gained: { task: string; repeat: number }[] = [];
+  const lost: typeof gained = [];
+  const regressions: { task: string; repeat: number; check: string }[] = [];
+  const brokenBaseline: typeof regressions = [];
+  for (const t of x.trials) {
+    const id = { task: t.task, repeat: t.repeat };
+    const project =
+      x.projects && Object.hasOwn(x.projects, t.task)
+        ? x.projects[t.task]
+        : null;
+    if (project)
+      requireValid(
+        typeof project.repo === "string" &&
+          typeof project.base === "string" &&
+          Array.isArray(project.kinds) &&
+          project.kinds.length === t.names.length &&
+          project.kinds.every((v) => v === "fix" || v === "regression"),
+      );
+    if (t.a.error || t.b.error) continue;
+    if (ok(t.b) && !ok(t.a)) gained.push(id);
+    if (ok(t.a) && !ok(t.b)) lost.push(id);
+    t.names.forEach((check, i) => {
+      if (t.b.checks[i] === "PASS") return;
+      if (t.a.checks[i] === "PASS") regressions.push({ ...id, check });
+      if (project?.kinds[i] === "regression")
+        brokenBaseline.push({ ...id, check });
+    });
+  }
+  const decision =
+    p === null
+      ? "실행 오류로 교체 보류"
+      : brokenBaseline.length
+        ? "기존 동작 실패로 교체 보류"
+        : regressions.length
+          ? "신규 불일치 검토"
+          : verdict === "B 해결률 우세"
+            ? "B 교체 검토"
+            : "교체 근거 부족";
+  const extra = b.solved - a.solved;
+  const tokensPerExtraSolve =
+    extra > 0 && p !== null && a.tokens !== null && b.tokens !== null
+      ? (b.tokens - a.tokens) / extra
+      : null;
   return {
     a,
     b,
     total: x.trials.length,
     checks: x.trials.reduce((s, t) => s + t.names.length, 0),
+    gained,
+    lost,
+    regressions,
+    brokenBaseline,
+    decision,
+    tokensPerExtraSolve,
     deltaPP,
     verdict,
     wins,
@@ -148,13 +203,19 @@ export function experimentPair(x: Experiment): Pair {
     failed: !!s[k].errors,
     events: x.trials.map((t) => ({
       kind: "trial",
-      label: t.task + " #" + t.repeat,
+      label:
+        (x.projects && Object.hasOwn(x.projects, t.task)
+          ? x.projects[t.task].repo + " · "
+          : "") +
+        t.task +
+        " #" +
+        t.repeat,
       line: t.repeat,
       exit: null,
       success: ok(t[k]),
       details: [
         t[k].error ?? (ok(t[k]) ? "해결" : "미해결"),
-        t[k].ms + " ms",
+        t[k].ms === null ? "시간 미측정" : t[k].ms + " ms",
         (t[k].tokens ?? "미측정") + " 토큰",
       ].join(" · "),
     })),
@@ -163,9 +224,17 @@ export function experimentPair(x: Experiment): Pair {
     name: x.labels[i],
     cases: x.trials.flatMap((t) =>
       t.names.map((name, j) => ({
-        suite: t.task,
+        suite:
+          x.projects && Object.hasOwn(x.projects, t.task)
+            ? x.projects[t.task].repo + " · " + t.task
+            : t.task,
         class: "#" + t.repeat,
-        name,
+        name:
+          x.projects && Object.hasOwn(x.projects, t.task)
+            ? (x.projects[t.task].kinds[j] === "fix"
+                ? "[수정 전후 차이] "
+                : "[기존 동작] ") + name
+            : name,
         status: t[k].error ? ("SKIP" as const) : t[k].checks[j],
       })),
     ),
@@ -175,6 +244,6 @@ export function experimentPair(x: Experiment): Pair {
     a: run("a", 0),
     b: run("b", 1),
     reports: [report("a", 0), report("b", 1)],
-    experiment: `${s.verdict} · 해결 A ${s.a.solved}/${s.total} · B ${s.b.solved}/${s.total}　검사 통과 A ${s.a.passed}/${s.checks} · B ${s.b.passed}/${s.checks}　B 기준 ${s.wins}승 ${s.losses}패 ${s.ties}무 · ${s.p === null ? "p 미산출" : "p=" + s.p.toPrecision(3)} · ${x.fingerprint.slice(0, 8)}`,
+    experiment: `${s.decision} · 신규 해결 ${s.gained.length} · 해결 상실 ${s.lost.length} · 원본 동작 실패 ${s.brokenBaseline.length} · 해결 A ${s.a.solved}/${s.total} · B ${s.b.solved}/${s.total}　검사 통과 A ${s.a.passed}/${s.checks} · B ${s.b.passed}/${s.checks}　B 기준 ${s.wins}승 ${s.losses}패 ${s.ties}무 · ${s.p === null ? "p 미산출" : "p=" + s.p.toPrecision(3)} · ${x.fingerprint.slice(0, 8)}`,
   };
 }

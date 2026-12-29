@@ -34,3 +34,18 @@ console.log(
 );
 console.log(report.summary.verdict);
 if (p === null) process.exitCode = 2;
+
+console.log(
+  report.summary.decision,
+  "· 신규 해결",
+  report.summary.gained.length,
+  "· 해결 상실",
+  report.summary.lost.length,
+  "· 신규 실패 검사",
+  report.summary.regressions.length,
+);
+for (const item of report.summary.regressions)
+  console.log("  ", item.task, "#" + item.repeat, item.check);
+
+for (const item of report.summary.brokenBaseline)
+  console.log("원본 동작 실패", item.task, "#" + item.repeat, item.check);

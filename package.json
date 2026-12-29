@@ -13,7 +13,9 @@
     "benchmark:public": "node benchmark/agent/public.mjs",
     "benchmark:self": "python3 -B benchmark/agent/selftest.py",
     "benchmark:normalize": "node benchmark/agent/normalize.mjs",
-    "compare": "node --experimental-strip-types experiment/run.mjs"
+    "compare": "node --experimental-strip-types experiment/run.mjs",
+    "preflight": "node --experimental-strip-types experiment/preflight.mjs",
+    "benchmark:github": "node --experimental-strip-types experiment/replay.mjs"
   },
   "type": "module",
   "dependencies": {

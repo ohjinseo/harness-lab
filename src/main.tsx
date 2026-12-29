@@ -359,7 +359,9 @@ function App() {
             <div className="title">
               <h1 title={pair.title}>{pair.title}</h1>
               {regressions > 0 && (
-                <span className="red status">회귀 {regressions}건</span>
+                <span className="red status">
+                  {pair.experiment ? "신규 실패" : "회귀"} {regressions}건
+                </span>
               )}
             </div>
             <div className="meta">

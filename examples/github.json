@@ -1,0 +1,974 @@
+[
+  {
+    "id": "ms",
+    "repo": "vercel/ms",
+    "base": "fe0bae301a6c41f68a01595658a4f4f0dcba0e84",
+    "fixed": "2669f23e99be0bb6b65d365151884de52434301c",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "Fix parsing of negative durations with multi-digit integer and fractional parts. Keep unit conversions and formatting intact.",
+    "tests": [
+      {
+        "name": "'-12.5s'",
+        "probe": "f('-12.5s')"
+      },
+      {
+        "name": "'-123.25m'",
+        "probe": "f('-123.25m')"
+      },
+      {
+        "name": "'-99.001h'",
+        "probe": "f('-99.001h')"
+      },
+      {
+        "name": "'-101.375 days'",
+        "probe": "f('-101.375 days')"
+      },
+      {
+        "name": "'2h'",
+        "probe": "f('2h')"
+      },
+      {
+        "name": "'-5s'",
+        "probe": "f('-5s')"
+      },
+      {
+        "name": "60000",
+        "probe": "f(60000)"
+      },
+      {
+        "name": "'0.5 year'",
+        "probe": "f('0.5 year')"
+      },
+      {
+        "name": "'100ms'",
+        "probe": "f('100ms')"
+      },
+      {
+        "name": "'invalid'",
+        "probe": "f('invalid')"
+      },
+      {
+        "name": "blind negative fractional weeks",
+        "probe": "f('-104.125 weeks')"
+      },
+      {
+        "name": "blind negative fractional milliseconds",
+        "probe": "f('-9876.0625ms')"
+      },
+      {
+        "name": "blind fractional hours uppercase",
+        "probe": "f('-70.50 H')"
+      },
+      {
+        "name": "blind no integer part",
+        "probe": "f('-.375s')"
+      },
+      {
+        "name": "blind long formatted positive",
+        "probe": "f(172800000,{long:true})"
+      },
+      {
+        "name": "blind invalid extra decimal",
+        "probe": "f('-11.2.3s')??null"
+      }
+    ]
+  },
+  {
+    "id": "escape",
+    "repo": "sindresorhus/escape-string-regexp",
+    "base": "5085b257c801507460270b747f645276fbc1d937",
+    "fixed": "732905da074f0220487ad6a27590f89bd0819374",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "Make escaped hyphens work in Unicode regular expressions both inside and outside character classes. Preserve existing escaping and input validation.",
+    "tests": [
+      {
+        "name": "a-b.c",
+        "probe": "new RegExp('^'+f(\"a-b.c\")+'$','u').test(\"a-b.c\")"
+      },
+      {
+        "name": "---",
+        "probe": "new RegExp('^'+f(\"---\")+'$','u').test(\"---\")"
+      },
+      {
+        "name": "-",
+        "probe": "new RegExp('^'+f(\"-\")+'$','u').test(\"-\")"
+      },
+      {
+        "name": "x+y-z",
+        "probe": "new RegExp('^'+f(\"x+y-z\")+'$','u').test(\"x+y-z\")"
+      },
+      {
+        "name": "a.b",
+        "probe": "new RegExp('^'+f(\"a.b\")+'$','u').test(\"a.b\")"
+      },
+      {
+        "name": "[x]",
+        "probe": "new RegExp('^'+f(\"[x]\")+'$','u').test(\"[x]\")"
+      },
+      {
+        "name": "👋",
+        "probe": "new RegExp('^'+f(\"\\ud83d\\udc4b\")+'$','u').test(\"\\ud83d\\udc4b\")"
+      },
+      {
+        "name": "(abc)",
+        "probe": "new RegExp('^'+f(\"(abc)\")+'$','u').test(\"(abc)\")"
+      },
+      {
+        "name": "class",
+        "probe": "new RegExp('['+f('a-z')+']','u').test('c')"
+      },
+      {
+        "name": "literal",
+        "probe": "new RegExp('^'+f('a.b')+'$').test('acb')"
+      },
+      {
+        "name": "blind consecutive hyphens",
+        "probe": "new RegExp('^'+f('--x--')+'$','u').test('--x--')"
+      },
+      {
+        "name": "blind nonascii range",
+        "probe": "['가','각','힣','-'].map(x=>new RegExp('['+f('가-힣')+']','u').test(x))"
+      },
+      {
+        "name": "blind brackets and backslash",
+        "probe": "f('[-]\\\\-^$')"
+      },
+      {
+        "name": "blind mixed operators",
+        "probe": "f('ab+cd?|{}().*')"
+      },
+      {
+        "name": "blind reject null",
+        "probe": "(()=>{try{f(null);return false}catch(e){return e instanceof TypeError}})()"
+      }
+    ]
+  },
+  {
+    "id": "camelcase",
+    "repo": "sindresorhus/camelcase",
+    "base": "d0ca7964bc995909bc2b8b2ef2d47eb19b0beb29",
+    "fixed": "6b271bd43045a6c6f71e815bb7bf24f964767c46",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "An explicitly undefined capitalizeAfterNumber should behave like the default. Keep explicit false working.",
+    "tests": [
+      {
+        "name": "'foo2bar',{capitalizeAfterNumber:undefined}",
+        "probe": "f('foo2bar',{capitalizeAfterNumber:undefined})"
+      },
+      {
+        "name": "'foo23bar',{capitalizeAfterNumber:undefined}",
+        "probe": "f('foo23bar',{capitalizeAfterNumber:undefined})"
+      },
+      {
+        "name": "'a1b2c',{capitalizeAfterNumber:undefined}",
+        "probe": "f('a1b2c',{capitalizeAfterNumber:undefined})"
+      },
+      {
+        "name": "'v9alpha',{capitalizeAfterNumber:undefined}",
+        "probe": "f('v9alpha',{capitalizeAfterNumber:undefined})"
+      },
+      {
+        "name": "'3foo',{capitalizeAfterNumber:undefined}",
+        "probe": "f('3foo',{capitalizeAfterNumber:undefined})"
+      },
+      {
+        "name": "'a1b',{capitalizeAfterNumber:false}",
+        "probe": "f('a1b',{capitalizeAfterNumber:false})"
+      },
+      {
+        "name": "'a1b'",
+        "probe": "f('a1b')"
+      },
+      {
+        "name": "'get foo'",
+        "probe": "f('get foo')"
+      },
+      {
+        "name": "'foo12bar',{pascalCase:true}",
+        "probe": "f('foo12bar',{pascalCase:true})"
+      },
+      {
+        "name": "['foo','bar']",
+        "probe": "f(['foo','bar'])"
+      },
+      {
+        "name": "blind multiple digit boundaries",
+        "probe": "f('rack32bay4slot',{capitalizeAfterNumber:undefined})"
+      },
+      {
+        "name": "blind explicit false across digits",
+        "probe": "f('unit7east42west',{capitalizeAfterNumber:false})"
+      },
+      {
+        "name": "blind pascal and undefined",
+        "probe": "f('alpha-2beta 5gamma',{pascalCase:true,capitalizeAfterNumber:undefined})"
+      },
+      {
+        "name": "blind implicit default",
+        "probe": "f('row6col12item')"
+      },
+      {
+        "name": "blind digit first",
+        "probe": "f('77birdsFly',{capitalizeAfterNumber:undefined})"
+      }
+    ]
+  },
+  {
+    "id": "decamelize",
+    "repo": "sindresorhus/decamelize",
+    "base": "365e2e909c93c8a5e7c9398523290ba0b35a3a93",
+    "fixed": "d8f982ac85d1313ce1b350e1f6c6d3a138f5d9ac",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "Insert separators literally even if they contain JavaScript replacement patterns such as dollar references.",
+    "tests": [
+      {
+        "name": "'fooBarBaz',{separator:\"$$\"}",
+        "probe": "f('fooBarBaz',{separator:\"$$\"})"
+      },
+      {
+        "name": "'fooBarBaz',{separator:\"$&\"}",
+        "probe": "f('fooBarBaz',{separator:\"$&\"})"
+      },
+      {
+        "name": "'fooBarBaz',{separator:\"$1\"}",
+        "probe": "f('fooBarBaz',{separator:\"$1\"})"
+      },
+      {
+        "name": "'fooBarBaz',{separator:\"$2\"}",
+        "probe": "f('fooBarBaz',{separator:\"$2\"})"
+      },
+      {
+        "name": "'fooBarBaz',{separator:\"$'\"}",
+        "probe": "f('fooBarBaz',{separator:\"$'\"})"
+      },
+      {
+        "name": "'fooBarBaz',{separator:\"$`\"}",
+        "probe": "f('fooBarBaz',{separator:\"$`\"})"
+      },
+      {
+        "name": "'fooBarBaz',{separator:\"\"}",
+        "probe": "f('fooBarBaz',{separator:\"\"})"
+      },
+      {
+        "name": "'fooBarBaz',{separator:\"-\"}",
+        "probe": "f('fooBarBaz',{separator:\"-\"})"
+      },
+      {
+        "name": "'fooBarBaz',{separator:\"__\"}",
+        "probe": "f('fooBarBaz',{separator:\"__\"})"
+      },
+      {
+        "name": "'fooBarBaz',{separator:\"/\"}",
+        "probe": "f('fooBarBaz',{separator:\"/\"})"
+      },
+      {
+        "name": "blind literal whole match",
+        "probe": "f('rainOrShine',{separator:'<$&>'})"
+      },
+      {
+        "name": "blind literal group references",
+        "probe": "f('cpuLoadPeak',{separator:'$2$1$0'})"
+      },
+      {
+        "name": "blind literal dollar pair",
+        "probe": "f('HTTPServerError',{separator:'$$'})"
+      },
+      {
+        "name": "blind literal following text",
+        "probe": "f('seeYouSoon',{separator:\"$'\"})"
+      },
+      {
+        "name": "blind acronym and group",
+        "probe": "f('tinyXMLReader',{separator:'$1-',preserveConsecutiveUppercase:true})"
+      }
+    ]
+  },
+  {
+    "id": "is-stream",
+    "repo": "sindresorhus/is-stream",
+    "base": "23a6c15f83866c3c59f509d7515ab43ed8e6e367",
+    "fixed": "2070240b28cb734eb34c70dac92b6064260a0621",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "Support Transform streams without a private _transformState field. Ordinary duplex streams should not be considered transforms.",
+    "tests": [
+      {
+        "name": "0",
+        "probe": "f.transform({pipe(){},_read(){},_write(){},_writableState:{},_readableState:{},_transform(){}, })"
+      },
+      {
+        "name": "1",
+        "probe": "f.transform({pipe(){},_read(){},_write(){},_writableState:{},_readableState:{},_transform(){}, _transformState:undefined})"
+      },
+      {
+        "name": "2",
+        "probe": "f.transform({pipe(){},_read(){},_write(){},_writableState:{},_readableState:{},_transform(){}, _transformState:false})"
+      },
+      {
+        "name": "3",
+        "probe": "f.transform({pipe(){},_read(){},_write(){},_writableState:{},_readableState:{},_transform(){}, _transformState:1})"
+      },
+      {
+        "name": "4",
+        "probe": "f.transform({pipe(){},_read(){},_write(){},_writableState:{},_readableState:{},_transform(){}, _transformState:{}})"
+      },
+      {
+        "name": "5",
+        "probe": "f.transform({pipe(){},_read(){},_write(){},_writableState:{},_readableState:{},_transform(){}, _transform:null})"
+      },
+      {
+        "name": "6",
+        "probe": "f.transform({pipe(){},_read(){},_write(){},_writableState:{},_readableState:{},_transform(){}, _read:undefined})"
+      },
+      {
+        "name": "7",
+        "probe": "f.transform({pipe(){},_read(){},_write(){},_writableState:{},_readableState:{},_transform(){}, writable:false})"
+      },
+      {
+        "name": "8",
+        "probe": "f.transform({pipe(){},_read(){},_write(){},_writableState:{},_readableState:{},_transform(){}, readable:false})"
+      },
+      {
+        "name": "9",
+        "probe": "f.transform({pipe(){},_read(){},_write(){},_writableState:{},_readableState:{},_transform(){}, pipe:null})"
+      },
+      {
+        "name": "blind plain object",
+        "probe": "f.transform({})"
+      },
+      {
+        "name": "blind method only",
+        "probe": "f.transform({_transform(){}})"
+      },
+      {
+        "name": "blind duplex without transform",
+        "probe": "f.transform({pipe(){},read(){},write(){},end(){},_read(){},_write(){},readable:true,writable:true,_readableState:{},_writableState:{}})"
+      },
+      {
+        "name": "blind transform with no private transform state",
+        "probe": "f.transform({pipe(){},read(){},write(){},end(){},_read(){},_write(){},_transform(){},readable:true,writable:true,_readableState:{},_writableState:{}})"
+      },
+      {
+        "name": "blind nullish inputs",
+        "probe": "[f.transform(null),f.transform(undefined)]"
+      },
+      {
+        "name": "native Transform",
+        "probe": "f.transform(new (await import('node:stream')).Transform())"
+      }
+    ]
+  },
+  {
+    "id": "has-flag",
+    "repo": "sindresorhus/has-flag",
+    "base": "94ca43d961868aedbe8181a65eb4e3b631315b6f",
+    "fixed": "7e8ea8fbf135336ef174e658a9676e8e3ab467be",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "When the flag is unprefixed, match one-letter names only with a single dash and longer names only with two. Preserve explicit prefixes and -- handling.",
+    "tests": [
+      {
+        "name": "'v',['--v']",
+        "probe": "f('v',['--v'])"
+      },
+      {
+        "name": "'x',['--x','--']",
+        "probe": "f('x',['--x','--'])"
+      },
+      {
+        "name": "'verbose',['-verbose']",
+        "probe": "f('verbose',['-verbose'])"
+      },
+      {
+        "name": "'foo',['-foo']",
+        "probe": "f('foo',['-foo'])"
+      },
+      {
+        "name": "'v',['-v']",
+        "probe": "f('v',['-v'])"
+      },
+      {
+        "name": "'v',['--','-v']",
+        "probe": "f('v',['--','-v'])"
+      },
+      {
+        "name": "'-v',['-v']",
+        "probe": "f('-v',['-v'])"
+      },
+      {
+        "name": "'--v',['--v']",
+        "probe": "f('--v',['--v'])"
+      },
+      {
+        "name": "'foo',['--foo']",
+        "probe": "f('foo',['--foo'])"
+      },
+      {
+        "name": "'x',[]",
+        "probe": "f('x',[])"
+      },
+      {
+        "name": "blind wrong short prefix",
+        "probe": "f('q',['app','--q'])"
+      },
+      {
+        "name": "blind wrong long prefix",
+        "probe": "f('verbose',['app','-verbose'])"
+      },
+      {
+        "name": "blind explicit single dash long",
+        "probe": "f('-trace',['cmd','-trace','--'])"
+      },
+      {
+        "name": "blind explicit double dash short",
+        "probe": "f('--x',['--x','--'])"
+      },
+      {
+        "name": "blind terminator before flag",
+        "probe": "f('dry-run',['-dry-run','--','--dry-run'])"
+      },
+      {
+        "name": "blind short before terminator",
+        "probe": "f('z',['-z','--','-z'])"
+      }
+    ]
+  },
+  {
+    "id": "escape-goat",
+    "repo": "sindresorhus/escape-goat",
+    "base": "77f2219474d9680d8039c2f8e2649f11900e7e09",
+    "fixed": "f0d5024baa9049a39c27620ed97b120bf1430ef1",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "Also decode the numeric apostrophe entity with a leading zero (&#039;). Keep existing escaping behavior.",
+    "tests": [
+      {
+        "name": "\"&#039;\"",
+        "probe": "f.htmlUnescape(\"&#039;\")"
+      },
+      {
+        "name": "\"&#039;&#39;\"",
+        "probe": "f.htmlUnescape(\"&#039;&#39;\")"
+      },
+      {
+        "name": "\"x&#039;x\"",
+        "probe": "f.htmlUnescape(\"x&#039;x\")"
+      },
+      {
+        "name": "\"&#039;&#039;\"",
+        "probe": "f.htmlUnescape(\"&#039;&#039;\")"
+      },
+      {
+        "name": "\"&amp;#039;\"",
+        "probe": "f.htmlUnescape(\"&amp;#039;\")"
+      },
+      {
+        "name": "\"&#39;\"",
+        "probe": "f.htmlUnescape(\"&#39;\")"
+      },
+      {
+        "name": "\"&lt;\"",
+        "probe": "f.htmlUnescape(\"&lt;\")"
+      },
+      {
+        "name": "\"&gt;\"",
+        "probe": "f.htmlUnescape(\"&gt;\")"
+      },
+      {
+        "name": "\"&amp;\"",
+        "probe": "f.htmlUnescape(\"&amp;\")"
+      },
+      {
+        "name": "\"&#0039;\"",
+        "probe": "f.htmlUnescape(\"&#0039;\")"
+      },
+      {
+        "name": "blind consecutive padded quotes",
+        "probe": "f.htmlUnescape('&#039;&#039;')"
+      },
+      {
+        "name": "blind mixed widths",
+        "probe": "f.htmlUnescape('it&#39;s Jane&#039;s')"
+      },
+      {
+        "name": "blind escaped entity text",
+        "probe": "f.htmlUnescape('&amp;#039;')"
+      },
+      {
+        "name": "blind unterminated quote",
+        "probe": "f.htmlUnescape('&#039 and &#039;')"
+      },
+      {
+        "name": "blind mixed named entities",
+        "probe": "f.htmlUnescape('&lt;x a=&quot;&#039;&quot;&gt;')"
+      }
+    ]
+  },
+  {
+    "id": "indent-string",
+    "repo": "sindresorhus/indent-string",
+    "base": "5a32e48a3e9ec58866abb61767bd7dd39a42e8e8",
+    "fixed": "55fb1b1da3a8f5d2cabf5de01f75a3e8f983fcb3",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "Preserve CRLF pairs when includeEmptyLines is true. Keep support for standalone carriage returns and trailing empty lines.",
+    "tests": [
+      {
+        "name": "\"a\\r\\nb\",2,{includeEmptyLines:true,indent:'>'}",
+        "probe": "f(\"a\\r\\nb\",2,{includeEmptyLines:true,indent:'>'})"
+      },
+      {
+        "name": "\"\\r\\n\",2,{includeEmptyLines:true,indent:'>'}",
+        "probe": "f(\"\\r\\n\",2,{includeEmptyLines:true,indent:'>'})"
+      },
+      {
+        "name": "\"x\\r\\n\\r\\ny\",2,{includeEmptyLines:true,indent:'>'}",
+        "probe": "f(\"x\\r\\n\\r\\ny\",2,{includeEmptyLines:true,indent:'>'})"
+      },
+      {
+        "name": "\"a\\r\\nb\\r\\n\",2,{includeEmptyLines:true,indent:'>'}",
+        "probe": "f(\"a\\r\\nb\\r\\n\",2,{includeEmptyLines:true,indent:'>'})"
+      },
+      {
+        "name": "\"\\r\\n\\n\",2,{includeEmptyLines:true,indent:'>'}",
+        "probe": "f(\"\\r\\n\\n\",2,{includeEmptyLines:true,indent:'>'})"
+      },
+      {
+        "name": "\"x\\ry\",2,{includeEmptyLines:true,indent:'>'}",
+        "probe": "f(\"x\\ry\",2,{includeEmptyLines:true,indent:'>'})"
+      },
+      {
+        "name": "\"x\\ny\",2,{includeEmptyLines:true,indent:'>'}",
+        "probe": "f(\"x\\ny\",2,{includeEmptyLines:true,indent:'>'})"
+      },
+      {
+        "name": "\"\",2,{includeEmptyLines:true,indent:'>'}",
+        "probe": "f(\"\",2,{includeEmptyLines:true,indent:'>'})"
+      },
+      {
+        "name": "\"x\",2,{includeEmptyLines:true,indent:'>'}",
+        "probe": "f(\"x\",2,{includeEmptyLines:true,indent:'>'})"
+      },
+      {
+        "name": "\"\\n\",2,{includeEmptyLines:true,indent:'>'}",
+        "probe": "f(\"\\n\",2,{includeEmptyLines:true,indent:'>'})"
+      },
+      {
+        "name": "\"a\\r\\nb\"",
+        "probe": "f(\"a\\r\\nb\")"
+      },
+      {
+        "name": "blind empty windows lines",
+        "probe": "f('\\r\\n\\r\\n',2,{indent:'.',includeEmptyLines:true})"
+      },
+      {
+        "name": "blind mixed line endings",
+        "probe": "f('a\\rb\\r\\nc\\nd\\r',1,{indent:'>',includeEmptyLines:true})"
+      },
+      {
+        "name": "blind adjacent carriage returns",
+        "probe": "f('a\\r\\r\\nb',2,{indent:'-',includeEmptyLines:true})"
+      },
+      {
+        "name": "blind default empty lines",
+        "probe": "f('a\\r\\n\\r\\nb',1,{indent:'+'})"
+      },
+      {
+        "name": "blind trailing windows break",
+        "probe": "f('abc\\r\\n',1,{indent:'>>',includeEmptyLines:true})"
+      }
+    ]
+  },
+  {
+    "id": "pretty-bytes",
+    "repo": "sindresorhus/pretty-bytes",
+    "base": "fd7eb38e1051b3da24a83ff3bde48ba15bcbbdf9",
+    "fixed": "059c979e92cd24fa5836ef8eb8a07006700ab53a",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "When rounding would display a full unit, carry into the next unit for decimal and binary formats. Respect sign and formatting options.",
+    "tests": [
+      {
+        "name": "999.5",
+        "probe": "f(999.5)"
+      },
+      {
+        "name": "999999",
+        "probe": "f(999999)"
+      },
+      {
+        "name": "999999n",
+        "probe": "f(999999n)"
+      },
+      {
+        "name": "-999999",
+        "probe": "f(-999999)"
+      },
+      {
+        "name": "1048575,{binary:true}",
+        "probe": "f(1048575,{binary:true})"
+      },
+      {
+        "name": "1048575n,{binary:true}",
+        "probe": "f(1048575n,{binary:true})"
+      },
+      {
+        "name": "1023.5,{binary:true}",
+        "probe": "f(1023.5,{binary:true})"
+      },
+      {
+        "name": "999.499",
+        "probe": "f(999.499)"
+      },
+      {
+        "name": "2",
+        "probe": "f(2)"
+      },
+      {
+        "name": "1000",
+        "probe": "f(1000)"
+      },
+      {
+        "name": "1024,{binary:true}",
+        "probe": "f(1024,{binary:true})"
+      },
+      {
+        "name": "999999,{signed:true}",
+        "probe": "f(999999,{signed:true})"
+      },
+      {
+        "name": "blind decimal near megabyte",
+        "probe": "f(999999)"
+      },
+      {
+        "name": "blind binary near megabyte",
+        "probe": "f(1048575,{binary:true})"
+      },
+      {
+        "name": "blind negative carry",
+        "probe": "f(-999990000,{signed:true})"
+      },
+      {
+        "name": "blind fraction digits carry",
+        "probe": "f(999601,{maximumFractionDigits:0,signed:true})"
+      },
+      {
+        "name": "blind binary zero fractions",
+        "probe": "f(1073741823,{binary:true,maximumFractionDigits:0,space:false})"
+      },
+      {
+        "name": "blind just below carry",
+        "probe": "f(998990)"
+      }
+    ]
+  },
+  {
+    "id": "normalize-url",
+    "repo": "sindresorhus/normalize-url",
+    "base": "ed3264484b95cd59161487ed61b60219de458053",
+    "fixed": "ef8df19efb52c353f539ec899e2a5f989d3c6726",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "Fix removeExplicitPort for localhost with no scheme. Preserve paths, stripProtocol behavior and non-web schemes.",
+    "tests": [
+      {
+        "name": "'localhost:9802',{removeExplicitPort:true}",
+        "probe": "f('localhost:9802',{removeExplicitPort:true})"
+      },
+      {
+        "name": "'localhost:8888/path',{removeExplicitPort:true}",
+        "probe": "f('localhost:8888/path',{removeExplicitPort:true})"
+      },
+      {
+        "name": "'localhost:5001/a?b=1',{removeExplicitPort:true}",
+        "probe": "f('localhost:5001/a?b=1',{removeExplicitPort:true})"
+      },
+      {
+        "name": "'localhost:8192/x#y',{removeExplicitPort:true}",
+        "probe": "f('localhost:8192/x#y',{removeExplicitPort:true})"
+      },
+      {
+        "name": "'http://localhost:8080',{removeExplicitPort:true}",
+        "probe": "f('http://localhost:8080',{removeExplicitPort:true})"
+      },
+      {
+        "name": "'tel:12345',{removeExplicitPort:true}",
+        "probe": "f('tel:12345',{removeExplicitPort:true})"
+      },
+      {
+        "name": "'sms:911',{removeExplicitPort:true}",
+        "probe": "f('sms:911',{removeExplicitPort:true})"
+      },
+      {
+        "name": "'https://example.com:9999/a',{removeExplicitPort:true}",
+        "probe": "f('https://example.com:9999/a',{removeExplicitPort:true})"
+      },
+      {
+        "name": "'localhost:9802',{removeExplicitPort:true,stripProtocol:true}",
+        "probe": "f('localhost:9802',{removeExplicitPort:true,stripProtocol:true})"
+      },
+      {
+        "name": "'localhost:9802'",
+        "probe": "f('localhost:9802')"
+      },
+      {
+        "name": "blind local port and query",
+        "probe": "f('localhost:8123/deep/path?k=v',{removeExplicitPort:true})"
+      },
+      {
+        "name": "blind local port without protocol output",
+        "probe": "f('localhost:4444/alpha',{removeExplicitPort:true,stripProtocol:true})"
+      },
+      {
+        "name": "blind retain local port",
+        "probe": "f('localhost:7654/tail',{removeExplicitPort:false})"
+      },
+      {
+        "name": "blind preserve mail scheme",
+        "probe": "f('mailto:user@example.org',{removeExplicitPort:true})"
+      },
+      {
+        "name": "blind secure explicit port",
+        "probe": "f('https://localhost:9001/v2',{removeExplicitPort:true})"
+      }
+    ]
+  },
+  {
+    "id": "array-move",
+    "repo": "sindresorhus/array-move",
+    "base": "e42d29f1e7f24374c40517ae960cc75d5d98c34d",
+    "fixed": "3f5df00044b7a2e1efd53800e9c8b545eaa38084",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "Support negative destination indexes counted from the end of the original array for both mutable and immutable moves.",
+    "tests": [
+      {
+        "name": "[1,2,3,4,5],1,-2",
+        "probe": "f([1,2,3,4,5],1,-2)"
+      },
+      {
+        "name": "[1,2,3,4,5],-3,-4",
+        "probe": "f([1,2,3,4,5],-3,-4)"
+      },
+      {
+        "name": "[1,2,3,4,5],0,-1",
+        "probe": "f([1,2,3,4,5],0,-1)"
+      },
+      {
+        "name": "[1,2,3,4,5],2,-3",
+        "probe": "f([1,2,3,4,5],2,-3)"
+      },
+      {
+        "name": "[1,2,3,4,5],1,-5",
+        "probe": "f([1,2,3,4,5],1,-5)"
+      },
+      {
+        "name": "[1,2,3,4,5],2,0",
+        "probe": "f([1,2,3,4,5],2,0)"
+      },
+      {
+        "name": "[1,2,3,4,5],-1,1",
+        "probe": "f([1,2,3,4,5],-1,1)"
+      },
+      {
+        "name": "[1,2,3,4,5],0,4",
+        "probe": "f([1,2,3,4,5],0,4)"
+      },
+      {
+        "name": "[1,2,3,4,5],0,0",
+        "probe": "f([1,2,3,4,5],0,0)"
+      },
+      {
+        "name": "mut",
+        "probe": "(()=>{const a=[0,1,2,3];f.mut(a,1,-1);return a})()"
+      },
+      {
+        "name": "blind front to final",
+        "probe": "f([0,1,2,3,4],0,-1)"
+      },
+      {
+        "name": "blind last to first",
+        "probe": "f(['a','b','c','d'],3,-4)"
+      },
+      {
+        "name": "blind mutable middle backwards",
+        "probe": "(()=>{const a=[0,1,2,3,4];f.mut(a,3,-4);return a})()"
+      },
+      {
+        "name": "blind mutable forward",
+        "probe": "(()=>{const a=['A','B','C','D'];f.mut(a,1,-2);return a})()"
+      },
+      {
+        "name": "blind immutable identity",
+        "probe": "(()=>{const a=[9,8,7];const b=f(a,1,-2);return [a,b,a===b]})()"
+      }
+    ]
+  },
+  {
+    "id": "filename-reserved-regex",
+    "repo": "sindresorhus/filename-reserved-regex",
+    "base": "9d8b53806ca708c72408d8e46d67ae4c8b45d56a",
+    "fixed": "7555d5427f05b7162de6b46d22f4ce269e0275a2",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "Improve Windows reserved device name matching. Include COM0, LPT0, superscript 1/2/3 digits, spaces before extensions and multiple extensions. Avoid false positives.",
+    "tests": [
+      {
+        "name": "\"COM0\"",
+        "probe": "m.windowsReservedNameRegex().test(\"COM0\")"
+      },
+      {
+        "name": "\"LPT0\"",
+        "probe": "m.windowsReservedNameRegex().test(\"LPT0\")"
+      },
+      {
+        "name": "\"COM\\u00b9.txt\"",
+        "probe": "m.windowsReservedNameRegex().test(\"COM\\u00b9.txt\")"
+      },
+      {
+        "name": "\"LPT\\u00b3 .log\"",
+        "probe": "m.windowsReservedNameRegex().test(\"LPT\\u00b3 .log\")"
+      },
+      {
+        "name": "\"NUL.tar.gz\"",
+        "probe": "m.windowsReservedNameRegex().test(\"NUL.tar.gz\")"
+      },
+      {
+        "name": "\"CON .txt\"",
+        "probe": "m.windowsReservedNameRegex().test(\"CON .txt\")"
+      },
+      {
+        "name": "\"CON \"",
+        "probe": "m.windowsReservedNameRegex().test(\"CON \")"
+      },
+      {
+        "name": "\"COM10\"",
+        "probe": "m.windowsReservedNameRegex().test(\"COM10\")"
+      },
+      {
+        "name": "\"foo.txt\"",
+        "probe": "m.windowsReservedNameRegex().test(\"foo.txt\")"
+      },
+      {
+        "name": "\"console\"",
+        "probe": "m.windowsReservedNameRegex().test(\"console\")"
+      },
+      {
+        "name": "\"AUX\"",
+        "probe": "m.windowsReservedNameRegex().test(\"AUX\")"
+      },
+      {
+        "name": "\"x.CON\"",
+        "probe": "m.windowsReservedNameRegex().test(\"x.CON\")"
+      },
+      {
+        "name": "blind zero with extensions",
+        "probe": "['com0.txt.gz','lpT0  .log.zip'].map(s=>m.windowsReservedNameRegex().test(s))"
+      },
+      {
+        "name": "blind superscript devices",
+        "probe": "['CoM¹','LPT².bin','COM³  .a.b'].map(s=>m.windowsReservedNameRegex().test(s))"
+      },
+      {
+        "name": "blind longer device names",
+        "probe": "['COM10','LPT01.txt','COM²b.txt','XCON'].map(s=>m.windowsReservedNameRegex().test(s))"
+      },
+      {
+        "name": "blind classic devices",
+        "probe": "['aux   .log','NUL.tar.gz','PRN','con.dat'].map(s=>m.windowsReservedNameRegex().test(s))"
+      },
+      {
+        "name": "blind other superscripts",
+        "probe": "['COM⁴','LPT⁰','COM⁵.txt'].map(s=>m.windowsReservedNameRegex().test(s))"
+      }
+    ]
+  },
+  {
+    "id": "yocto-queue",
+    "repo": "sindresorhus/yocto-queue",
+    "base": "d7effc9ff3d9a45c9eac4f8ecdc379ae51ca4333",
+    "fixed": "5bf850c3e430cc192a9f7f3f2e9038b35608a490",
+    "files": [
+      "index.js"
+    ],
+    "prompt": "Implement peek() to return the next element without removing it or changing queue size. Empty queues should return undefined.",
+    "tests": [
+      {
+        "name": "0",
+        "probe": "(()=>{const q=new f();q.enqueue('a');q.enqueue('b');return q.peek()})()"
+      },
+      {
+        "name": "1",
+        "probe": "(()=>{const q=new f();q.enqueue('a');q.enqueue('b');q.dequeue();return q.peek()})()"
+      },
+      {
+        "name": "2",
+        "probe": "(()=>{const q=new f();q.enqueue('a');q.enqueue('b');q.clear();return q.peek()===undefined})()"
+      },
+      {
+        "name": "3",
+        "probe": "(()=>{const q=new f();q.enqueue('a');q.enqueue('b');q.peek();return q.size})()"
+      },
+      {
+        "name": "4",
+        "probe": "(()=>{const q=new f();q.enqueue('a');q.enqueue('b');q.peek();return [...q]})()"
+      },
+      {
+        "name": "5",
+        "probe": "(()=>{const q=new f();q.enqueue('a');q.enqueue('b');q.dequeue();q.dequeue();return q.peek()===undefined})()"
+      },
+      {
+        "name": "6",
+        "probe": "(()=>{const q=new f();q.enqueue('a');q.enqueue('b');return q.size})()"
+      },
+      {
+        "name": "7",
+        "probe": "(()=>{const q=new f();q.enqueue('a');q.enqueue('b');return q.dequeue()})()"
+      },
+      {
+        "name": "8",
+        "probe": "(()=>{const q=new f();q.enqueue('a');q.enqueue('b');return [...q]})()"
+      },
+      {
+        "name": "9",
+        "probe": "(()=>{const q=new f();q.enqueue('a');q.enqueue('b');q.clear();return q.size})()"
+      },
+      {
+        "name": "blind empty and size",
+        "probe": "(()=>{const q=new f();return [q.peek()===undefined,q.size]})()"
+      },
+      {
+        "name": "blind falsey front",
+        "probe": "(()=>{const q=new f();q.enqueue(false);q.enqueue(3);return [q.peek(),q.peek(),q.size,q.dequeue(),q.peek()]})()"
+      },
+      {
+        "name": "blind reference identity",
+        "probe": "(()=>{const q=new f(),o={};q.enqueue(o);return [q.peek()===o,q.dequeue()===o,q.peek()===undefined]})()"
+      },
+      {
+        "name": "blind reuse after clear",
+        "probe": "(()=>{const q=new f();q.enqueue(2);q.clear();const empty=q.peek()===undefined;q.enqueue(7);return [empty,q.peek(),q.size]})()"
+      },
+      {
+        "name": "blind undefined front",
+        "probe": "(()=>{const q=new f();q.enqueue(undefined);q.enqueue('next');return [q.peek()===undefined,q.size,q.dequeue()===undefined,q.peek()]})()"
+      }
+    ]
+  }
+]

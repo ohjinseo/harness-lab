@@ -1,4 +1,6 @@
-import { spawn } from "node:child_process";
+import { execute } from "./process.mjs";
+export { usage } from "./process.mjs";
+import { validProject, withProjects } from "./github.mjs";
 import { createHash } from "node:crypto";
 import { mkdtemp, writeFile, readFile, rm, lstat } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -44,78 +46,19 @@ export function validate(config, tasks) {
       (t) =>
         nonempty(t.id) &&
         nonempty(t.prompt) &&
-        nonempty(t.starter) &&
         Array.isArray(t.tests) &&
         t.tests.length &&
         new Set(t.tests.map((c) => c.name)).size === t.tests.length &&
-        t.tests.every(
-          (c) =>
-            nonempty(c.name) &&
-            Object.hasOwn(c, "input") &&
-            Object.hasOwn(c, "expected"),
-        ),
+        t.tests.every((c) => nonempty(c.name)) &&
+        (Object.hasOwn(t, "repo")
+          ? validProject(t)
+          : nonempty(t.starter) &&
+            t.tests.every(
+              (c) => Object.hasOwn(c, "input") && Object.hasOwn(c, "expected"),
+            )),
     )
   )
     throw Error("과제 또는 검사 정의 오류");
-}
-export function usage(output) {
-  let tokens = null;
-  for (const line of output.split("\n")) {
-    try {
-      const event = JSON.parse(line);
-      if (event.type === "turn.completed") {
-        const u = event.usage;
-        const n = u.input_tokens + u.output_tokens;
-        if (Number.isSafeInteger(n) && n >= 0) tokens = (tokens ?? 0) + n;
-      } else if (
-        event.type === "usage" &&
-        Number.isSafeInteger(event.tokens) &&
-        event.tokens >= 0
-      )
-        tokens = event.tokens;
-    } catch {}
-  }
-  return tokens;
-}
-function execute(command, cwd, prompt, timeout) {
-  return new Promise((resolve) => {
-    const [program, ...args] = command;
-    const env = { ...process.env, PWD: cwd };
-    delete env.INIT_CWD;
-    const child = spawn(program, args, {
-      cwd,
-      env,
-      detached: process.platform !== "win32",
-      stdio: ["pipe", "pipe", "ignore"],
-    });
-    let output = "",
-      error = null;
-    function stop(reason) {
-      if (error) return;
-      error = reason;
-      try {
-        if (process.platform === "win32") child.kill("SIGKILL");
-        else process.kill(-child.pid, "SIGKILL");
-      } catch {}
-    }
-    const timer = setTimeout(() => stop("timeout"), timeout);
-    child.stdout.setEncoding("utf8").on("data", (chunk) => {
-      if (output.length + chunk.length > 4_000_000) stop("output-limit");
-      else output += chunk;
-    });
-    child.stdin.on("error", () => {});
-    child.stdin.end(prompt);
-    child.on("error", (e) => {
-      error = e.code || "spawn";
-    });
-    child.on("close", (code) => {
-      clearTimeout(timer);
-      resolve({
-        error: error ?? (code === 0 ? null : "exit " + code),
-        tokens: usage(output),
-      });
-    });
-  });
 }
 export async function grade(source, tests) {
   const vm = await getQuickJS();
@@ -172,32 +115,41 @@ async function attempt(arm, task, timeout) {
 }
 export async function compare(config, tasks) {
   validate(config, tasks);
-  const { arms, repeats, timeoutMs } = config;
-  const report = {
-    schema: "harness-lab/1",
-    taskCount: tasks.length,
-    labels: arms.map((a) => a.name),
-    fingerprint: hash({ config, tasks }),
-    suiteHash: hash(tasks),
-    armHashes: arms.map(hash),
-    repeats,
-    timeoutMs,
-    node: process.version,
-    trials: [],
-  };
-  for (let repeat = 1; repeat <= repeats; repeat++) {
-    for (const [idx, t] of tasks.entries()) {
-      const order = (idx + repeat) % 2 ? "ab" : "ba";
-      const trial = {
-        task: t.id,
-        repeat,
-        order,
-        names: t.tests.map((c) => c.name),
-      };
-      for (const key of order)
-        trial[key] = await attempt(arms[key === "a" ? 0 : 1], t, timeoutMs);
-      report.trials.push(trial);
+  return withProjects(tasks, async (projects) => {
+    const { arms, repeats, timeoutMs } = config;
+    const report = {
+      schema: "harness-lab/1",
+      taskCount: tasks.length,
+      labels: arms.map((a) => a.name),
+      fingerprint: hash({ config, tasks }),
+      suiteHash: hash(tasks),
+      armHashes: arms.map(hash),
+      repeats,
+      timeoutMs,
+      node: process.version,
+      projects: Object.fromEntries(
+        [...projects].map(([id, p]) => [id, p.reference]),
+      ),
+      trials: [],
+    };
+    for (let repeat = 1; repeat <= repeats; repeat++) {
+      for (const [idx, t] of tasks.entries()) {
+        const order = (idx + repeat) % 2 ? "ab" : "ba";
+        const trial = {
+          task: t.id,
+          repeat,
+          order,
+          names: t.tests.map((c) => c.name),
+        };
+        for (const key of order)
+          trial[key] = t.repo
+            ? await projects
+                .get(t.id)
+                .attempt(arms[key === "a" ? 0 : 1], timeoutMs)
+            : await attempt(arms[key === "a" ? 0 : 1], t, timeoutMs);
+        report.trials.push(trial);
+      }
     }
-  }
-  return { ...report, summary: summarize(report) };
+    return { ...report, summary: summarize(report) };
+  });
 }
