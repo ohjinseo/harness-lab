@@ -7,7 +7,15 @@ import {
   diverse,
   portfolio,
 } from "../../src/selection/priority.mjs";
-const replication = process.argv.includes("--replication"),
+import {
+  boundaryHints,
+  withBoundaries,
+} from "../../src/selection/boundaries.mjs";
+const verified = process.argv.includes("--verified");
+const hypo = process.argv.includes("--hypothesis");
+if (hypo && !verified) throw Error("Use --verified with --hypothesis");
+const whiteBox = verified || process.argv.includes("--boundaries");
+const replication = verified || process.argv.includes("--replication"),
   latest = replication || process.argv.includes("--v4"),
   transfer = replication || process.argv.includes("--transfer"),
   enhanced = latest || transfer || process.argv.includes("--enhanced"),
@@ -27,13 +35,15 @@ const here = (name) => fileURLToPath(new URL(name, import.meta.url));
 const submissions = JSON.parse(
   readFileSync(
     here(
-      replication
-        ? "replication.json"
-        : transfer
-          ? "transfer.json"
-          : holdout
-            ? "holdout.json"
-            : "codex.json",
+      verified
+        ? "verified.json"
+        : replication
+          ? "replication.json"
+          : transfer
+            ? "transfer.json"
+            : holdout
+              ? "holdout.json"
+              : "codex.json",
     ),
     "utf8",
   ),
@@ -58,6 +68,7 @@ const ref = JSON.parse(
       "-B",
       here("oracle.py"),
       ...(replication ? ["--replication"] : []),
+      ...(verified ? ["--verified"] : []),
       ...(latest ? ["--v4"] : []),
       ...(transfer ? ["--transfer"] : []),
       ...(holdout ? ["--holdout"] : []),
@@ -138,6 +149,7 @@ const runtimeDiff = enhanced
             "--features",
             ...(holdout ? ["--holdout"] : []),
             ...(replication ? ["--replication"] : []),
+            ...(verified ? ["--verified"] : []),
             ...(latest ? ["--v4"] : []),
             ...(transfer ? ["--transfer"] : []),
           ],
@@ -152,6 +164,9 @@ const runtimeDiff = enhanced
   : [];
 if (enhanced)
   methods.push("shortest", "fastCheckStratified", "jsVerifyStratified");
+if (verified) methods.push("blackBox");
+if (hypo) methods.push("hypothesisStratified");
+const cache = new Map();
 const sensitivity = process.argv
   .find((arg) => arg.startsWith("--exclude="))
   ?.split("=")[1];
@@ -191,14 +206,21 @@ for (const [id, fn] of Object.entries(submissions)) {
   }
   const standard = prioritize(xs, ys, probes, budget);
   const ranked = enhanced ? diverse(xs, drift, budget) : [];
-  const selected = latest
+  const originalOrder = latest
     ? structural(xs, ys, drift, budget)
     : !enhanced
       ? standard
       : portfolio(xs, ys, ranked, standard, budget);
+  if (whiteBox && !replication)
+    throw Error("Use --replication with --boundaries");
+  const hints = whiteBox ? boundaryHints(fn.fn, xs, ys) : new Map();
+  const selected = whiteBox
+    ? withBoundaries(originalOrder, hints, budget)
+    : originalOrder;
   const pool = xs.map((_, i) => i);
   const diff = pool.filter(
     (i) =>
+      hints.has(i) ||
       (enhanced && drift[i].includes("1")) ||
       probes.some((p) => !equal(p(xs[i]), ys[i])),
   );
@@ -207,7 +229,9 @@ for (const [id, fn] of Object.entries(submissions)) {
   const strata = new Map();
   if (enhanced) {
     for (const i of diff) {
-      const key = drift[i];
+      const key = whiteBox
+        ? drift[i] + "|" + [...(hints.get(i) ?? [])].sort().join(",")
+        : drift[i];
       if (!strata.has(key)) strata.set(key, []);
       strata.get(key).push(i);
     }
@@ -229,6 +253,26 @@ for (const [id, fn] of Object.entries(submissions)) {
     ];
     sets.fastCheckStratified = [];
     sets.jsVerifyStratified = [];
+  }
+  if (verified) sets.blackBox = [originalOrder];
+  if (hypo) {
+    const groups = [...strata.values()];
+    const cfg = JSON.stringify([groups.map((g) => g.length), repeats, budget]);
+    if (!cache.has(cfg)) {
+      cache.set(
+        cfg,
+        JSON.parse(
+          execFileSync(
+            process.env.PYTHON || "python3",
+            ["-B", here("hypothesis_draws.py")],
+            { input: cfg, maxBuffer: 4000000 },
+          ),
+        ),
+      );
+    }
+    sets.hypothesisStratified = cache
+      .get(cfg)
+      .map((draw) => draw.map(([id, k]) => groups[id][k]));
   }
   for (let seed = 1; seed <= repeats; seed++) {
     const raw = await samples(pool, seed);
@@ -380,6 +424,8 @@ console.log(
       holdout,
       original,
       inputs: ref.inputs.length - excluded.size,
+      ...(verified ? { verified } : {}),
+      ...(whiteBox ? { whiteBox } : {}),
       ...(sensitivity ? { sensitivity } : {}),
       budget,
       repeats,

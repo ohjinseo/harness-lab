@@ -114,6 +114,10 @@ if "--replication" in sys.argv:
     from replication import operations
 
     methods = operations
+if "--verified" in sys.argv:
+    from tasks import operations
+
+    methods = operations
 if "--features" in sys.argv:
 
     def signals(s):
