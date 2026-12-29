@@ -1,0 +1,517 @@
+{
+  "development": {
+    "inputs": 4054,
+    "functions": 144,
+    "passed": 142,
+    "defects": 12,
+    "scores": {
+      "lab": {
+        "recall": 1,
+        "accuracy": 1,
+        "meanRecall": 0.8020833333333333,
+        "curve": [
+          0.3333333333333333,
+          0.5,
+          0.6666666666666666,
+          0.9166666666666666,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "unmodified": {
+        "recall": 0.5833333333333334,
+        "accuracy": 0.9647887323943662,
+        "meanRecall": 0.5104166666666666,
+        "curve": [
+          0.3333333333333333,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5833333333333334,
+          0.5833333333333334,
+          0.5833333333333334
+        ]
+      },
+      "fastCheck": {
+        "recall": 0.009166666666666668,
+        "accuracy": 0.9162676056338029,
+        "meanRecall": 0.004895833333333334,
+        "curve": [
+          0,
+          0.0008333333333333334,
+          0.0033333333333333335,
+          0.004166666666666667,
+          0.0062499999999999995,
+          0.006666666666666667,
+          0.00875,
+          0.009166666666666668
+        ]
+      },
+      "jsVerify": {
+        "recall": 0.012500000000000002,
+        "accuracy": 0.9165492957746477,
+        "meanRecall": 0.00828125,
+        "curve": [
+          0.0025,
+          0.004999999999999999,
+          0.005833333333333334,
+          0.007500000000000002,
+          0.010000000000000002,
+          0.011250000000000001,
+          0.011666666666666667,
+          0.012500000000000002
+        ]
+      },
+      "fastCheckGuided": {
+        "recall": 0.5083333333333334,
+        "accuracy": 0.9584507042253521,
+        "meanRecall": 0.3496875,
+        "curve": [
+          0.1225,
+          0.22291666666666668,
+          0.2954166666666667,
+          0.34708333333333335,
+          0.39208333333333334,
+          0.4333333333333334,
+          0.4758333333333333,
+          0.5083333333333334
+        ]
+      },
+      "jsVerifyGuided": {
+        "recall": 0.5225000000000001,
+        "accuracy": 0.9596478873239437,
+        "meanRecall": 0.36322916666666666,
+        "curve": [
+          0.13833333333333334,
+          0.23416666666666666,
+          0.30250000000000005,
+          0.36000000000000004,
+          0.40375,
+          0.4516666666666667,
+          0.4929166666666666,
+          0.5225000000000001
+        ]
+      },
+      "fastCheckStratified": {
+        "recall": 0.7141666666666667,
+        "accuracy": 0.9758450704225352,
+        "meanRecall": 0.5653125,
+        "curve": [
+          0.14208333333333334,
+          0.45375000000000004,
+          0.5654166666666667,
+          0.6325000000000001,
+          0.6520833333333333,
+          0.6633333333333333,
+          0.6991666666666667,
+          0.7141666666666667
+        ]
+      },
+      "jsVerifyStratified": {
+        "recall": 0.6879166666666666,
+        "accuracy": 0.9736267605633803,
+        "meanRecall": 0.5470833333333334,
+        "curve": [
+          0.1366666666666667,
+          0.44500000000000006,
+          0.555,
+          0.6091666666666666,
+          0.6279166666666666,
+          0.6379166666666667,
+          0.6770833333333334,
+          0.6879166666666666
+        ]
+      },
+      "shortest": {
+        "recall": 0.4166666666666667,
+        "accuracy": 0.9507042253521126,
+        "meanRecall": 0.11458333333333334,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.16666666666666666,
+          0.3333333333333333,
+          0.4166666666666667
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "id": "development/isnumeric",
+        "firstHit": 3,
+        "rates": {
+          "lab": 1,
+          "unmodified": 0,
+          "fastCheck": 0,
+          "jsVerify": 0,
+          "fastCheckGuided": 0.055,
+          "jsVerifyGuided": 0.165,
+          "fastCheckStratified": 1,
+          "jsVerifyStratified": 1,
+          "shortest": 0
+        }
+      },
+      {
+        "id": "holdout/normalize",
+        "firstHit": 1,
+        "rates": {
+          "lab": 1,
+          "unmodified": 1,
+          "fastCheck": 0.005,
+          "jsVerify": 0.005,
+          "fastCheckGuided": 0.91,
+          "jsVerifyGuided": 0.885,
+          "fastCheckStratified": 1,
+          "jsVerifyStratified": 1,
+          "shortest": 1
+        }
+      },
+      {
+        "id": "holdout/unescape",
+        "firstHit": 3,
+        "rates": {
+          "lab": 1,
+          "unmodified": 1,
+          "fastCheck": 0,
+          "jsVerify": 0.005,
+          "fastCheckGuided": 0.68,
+          "jsVerifyGuided": 0.865,
+          "fastCheckStratified": 0.76,
+          "jsVerifyStratified": 0.735,
+          "shortest": 0
+        }
+      },
+      {
+        "id": "holdout/shorten",
+        "firstHit": 2,
+        "rates": {
+          "lab": 1,
+          "unmodified": 1,
+          "fastCheck": 0.015,
+          "jsVerify": 0.015,
+          "fastCheckGuided": 1,
+          "jsVerifyGuided": 1,
+          "fastCheckStratified": 1,
+          "jsVerifyStratified": 1,
+          "shortest": 1
+        }
+      },
+      {
+        "id": "holdout/wrap",
+        "firstHit": 2,
+        "rates": {
+          "lab": 1,
+          "unmodified": 1,
+          "fastCheck": 0.065,
+          "jsVerify": 0.085,
+          "fastCheckGuided": 0,
+          "jsVerifyGuided": 0.005,
+          "fastCheckStratified": 0.065,
+          "jsVerifyStratified": 0.045,
+          "shortest": 0
+        }
+      },
+      {
+        "id": "transfer/preview",
+        "firstHit": 4,
+        "rates": {
+          "lab": 1,
+          "unmodified": 0,
+          "fastCheck": 0.01,
+          "jsVerify": 0.015,
+          "fastCheckGuided": 0.99,
+          "jsVerifyGuided": 0.99,
+          "fastCheckStratified": 0.81,
+          "jsVerifyStratified": 0.65,
+          "shortest": 1
+        }
+      },
+      {
+        "id": "transfer/paragraph",
+        "firstHit": 5,
+        "rates": {
+          "lab": 1,
+          "unmodified": 0,
+          "fastCheck": 0,
+          "jsVerify": 0,
+          "fastCheckGuided": 0.1,
+          "jsVerifyGuided": 0.155,
+          "fastCheckStratified": 0.1,
+          "jsVerifyStratified": 0.045,
+          "shortest": 0
+        }
+      },
+      {
+        "id": "replication/header",
+        "firstHit": 4,
+        "rates": {
+          "lab": 1,
+          "unmodified": 0,
+          "fastCheck": 0,
+          "jsVerify": 0.005,
+          "fastCheckGuided": 0.245,
+          "jsVerifyGuided": 0.135,
+          "fastCheckStratified": 0.165,
+          "jsVerifyStratified": 0.165,
+          "shortest": 1
+        }
+      },
+      {
+        "id": "replication/search",
+        "firstHit": 1,
+        "rates": {
+          "lab": 1,
+          "unmodified": 1,
+          "fastCheck": 0.005,
+          "jsVerify": 0.005,
+          "fastCheckGuided": 0.42,
+          "jsVerifyGuided": 0.2,
+          "fastCheckStratified": 1,
+          "jsVerifyStratified": 1,
+          "shortest": 0
+        }
+      },
+      {
+        "id": "replication/key",
+        "firstHit": 1,
+        "rates": {
+          "lab": 1,
+          "unmodified": 1,
+          "fastCheck": 0.005,
+          "jsVerify": 0.005,
+          "fastCheckGuided": 0.57,
+          "jsVerifyGuided": 0.425,
+          "fastCheckStratified": 1,
+          "jsVerifyStratified": 1,
+          "shortest": 0
+        }
+      },
+      {
+        "id": "replication/entity",
+        "firstHit": 4,
+        "rates": {
+          "lab": 1,
+          "unmodified": 0,
+          "fastCheck": 0,
+          "jsVerify": 0.005,
+          "fastCheckGuided": 0.325,
+          "jsVerifyGuided": 0.62,
+          "fastCheckStratified": 0.67,
+          "jsVerifyStratified": 0.615,
+          "shortest": 0
+        }
+      },
+      {
+        "id": "verified/normalize_spaces",
+        "firstHit": 1,
+        "rates": {
+          "lab": 1,
+          "unmodified": 1,
+          "fastCheck": 0.005,
+          "jsVerify": 0.005,
+          "fastCheckGuided": 0.805,
+          "jsVerifyGuided": 0.825,
+          "fastCheckStratified": 1,
+          "jsVerifyStratified": 1,
+          "shortest": 1
+        }
+      }
+    ]
+  },
+  "validation": {
+    "inputs": 7160,
+    "functions": 144,
+    "passed": 142,
+    "defects": 3,
+    "scores": {
+      "lab": {
+        "recall": 1,
+        "accuracy": 1,
+        "meanRecall": 1,
+        "curve": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "unmodified": {
+        "recall": 1,
+        "accuracy": 1,
+        "meanRecall": 1,
+        "curve": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "fastCheck": {
+        "recall": 0.04,
+        "accuracy": 0.979718309859155,
+        "meanRecall": 0.023333333333333334,
+        "curve": [
+          0.0016666666666666668,
+          0.011666666666666667,
+          0.018333333333333333,
+          0.023333333333333334,
+          0.02666666666666667,
+          0.03,
+          0.034999999999999996,
+          0.04
+        ]
+      },
+      "jsVerify": {
+        "recall": 0.06333333333333332,
+        "accuracy": 0.9802112676056338,
+        "meanRecall": 0.03791666666666667,
+        "curve": [
+          0.008333333333333333,
+          0.015000000000000001,
+          0.024999999999999998,
+          0.03833333333333333,
+          0.04,
+          0.05333333333333332,
+          0.06,
+          0.06333333333333332
+        ]
+      },
+      "fastCheckGuided": {
+        "recall": 0.5833333333333334,
+        "accuracy": 0.9911971830985915,
+        "meanRecall": 0.40166666666666667,
+        "curve": [
+          0.1366666666666667,
+          0.22833333333333336,
+          0.32666666666666666,
+          0.41,
+          0.45999999999999996,
+          0.515,
+          0.5533333333333333,
+          0.5833333333333334
+        ]
+      },
+      "jsVerifyGuided": {
+        "recall": 0.5666666666666668,
+        "accuracy": 0.9908450704225351,
+        "meanRecall": 0.4079166666666667,
+        "curve": [
+          0.13666666666666666,
+          0.27666666666666667,
+          0.35166666666666674,
+          0.4166666666666667,
+          0.46166666666666667,
+          0.5116666666666667,
+          0.5416666666666666,
+          0.5666666666666668
+        ]
+      },
+      "fastCheckStratified": {
+        "recall": 0.42333333333333334,
+        "accuracy": 0.9878169014084506,
+        "meanRecall": 0.2891666666666667,
+        "curve": [
+          0.13333333333333333,
+          0.15833333333333335,
+          0.23833333333333337,
+          0.27666666666666667,
+          0.33,
+          0.33,
+          0.42333333333333334,
+          0.42333333333333334
+        ]
+      },
+      "jsVerifyStratified": {
+        "recall": 0.3983333333333334,
+        "accuracy": 0.9872887323943661,
+        "meanRecall": 0.28395833333333337,
+        "curve": [
+          0.14166666666666666,
+          0.16333333333333333,
+          0.24,
+          0.2733333333333334,
+          0.3283333333333333,
+          0.3283333333333333,
+          0.3983333333333334,
+          0.3983333333333334
+        ]
+      },
+      "shortest": {
+        "recall": 0,
+        "accuracy": 0.9788732394366197,
+        "meanRecall": 0,
+        "curve": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "id": "holdout/shorten",
+        "firstHit": 1,
+        "rates": {
+          "lab": 1,
+          "unmodified": 1,
+          "fastCheck": 0.015,
+          "jsVerify": 0.02,
+          "fastCheckGuided": 0.955,
+          "jsVerifyGuided": 0.915,
+          "fastCheckStratified": 0.745,
+          "jsVerifyStratified": 0.73,
+          "shortest": 0
+        }
+      },
+      {
+        "id": "holdout/wrap",
+        "firstHit": 1,
+        "rates": {
+          "lab": 1,
+          "unmodified": 1,
+          "fastCheck": 0.085,
+          "jsVerify": 0.145,
+          "fastCheckGuided": 0.01,
+          "jsVerifyGuided": 0.03,
+          "fastCheckStratified": 0.025,
+          "jsVerifyStratified": 0.03,
+          "shortest": 0
+        }
+      },
+      {
+        "id": "transfer/preview",
+        "firstHit": 1,
+        "rates": {
+          "lab": 1,
+          "unmodified": 1,
+          "fastCheck": 0.02,
+          "jsVerify": 0.025,
+          "fastCheckGuided": 0.785,
+          "jsVerifyGuided": 0.755,
+          "fastCheckStratified": 0.5,
+          "jsVerifyStratified": 0.435,
+          "shortest": 0
+        }
+      }
+    ]
+  }
+}

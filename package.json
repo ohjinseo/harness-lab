@@ -9,7 +9,10 @@
     "benchmark": "node --experimental-strip-types benchmark/run.mjs",
     "score": "node --experimental-strip-types benchmark/score.mjs",
     "benchmark:agent": "node benchmark/agent/verify.mjs",
-    "plan": "node src/selection/plan.mjs"
+    "plan": "node src/selection/plan.mjs",
+    "benchmark:public": "node benchmark/agent/public.mjs",
+    "benchmark:self": "python3 -B benchmark/agent/selftest.py",
+    "benchmark:normalize": "node benchmark/agent/normalize.mjs"
   },
   "type": "module",
   "dependencies": {

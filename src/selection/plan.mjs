@@ -1,10 +1,19 @@
+import { semanticHints, prioritizeSemantic } from "./semantic.mjs";
+import { boundaryHints, withBoundaries } from "./boundaries.mjs";
 import { structural } from "./priority.mjs";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const scalar = (v) =>
   typeof v === "string" || typeof v === "boolean" || Number.isFinite(v);
-export function plan(records, budget = 8) {
+export function plan(
+  records,
+  budget = 8,
+  { profile = false, source = "" } = {},
+) {
+  if (typeof source !== "string" || source.length > 1024 * 1024)
+    throw Error("Source must be at most 1,048,576 UTF-16 code units");
+  if (source && !profile) throw Error("Use --profile with --source");
   if (!Array.isArray(records) || !records.length || records.length > 20000)
     throw Error("Provide 1 to 20,000 cases");
   if (!Number.isSafeInteger(budget) || budget < 1 || budget > 128)
@@ -45,18 +54,30 @@ export function plan(records, budget = 8) {
   const masks = records.map((r) =>
     keys.map((k) => (r.signals.includes(k) ? "1" : "0")).join(""),
   );
-  const selected = structural(
-    records.map((r) => r.input),
-    records.map((r) => r.expected),
-    masks,
-    Math.min(records.length, budget),
-  );
+  const xs = records.map((r) => r.input),
+    ys = records.map((r) => r.expected);
+  const limit = Math.min(records.length, budget);
+  const base = structural(xs, ys, masks, limit);
+  const hints = profile ? boundaryHints(source, xs, ys) : new Map();
+  const tags = profile
+    ? records.map((r) => semanticHints(r.input, r.expected, source))
+    : [];
+  const selected = profile
+    ? prioritizeSemantic(xs, withBoundaries(base, hints, limit), tags, limit)
+    : base;
   const covered = new Set();
   const cases = selected.map((index, i) => {
     const { id, signals } = records[index];
     const added = [...new Set(signals)].filter((s) => !covered.has(s));
     added.forEach((s) => covered.add(s));
-    return { rank: i + 1, id, added };
+    return {
+      rank: i + 1,
+      id,
+      added,
+      ...(profile
+        ? { hints: [...(hints.get(index) ?? []), ...tags[index]] }
+        : {}),
+    };
   });
   return {
     cases,
@@ -69,12 +90,29 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  const [path, budget = "8"] = process.argv.slice(2);
+  const [path, ...args] = process.argv.slice(2);
   try {
-    if (!path) throw Error("Usage: npm run plan -- cases.json [budget]");
+    const budget =
+      args.length && !args[0].startsWith("--") ? args.shift() : "8";
+    let profile = false,
+      source = "";
+    while (args.length) {
+      const flag = args.shift();
+      if (flag === "--profile") profile = true;
+      else if (flag === "--source" && args.length)
+        source = readFileSync(args.shift(), "utf8");
+      else throw Error("Expected --profile or --source FILE");
+    }
+    if (!path)
+      throw Error(
+        "Usage: npm run plan -- cases.json [budget] [--profile] [--source FILE]",
+      );
     console.log(
       JSON.stringify(
-        plan(JSON.parse(readFileSync(path, "utf8")), Number(budget)),
+        plan(JSON.parse(readFileSync(path, "utf8")), Number(budget), {
+          profile,
+          source,
+        }),
         null,
         2,
       ),

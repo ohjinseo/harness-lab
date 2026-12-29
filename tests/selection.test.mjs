@@ -87,3 +87,44 @@ test("case mapping expansion uses character data, not a hard-coded input ID", ()
   assert.ok(hints.get(1).has("caseExpansion"));
   assert.deepEqual(withBoundaries([3, 0], hints, 2), [1, 3]);
 });
+
+import {
+  semanticHints,
+  prioritizeSemantic,
+} from "../src/selection/semantic.mjs";
+test("recognize compact HTML entities and word breaks without using candidate output", () => {
+  assert.ok(semanticHints("&copy;", "©").includes("entity"));
+  assert.ok(!semanticHints("&something;", "abcde").includes("entity"));
+  assert.ok(semanticHints("foo-bar", "foo-\nbar").includes("inserted-line"));
+  assert.deepEqual(semanticHints("字", false, "const s='字'"), [
+    "explicit-exception",
+  ]);
+});
+test("profile preserves two initial probes and selects a rare signal with budget three", () => {
+  const xs = ["a", "b", "c", "d", "e"];
+  assert.deepEqual(
+    prioritizeSemantic(
+      xs,
+      [0, 1, 2],
+      [[], [], ["context"], ["context"], ["entity"]],
+      3,
+    ),
+    [0, 1, 4],
+  );
+  assert.deepEqual(prioritizeSemantic(xs, [0], [[], [], [], [], []], 1), [0]);
+});
+test("optional source hints are local text and never alter the output schema of ordinary plans", () => {
+  const records = ["a", "b", "c"].map((input, i) => ({
+    id: String(i),
+    input,
+    signals: [],
+    expected: [1, 2, 0][i],
+  }));
+  const source = "throw Error('must not execute'); n>=97 && n<=99";
+  const r = plan(records, 1, { profile: true, source });
+  assert.equal(r.cases[0].id, "2");
+  assert.ok(r.cases[0].hints.includes("nonlinear"));
+  assert.ok(!JSON.stringify(r).includes("must not execute"));
+  assert.throws(() => plan(records, 1, { source }));
+  assert.equal(plan(records, 1).cases[0].hints, undefined);
+});

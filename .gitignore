@@ -10,3 +10,8 @@ src-tauri/icons/*
 .env*
 *.jsonl
 !examples/*.jsonl
+
+.corpus/
+.hypothesis/
+__pycache__/
+.venv/
