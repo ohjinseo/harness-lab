@@ -1,0 +1,5 @@
+asgiref==3.9.1
+sqlparse==0.5.5
+tzdata==2025.2
+tblib==3.1.0
+Pillow==11.3.0

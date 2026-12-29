@@ -1,0 +1,98 @@
+[
+  {
+    "id": "django",
+    "runner": "django",
+    "repo": "django/django",
+    "base": "338912e84e2853e2da5c9ca6dae9d94445a59236",
+    "fixed": "1e7327770c908cb51f888c9269322247fa3525a5",
+    "prompt": "Fix annotated queryset aggregation with an empty Q() filter. Preserve empty filters and optional None children, and avoid evaluating lazy source expressions.",
+    "files": [
+      "django/db/models/expressions.py"
+    ],
+    "tests": [
+      {
+        "name": "upstream"
+      },
+      {
+        "name": "empty_q",
+        "contract": true
+      },
+      {
+        "name": "none",
+        "contract": true
+      },
+      {
+        "name": "nonempty_q",
+        "contract": true
+      },
+      {
+        "name": "lazy_child",
+        "contract": true
+      },
+      {
+        "name": "falsey_replacement",
+        "contract": true
+      },
+      {
+        "name": "lazy_replacement",
+        "contract": true
+      },
+      {
+        "name": "normal_replacement",
+        "contract": true
+      },
+      {
+        "name": "nested",
+        "contract": true
+      }
+    ]
+  },
+  {
+    "id": "clap",
+    "runner": "clap",
+    "repo": "clap-rs/clap",
+    "base": "ca5bdfc45e0c13ce290950a25ec76f9a62db0ffa",
+    "fixed": "144e5cb46d946f97e51b7122eadd3134ee127bef",
+    "prompt": "Fix subcommand help and version requests under ignore_errors(true). Preserve tolerant handling of ordinary input errors.",
+    "files": [
+      "clap_builder/src/parser/parser.rs"
+    ],
+    "tests": [
+      {
+        "name": "upstream"
+      },
+      {
+        "name": "long_help",
+        "contract": true
+      },
+      {
+        "name": "short_help",
+        "contract": true
+      },
+      {
+        "name": "deep_help",
+        "contract": true
+      },
+      {
+        "name": "long_version",
+        "contract": true
+      },
+      {
+        "name": "short_version",
+        "contract": true
+      },
+      {
+        "name": "tolerant",
+        "contract": true
+      },
+      {
+        "name": "strict",
+        "contract": true
+      },
+      {
+        "name": "valid",
+        "contract": true
+      }
+    ]
+  }
+]

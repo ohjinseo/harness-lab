@@ -1,3 +1,4 @@
+import { suites, nativeTask, runNative } from "./native.mjs";
 import { execFile } from "node:child_process";
 import { promisify, isDeepStrictEqual } from "node:util";
 import {
@@ -46,19 +47,22 @@ export function validProject(t) {
     t.files.every(safePath) &&
     (!Object.hasOwn(t, "setup") || command(t.setup)) &&
     t.tests.length <= 256 &&
-    t.tests.every((c, i) =>
-      c.tap
-        ? i === t.tests.length - 1 &&
-          !c.probe &&
-          Number.isSafeInteger(c.tap.count) &&
-          c.tap.count > 0 &&
-          Array.isArray(c.tap.files) &&
-          c.tap.files.length &&
-          c.tap.files.every(
-            (p) => safePath(p) && p.startsWith("test/") && !t.files.includes(p),
-          )
-        : typeof c.probe === "string" && c.probe.trim(),
-    )
+    (Object.hasOwn(t, "runner")
+      ? nativeTask(t)
+      : t.tests.every((c, i) =>
+          c.tap
+            ? i === t.tests.length - 1 &&
+              !c.probe &&
+              Number.isSafeInteger(c.tap.count) &&
+              c.tap.count > 0 &&
+              Array.isArray(c.tap.files) &&
+              c.tap.files.length &&
+              c.tap.files.every(
+                (p) =>
+                  safePath(p) && p.startsWith("test/") && !t.files.includes(p),
+              )
+            : typeof c.probe === "string" && c.probe.trim(),
+        ))
   );
 }
 async function temporary(fn) {
@@ -119,6 +123,11 @@ async function grade(base, t, files, frozen) {
     await cp(base, dir, { recursive: true, verbatimSymlinks: true });
     for (const [i, file] of t.files.entries())
       await writeFile(await regular(dir, file), files[i]);
+    if (t.runner) {
+      for (const [file, bytes] of frozen)
+        await writeFile(await regular(dir, file), bytes);
+      return runNative(dir, t, join(base, ".."));
+    }
     const values = await observeAll(
       dir,
       t.tests.filter((c) => !c.tap),
@@ -138,14 +147,21 @@ export async function prepare(root, t, fetcher = fetchRevision) {
   const frozen = [];
   const fixed = await temporary(async (dir) => {
     await fetcher(dir, t.repo, t.fixed);
-    for (const file of t.tests.at(-1).tap?.files ?? [])
+    for (const file of suites[t.runner]?.files ??
+      t.tests.at(-1).tap?.files ??
+      [])
       frozen.push([file, await readFile(await regular(dir, file))]);
     return collect(dir, t);
   });
   await setup(base, t);
   const originalValues = await grade(base, t, original, frozen);
   const expected = await grade(base, t, fixed, frozen);
-  if (frozen.length && expected.at(-1).value.failed.length)
+  if (
+    t.runner &&
+    (!originalValues[0].value.failed.length || expected[0].value.failed.length)
+  )
+    throw Error("Expected a red base and green upstream fix");
+  if (!t.runner && frozen.length && expected.at(-1).value.failed.length)
     throw Error("upstream TAP failed on reference");
   const audit = (values) =>
     t.tests.flatMap((c, i) =>
@@ -156,13 +172,22 @@ export async function prepare(root, t, fetcher = fetchRevision) {
         : [],
     );
   const audited = t.tests.filter((c) => Object.hasOwn(c, "contract")).length;
-  const kinds = calibrate(t, originalValues, expected);
-  const before = score(originalValues, expected);
-  const after = score(await grade(base, t, fixed, frozen), expected);
+  // Native behavioral checks have independent answers, including cases
+  // where the upstream patch itself does not satisfy the contract.
+  const target = t.runner
+    ? expected.map((v, i) =>
+        i === 0 ? v : { status: "value", value: t.tests[i].contract },
+      )
+    : expected;
+  const kinds = calibrate(t, originalValues, target);
+  const before = score(originalValues, target);
+  const after = score(expected, target);
+  const fixedAgain = await grade(base, t, fixed, frozen);
   const again = await grade(base, t, original, frozen);
   const unstable = t.tests.filter(
     (c, i) =>
-      after[i] !== "PASS" || !isDeepStrictEqual(originalValues[i], again[i]),
+      !isDeepStrictEqual(expected[i], fixedAgain[i]) ||
+      !isDeepStrictEqual(originalValues[i], again[i]),
   );
   if (unstable.length)
     throw Error(
@@ -181,14 +206,21 @@ export async function prepare(root, t, fetcher = fetchRevision) {
           },
         }
       : {}),
-    ...(frozen.length
+    ...(t.runner
       ? {
-          tap: {
-            base: originalValues.at(-1).value,
-            reference: expected.at(-1).value,
+          official: {
+            base: originalValues[0].value,
+            reference: expected[0].value,
           },
         }
-      : {}),
+      : frozen.length
+        ? {
+            tap: {
+              base: originalValues.at(-1).value,
+              reference: expected.at(-1).value,
+            },
+          }
+        : {}),
     repo: t.repo,
     base: t.base,
     fixed: t.fixed,
@@ -208,16 +240,20 @@ export async function prepare(root, t, fetcher = fetchRevision) {
     const values = await grade(base, t, files, frozen);
     return {
       ...(audited ? { contractFailures: audit(values) } : {}),
-      ...(frozen.length ? { tap: values.at(-1).value } : {}),
+      ...(t.runner
+        ? { official: values[0].value }
+        : frozen.length
+          ? { tap: values.at(-1).value }
+          : {}),
       changedFiles,
       sourceHash,
-      checks: score(values, expected),
+      checks: score(values, target),
     };
   }
   async function attempt(arm, timeout) {
     return temporary(async (dir) => {
       await cp(base, dir, { recursive: true, verbatimSymlinks: true });
-      if (frozen.length) await installTap(dir);
+      if (!t.runner && frozen.length) await installTap(dir);
       const instructions = join(dir, "AGENTS.md");
       try {
         await regular(dir, "AGENTS.md");
@@ -250,7 +286,16 @@ export async function prepare(root, t, fetcher = fetchRevision) {
       }
     });
   }
-  return { reference, attempt, evaluate };
+  async function replayPatch(patch) {
+    return temporary(async (dir) => {
+      const file = join(dir, t.files[0]);
+      await mkdir(join(file, ".."), { recursive: true });
+      await writeFile(file, original[0]);
+      await git("git", ["apply", "--", patch], { cwd: dir });
+      return evaluate(dir);
+    });
+  }
+  return { reference, attempt, evaluate, replayPatch };
 }
 export async function withProjects(tasks, fn) {
   return temporary(async (root) => {

@@ -27,7 +27,7 @@ const { a, b, total, deltaPP, wins, losses, ties, p } = report.summary;
 for (const [i, s] of [a, b].entries())
   console.log(
     report.labels[i],
-    `${report.summary.contract ? "기준 일치" : "해결"} ${s.solved}/${total} · 실행 오류 ${s.errors} · ${s.ms}ms · 토큰 ${s.tokens ?? "미측정"}`,
+    `${report.summary.contract ? "평가 통과" : "해결"} ${s.solved}/${total} · 실행 오류 ${s.errors} · ${s.ms}ms · 토큰 ${s.tokens ?? "미측정"}`,
   );
 console.log(
   `B − A ${deltaPP.toFixed(1)}%p · B 기준 ${wins}승 ${losses}패 ${ties}무 · ${p === null ? "실행 오류로 판정 보류" : "양측 부호 검정 p=" + p.toPrecision(3)}`,

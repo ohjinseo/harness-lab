@@ -18,7 +18,8 @@
     "benchmark:github": "node --experimental-strip-types experiment/replay.mjs",
     "benchmark:semver": "node --experimental-strip-types experiment/semver.mjs",
     "benchmark:patchdiff": "uv run --no-project --python 3.13 --with py7zr==1.1.5 python benchmark/patchdiff/study.py",
-    "benchmark:invariant": "node --experimental-strip-types experiment/invariant.mjs"
+    "benchmark:invariant": "node --experimental-strip-types experiment/invariant.mjs",
+    "benchmark:native": "node --experimental-strip-types experiment/native-replay.mjs"
   },
   "type": "module",
   "dependencies": {

@@ -4,6 +4,13 @@ type Attempt = {
   tokens: number | null;
   error: string | null;
   contractFailures?: string[];
+  official?: {
+    total: number;
+    passed: number;
+    skipped: number;
+    xfail: number;
+    failed: string[];
+  };
   checks: ("PASS" | "FAIL" | "ERROR")[];
 };
 type Trial = {
@@ -91,6 +98,16 @@ export function summarize(x: Experiment) {
     count = Math.max(count, t.repeat);
     for (const k of arms) {
       const r = t[k];
+      if (r.official) {
+        const o = r.official;
+        requireValid(
+          [o.passed, o.total, o.skipped, o.xfail].every(valid) &&
+            o.total > 0 &&
+            Array.isArray(o.failed) &&
+            o.failed.every((name) => typeof name === "string") &&
+            o.total === o.passed + o.skipped + o.xfail + o.failed.length,
+        );
+      }
       requireValid(
         (r.ms === null || valid(r.ms)) &&
           (r.tokens === null || valid(r.tokens)) &&
@@ -270,6 +287,11 @@ export function experimentPair(x: Experiment): Pair {
       success: ok(t[k]),
       details: [
         t[k].error ?? (ok(t[k]) ? "해결" : "미해결"),
+        ...(t[k].official
+          ? [
+              `공식 테스트 ${t[k].official.passed}/${t[k].official.total} 통과 · 건너뜀 ${t[k].official.skipped} · 예상된 실패 ${t[k].official.xfail}`,
+            ]
+          : []),
         t[k].ms === null ? "시간 미측정" : t[k].ms + " ms",
         (t[k].tokens ?? "미측정") + " 토큰",
       ].join(" · "),
@@ -303,6 +325,6 @@ export function experimentPair(x: Experiment): Pair {
     a: run("a", 0),
     b: run("b", 1),
     reports: [report("a", 0), report("b", 1)],
-    experiment: `${s.decision} · ${s.contract ? `독립 검사 실패 A ${s.contract.a} · B ${s.contract.b} · 기준 ${s.contract.reference} / ${s.contract.checks} · ` : ""}신규 해결 ${s.gained.length} · 해결 상실 ${s.lost.length} · 원본 동작 실패 ${s.brokenBaseline.length} · ${s.contract ? "기준 일치" : "해결"} A ${s.a.solved}/${s.total} · B ${s.b.solved}/${s.total}　검사 통과 A ${s.a.passed}/${s.checks} · B ${s.b.passed}/${s.checks}　B 기준 ${s.wins}승 ${s.losses}패 ${s.ties}무 · ${s.groups ? `그룹 ${s.groups.count}개 · ` : ""}${s.p === null ? "p 미산출" : "p=" + s.p.toPrecision(3)} · ${x.fingerprint.slice(0, 8)}`,
+    experiment: `${s.decision} · ${s.contract ? `독립 검사 실패 A ${s.contract.a} · B ${s.contract.b} · 기준 ${s.contract.reference} / ${s.contract.checks} · ` : ""}신규 해결 ${s.gained.length} · 해결 상실 ${s.lost.length} · 원본 동작 실패 ${s.brokenBaseline.length} · ${s.contract ? "평가 통과" : "해결"} A ${s.a.solved}/${s.total} · B ${s.b.solved}/${s.total}　검사 통과 A ${s.a.passed}/${s.checks} · B ${s.b.passed}/${s.checks}　B 기준 ${s.wins}승 ${s.losses}패 ${s.ties}무 · ${s.groups ? `그룹 ${s.groups.count}개 · ` : ""}${s.p === null ? "p 미산출" : "p=" + s.p.toPrecision(3)} · ${x.fingerprint.slice(0, 8)}`,
   };
 }

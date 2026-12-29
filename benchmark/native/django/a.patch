@@ -1,0 +1,19 @@
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -418,14 +418,14 @@
+     def replace_expressions(self, replacements):
+         if not replacements:
+             return self
+-        if replacement := replacements.get(self):
++        if (replacement := replacements.get(self)) is not None:
+             return replacement
+         if not (source_expressions := self.get_source_expressions()):
+             return self
+         clone = self.copy()
+         clone.set_source_expressions(
+             [
+-                expr.replace_expressions(replacements) if expr else None
++                expr.replace_expressions(replacements) if expr is not None else None
+                 for expr in source_expressions
+             ]
+         )

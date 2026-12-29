@@ -1,0 +1,338 @@
+{
+  "schema": "harness-lab/1",
+  "labels": [
+    "Default",
+    "Boundary review"
+  ],
+  "mode": "recorded",
+  "repeats": 1,
+  "taskCount": 2,
+  "projects": {
+    "django": {
+      "contract": {
+        "count": 8,
+        "baseFailures": [
+          "empty_q",
+          "lazy_child",
+          "falsey_replacement",
+          "lazy_replacement",
+          "nested"
+        ],
+        "referenceFailures": [
+          "falsey_replacement",
+          "lazy_replacement"
+        ]
+      },
+      "official": {
+        "base": {
+          "total": 1306,
+          "passed": 1268,
+          "skipped": 34,
+          "xfail": 3,
+          "failed": [
+            "test_replace_expressions_falsey (expressions.tests.SimpleExpressionTests.test_replace_expressions_falsey)"
+          ]
+        },
+        "reference": {
+          "total": 1306,
+          "passed": 1269,
+          "skipped": 34,
+          "xfail": 3,
+          "failed": []
+        }
+      },
+      "repo": "django/django",
+      "base": "338912e84e2853e2da5c9ca6dae9d94445a59236",
+      "fixed": "1e7327770c908cb51f888c9269322247fa3525a5",
+      "files": [
+        "django/db/models/expressions.py"
+      ],
+      "kinds": [
+        "fix",
+        "fix",
+        "regression",
+        "regression",
+        "fix",
+        "fix",
+        "fix",
+        "regression",
+        "fix"
+      ],
+      "before": [
+        "FAIL",
+        "FAIL",
+        "PASS",
+        "PASS",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "PASS",
+        "FAIL"
+      ],
+      "after": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "FAIL",
+        "FAIL",
+        "PASS",
+        "PASS"
+      ]
+    },
+    "clap": {
+      "contract": {
+        "count": 8,
+        "baseFailures": [
+          "long_help",
+          "short_help",
+          "deep_help",
+          "long_version",
+          "short_version"
+        ],
+        "referenceFailures": []
+      },
+      "official": {
+        "base": {
+          "total": 910,
+          "passed": 909,
+          "skipped": 0,
+          "xfail": 0,
+          "failed": [
+            "ignore_errors::help_flag_subcommand"
+          ]
+        },
+        "reference": {
+          "total": 910,
+          "passed": 910,
+          "skipped": 0,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "repo": "clap-rs/clap",
+      "base": "ca5bdfc45e0c13ce290950a25ec76f9a62db0ffa",
+      "fixed": "144e5cb46d946f97e51b7122eadd3134ee127bef",
+      "files": [
+        "clap_builder/src/parser/parser.rs"
+      ],
+      "kinds": [
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "fix",
+        "regression",
+        "regression",
+        "regression"
+      ],
+      "before": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "after": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    }
+  },
+  "trials": [
+    {
+      "task": "django",
+      "repeat": 1,
+      "names": [
+        "upstream",
+        "empty_q",
+        "none",
+        "nonempty_q",
+        "lazy_child",
+        "falsey_replacement",
+        "lazy_replacement",
+        "normal_replacement",
+        "nested"
+      ],
+      "a": {
+        "ms": null,
+        "tokens": null,
+        "error": null,
+        "contractFailures": [],
+        "official": {
+          "total": 1306,
+          "passed": 1269,
+          "skipped": 34,
+          "xfail": 3,
+          "failed": []
+        },
+        "changedFiles": [
+          "django/db/models/expressions.py"
+        ],
+        "sourceHash": "28b265c9e73617cde8d6c23da6af6fcb388f6742339d8eefd1d75269e8e98f24",
+        "checks": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "b": {
+        "ms": null,
+        "tokens": null,
+        "error": null,
+        "contractFailures": [],
+        "official": {
+          "total": 1306,
+          "passed": 1269,
+          "skipped": 34,
+          "xfail": 3,
+          "failed": []
+        },
+        "changedFiles": [
+          "django/db/models/expressions.py"
+        ],
+        "sourceHash": "28b265c9e73617cde8d6c23da6af6fcb388f6742339d8eefd1d75269e8e98f24",
+        "checks": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "task": "clap",
+      "repeat": 1,
+      "names": [
+        "upstream",
+        "long_help",
+        "short_help",
+        "deep_help",
+        "long_version",
+        "short_version",
+        "tolerant",
+        "strict",
+        "valid"
+      ],
+      "a": {
+        "ms": null,
+        "tokens": null,
+        "error": null,
+        "contractFailures": [],
+        "official": {
+          "total": 910,
+          "passed": 910,
+          "skipped": 0,
+          "xfail": 0,
+          "failed": []
+        },
+        "changedFiles": [
+          "clap_builder/src/parser/parser.rs"
+        ],
+        "sourceHash": "4170f1bb6a4e4a4cbcfe7c7937a73923fbb62c01177b0213954de083fc5108ce",
+        "checks": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "b": {
+        "ms": null,
+        "tokens": null,
+        "error": null,
+        "contractFailures": [],
+        "official": {
+          "total": 910,
+          "passed": 910,
+          "skipped": 0,
+          "xfail": 0,
+          "failed": []
+        },
+        "changedFiles": [
+          "clap_builder/src/parser/parser.rs"
+        ],
+        "sourceHash": "4170f1bb6a4e4a4cbcfe7c7937a73923fbb62c01177b0213954de083fc5108ce",
+        "checks": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    }
+  ],
+  "node": "v22.16.0",
+  "fingerprint": "c8e28b114e831dc116fc1ec980cf0891183ac3d2ba582e73e139478070ffca73",
+  "summary": {
+    "a": {
+      "solved": 2,
+      "errors": 0,
+      "passed": 18,
+      "ms": null,
+      "tokens": null
+    },
+    "b": {
+      "solved": 2,
+      "errors": 0,
+      "passed": 18,
+      "ms": null,
+      "tokens": null
+    },
+    "total": 2,
+    "checks": 18,
+    "gained": [],
+    "lost": [],
+    "regressions": [],
+    "contract": {
+      "checks": 16,
+      "a": 0,
+      "b": 0,
+      "reference": 2,
+      "base": 10
+    },
+    "brokenBaseline": [],
+    "decision": "독립 검사 불일치 검토",
+    "tokensPerExtraSolve": null,
+    "deltaPP": 0,
+    "verdict": "우위 판단 근거 부족",
+    "wins": 0,
+    "losses": 0,
+    "ties": 2,
+    "p": 1
+  }
+}
