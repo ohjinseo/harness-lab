@@ -6,6 +6,22 @@ Harness Lab은 두 하네스에 같은 과제와 시작 코드를 주고, 제출
 
 GitHub 저장소의 과거 변경이나 독립적인 JavaScript 함수를 과제로 사용할 수 있습니다. 예를 들어 모델과 실행 명령은 그대로 두고 `AGENTS.md`에 경계값 검증 지침을 추가했을 때의 효과를 측정할 수 있습니다.
 
+## 반복 실행 결과로 하네스 선택하기
+
+이미 수집한 실행 기록이 있다면 모델을 다시 호출하지 않고 비교할 수 있습니다. 같은 과제 전체를 한 차례 실행한 결과를 한 표본으로 사용합니다. 실행 수가 적어 차이를 판정할 수 없거나, 누락된 과제 때문에 순위가 바뀔 수 있으면 경고합니다.
+
+```sh
+npm run analyze -- runs.csv decision.json
+```
+
+CSV의 열은 `agent,task,run,success`입니다. 구성 이름, 과제 ID, 실행 ID, 성공 여부(0 또는 1)를 한 줄씩 기록합니다. 모든 구성에 같은 과제와 실행 번호를 사용하세요.
+
+[SWE-bench Verified 공개 기록](https://huggingface.co/datasets/ASSERT-KTH/agentic-evals-artifacts) 59,991건을 분석했습니다. 공통 이슈 491개에서 nano-agent를 R2E-Gym으로 바꾼 구성의 해결률 차이는 Qwen3-32B에서 +7.54%p, Devstral-2512에서 −28.59%p였습니다. 모델에 따라 유리한 하네스가 달랐습니다.
+
+전체 66쌍의 순열 검정과 Holm 보정 결과가 SciPy 및 agentstats와 일치했습니다. 한 대의 Apple M1 Pro에서 CSV를 읽고 전체 비교를 마치기까지 중앙값은 49.76 ms였습니다. 이 수치는 저장된 결과를 분석하는 시간입니다. 모델 실행 시간과 제출물의 결함 탐지율은 따로 평가해야 합니다.
+
+[비교 조건과 도입 한계](docs/commercial-review.md) · [사전 실험 계획](benchmark/scale/protocol.md) · [전체 판정과 측정값](benchmark/scale/results.json)
+
 ## Python과 Rust 프로젝트에서 재현하기
 
 Django ORM과 clap 명령행 파서의 버그를 각각 두 하네스에 맡겼습니다. 원본에서 실패하는 공식 회귀 검사를 먼저 확인하고, 제출물이 기존 동작을 보존하는지 별도 검사로 확인합니다. 대상은 Django의 ORM 관련 9개 테스트 묶음과 clap의 builder 테스트입니다.

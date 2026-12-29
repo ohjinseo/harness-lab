@@ -12,6 +12,7 @@ try {
 }
 const load = async (path) => JSON.parse(await readFile(path, "utf8"));
 const config = await load(configPath);
+const usesFixture = config.arms.some((a) => a.command.includes("{fixture}"));
 for (const a of config.arms)
   a.command = a.command.map((s) =>
     s === "{fixture}"
@@ -19,6 +20,7 @@ for (const a of config.arms)
       : s,
   );
 const report = await compare(config, await load(suitePath));
+if (usesFixture) report.mode = "fixture";
 await writeFile(dest, JSON.stringify(report, null, 2) + "\n", {
   flag: "wx",
   mode: 0o600,

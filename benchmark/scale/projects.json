@@ -1,0 +1,664 @@
+{
+  "repos": [
+    {
+      "repo": "astropy__astropy",
+      "excludedTasks": 22,
+      "changes": 0
+    },
+    {
+      "repo": "django__django",
+      "excludedTasks": 224,
+      "changes": 1
+    },
+    {
+      "repo": "matplotlib__matplotlib",
+      "excludedTasks": 34,
+      "changes": 0
+    },
+    {
+      "repo": "mwaskom__seaborn",
+      "excludedTasks": 2,
+      "changes": 0
+    },
+    {
+      "repo": "pallets__flask",
+      "excludedTasks": 1,
+      "changes": 0
+    },
+    {
+      "repo": "psf__requests",
+      "excludedTasks": 8,
+      "changes": 1
+    },
+    {
+      "repo": "pydata__xarray",
+      "excludedTasks": 22,
+      "changes": 0
+    },
+    {
+      "repo": "pylint-dev__pylint",
+      "excludedTasks": 10,
+      "changes": 0
+    },
+    {
+      "repo": "pytest-dev__pytest",
+      "excludedTasks": 18,
+      "changes": 0
+    },
+    {
+      "repo": "scikit-learn__scikit-learn",
+      "excludedTasks": 31,
+      "changes": 0
+    },
+    {
+      "repo": "sphinx-doc__sphinx",
+      "excludedTasks": 44,
+      "changes": 0
+    },
+    {
+      "repo": "sympy__sympy",
+      "excludedTasks": 75,
+      "changes": 0
+    }
+  ],
+  "unstable": 1,
+  "results": [
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "deltaPP": -0.06109979633401222,
+      "verdict": null,
+      "min": -0.5048076923076923,
+      "max": 0.16563146997929606,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "nano-agent-agentica-org_DeepSWE-Preview",
+      "deltaPP": 14.847250509164969,
+      "verdict": "nano-agent-agentica-org_DeepSWE-Preview",
+      "min": 13.826086956521738,
+      "max": 16.55430711610487,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "deltaPP": 3.8085539714867616,
+      "verdict": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "min": 3.3653846153846154,
+      "max": 3.9445628997867805,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "nano-agent-mistral_devstral-2512",
+      "deltaPP": 47.31160896130346,
+      "verdict": "nano-agent-mistral_devstral-2512",
+      "min": 46.652452025586356,
+      "max": 48.68913857677903,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "nano-agent-mistral_devstral-2512__temp0",
+      "deltaPP": 47.67820773930754,
+      "verdict": "nano-agent-mistral_devstral-2512__temp0",
+      "min": 47.130434782608695,
+      "max": 48.42696629213483,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "r2e-gym-Qwen_Qwen3-32B",
+      "deltaPP": 7.535641547861507,
+      "verdict": "r2e-gym-Qwen_Qwen3-32B",
+      "min": 7.239130434782608,
+      "max": 8.576779026217228,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "deltaPP": 5.845213849287169,
+      "verdict": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "min": 5.456730769230769,
+      "max": 7.415730337078652,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "deltaPP": 18.126272912423627,
+      "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+      "min": 16.995192307692307,
+      "max": 20.93632958801498,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "deltaPP": 2.74949083503055,
+      "verdict": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "min": 2.355769230769231,
+      "max": 3.0196936542669586,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "deltaPP": 18.716904276985744,
+      "verdict": "r2e-gym-mistral_devstral-2512",
+      "min": 17.369565217391305,
+      "max": 20.786516853932586,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "deltaPP": 18.981670061099795,
+      "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+      "min": 17.47826086956522,
+      "max": 20.524344569288388,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "nano-agent-agentica-org_DeepSWE-Preview",
+      "deltaPP": 14.908350305498981,
+      "verdict": "nano-agent-agentica-org_DeepSWE-Preview",
+      "min": 13.826086956521738,
+      "max": 16.816479400749063,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "deltaPP": 3.869653767820774,
+      "verdict": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "min": 3.760869565217391,
+      "max": 3.970893970893971,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "nano-agent-mistral_devstral-2512",
+      "deltaPP": 47.372708757637476,
+      "verdict": "nano-agent-mistral_devstral-2512",
+      "min": 46.652452025586356,
+      "max": 48.951310861423224,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "nano-agent-mistral_devstral-2512__temp0",
+      "deltaPP": 47.73930753564155,
+      "verdict": "nano-agent-mistral_devstral-2512__temp0",
+      "min": 47.130434782608695,
+      "max": 48.68913857677903,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "r2e-gym-Qwen_Qwen3-32B",
+      "deltaPP": 7.596741344195519,
+      "verdict": "r2e-gym-Qwen_Qwen3-32B",
+      "min": 7.239130434782608,
+      "max": 8.838951310861423,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "deltaPP": 5.906313645621181,
+      "verdict": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "min": 5.522388059701493,
+      "max": 7.677902621722846,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "deltaPP": 18.18737270875764,
+      "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+      "min": 17.152173913043477,
+      "max": 21.198501872659175,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "deltaPP": 2.8105906313645623,
+      "verdict": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "min": 2.630434782608696,
+      "max": 3.0201342281879193,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "deltaPP": 18.778004073319757,
+      "verdict": "r2e-gym-mistral_devstral-2512",
+      "min": 17.369565217391305,
+      "max": 21.04868913857678,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "deltaPP": 19.042769857433807,
+      "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+      "min": 17.47826086956522,
+      "max": 20.786516853932586,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "deltaPP": -11.038696537678208,
+      "verdict": "nano-agent-agentica-org_DeepSWE-Preview",
+      "min": -12.92134831460674,
+      "max": -10.065217391304348,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "nano-agent-mistral_devstral-2512",
+      "deltaPP": 32.46435845213849,
+      "verdict": "nano-agent-mistral_devstral-2512",
+      "min": 32.11087420042644,
+      "max": 33.04347826086956,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "nano-agent-mistral_devstral-2512__temp0",
+      "deltaPP": 32.830957230142566,
+      "verdict": "nano-agent-mistral_devstral-2512__temp0",
+      "min": 31.872659176029963,
+      "max": 33.30434782608695,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "r2e-gym-Qwen_Qwen3-32B",
+      "deltaPP": -7.311608961303462,
+      "verdict": "nano-agent-agentica-org_DeepSWE-Preview",
+      "min": -7.977528089887641,
+      "max": -6.586956521739131,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "deltaPP": -9.0020366598778,
+      "verdict": "nano-agent-agentica-org_DeepSWE-Preview",
+      "min": -9.278846153846153,
+      "max": -8.108695652173912,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "deltaPP": 3.2790224032586557,
+      "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+      "min": 2.2596153846153846,
+      "max": 4.382022471910112,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "deltaPP": -12.09775967413442,
+      "verdict": "nano-agent-agentica-org_DeepSWE-Preview",
+      "min": -14.157303370786517,
+      "max": -11.195652173913043,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "deltaPP": 3.869653767820774,
+      "verdict": "r2e-gym-mistral_devstral-2512",
+      "min": 3.4134615384615383,
+      "max": 4.312896405919662,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "deltaPP": 4.134419551934827,
+      "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+      "min": 3.652173913043478,
+      "max": 4.439746300211416,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "nano-agent-mistral_devstral-2512",
+      "deltaPP": 43.503054989816704,
+      "verdict": "nano-agent-mistral_devstral-2512",
+      "min": 42.87846481876333,
+      "max": 45.056179775280896,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "nano-agent-mistral_devstral-2512__temp0",
+      "deltaPP": 43.86965376782077,
+      "verdict": "nano-agent-mistral_devstral-2512__temp0",
+      "min": 43.368869936034116,
+      "max": 44.7940074906367,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "r2e-gym-Qwen_Qwen3-32B",
+      "deltaPP": 3.7270875763747453,
+      "verdict": "r2e-gym-Qwen_Qwen3-32B",
+      "min": 3.4354485776805253,
+      "max": 4.943820224719101,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "deltaPP": 2.0366598778004072,
+      "verdict": null,
+      "min": 1.6631130063965884,
+      "max": 3.7827715355805243,
+      "changes": [
+        "django__django",
+        "psf__requests"
+      ]
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "deltaPP": 14.317718940936864,
+      "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+      "min": 13.391304347826088,
+      "max": 17.303370786516854,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "deltaPP": -1.0590631364562118,
+      "verdict": null,
+      "min": -1.2359550561797752,
+      "max": -0.8948545861297539,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "deltaPP": 14.908350305498981,
+      "verdict": "r2e-gym-mistral_devstral-2512",
+      "min": 13.608695652173912,
+      "max": 17.153558052434455,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "deltaPP": 15.173116089613035,
+      "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+      "min": 13.717391304347826,
+      "max": 16.89138576779026,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "nano-agent-mistral_devstral-2512__temp0",
+      "deltaPP": 0.3665987780040733,
+      "verdict": null,
+      "min": -0.26217228464419473,
+      "max": 0.6730769230769231,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "r2e-gym-Qwen_Qwen3-32B",
+      "deltaPP": -39.775967413441954,
+      "verdict": "nano-agent-mistral_devstral-2512",
+      "min": -40.21321961620469,
+      "max": -39.40298507462686,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "deltaPP": -41.46639511201629,
+      "verdict": "nano-agent-mistral_devstral-2512",
+      "min": -42.03742203742204,
+      "max": -41.08742004264392,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "deltaPP": -29.185336048879837,
+      "verdict": "nano-agent-mistral_devstral-2512",
+      "min": -29.951923076923077,
+      "max": -27.752808988764045,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "deltaPP": -44.562118126272914,
+      "verdict": "nano-agent-mistral_devstral-2512",
+      "min": -46.29213483146067,
+      "max": -43.94456289978678,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "deltaPP": -28.59470468431772,
+      "verdict": "nano-agent-mistral_devstral-2512",
+      "min": -29.5,
+      "max": -27.90262172284644,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "deltaPP": -28.329938900203665,
+      "verdict": "nano-agent-mistral_devstral-2512",
+      "min": -29.391304347826086,
+      "max": -27.88583509513742,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512__temp0",
+      "b": "r2e-gym-Qwen_Qwen3-32B",
+      "deltaPP": -40.14256619144603,
+      "verdict": "nano-agent-mistral_devstral-2512__temp0",
+      "min": -40.682302771855014,
+      "max": -39.753914988814316,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512__temp0",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "deltaPP": -41.83299389002037,
+      "verdict": "nano-agent-mistral_devstral-2512__temp0",
+      "min": -42.494669509594885,
+      "max": -41.01123595505618,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512__temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "deltaPP": -29.55193482688391,
+      "verdict": "nano-agent-mistral_devstral-2512__temp0",
+      "min": -30.625,
+      "max": -27.49063670411985,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512__temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "deltaPP": -44.92871690427699,
+      "verdict": "nano-agent-mistral_devstral-2512__temp0",
+      "min": -46.02996254681648,
+      "max": -44.310722100656456,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512__temp0",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "deltaPP": -28.96130346232179,
+      "verdict": "nano-agent-mistral_devstral-2512__temp0",
+      "min": -29.76086956521739,
+      "max": -27.640449438202246,
+      "changes": []
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512__temp0",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "deltaPP": -28.69653767820774,
+      "verdict": "nano-agent-mistral_devstral-2512__temp0",
+      "min": -29.652173913043477,
+      "max": -27.90262172284644,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "deltaPP": -1.690427698574338,
+      "verdict": null,
+      "min": -2.0357941834451903,
+      "max": -1.1610486891385767,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "deltaPP": 10.590631364562118,
+      "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+      "min": 9.639423076923077,
+      "max": 12.359550561797754,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "deltaPP": -4.786150712830957,
+      "verdict": "r2e-gym-Qwen_Qwen3-32B",
+      "min": -6.179775280898877,
+      "max": -4.354485776805252,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "deltaPP": 11.181262729124237,
+      "verdict": "r2e-gym-mistral_devstral-2512",
+      "min": 10.130434782608695,
+      "max": 12.209737827715356,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "deltaPP": 11.44602851323829,
+      "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+      "min": 10.23913043478261,
+      "max": 11.94756554307116,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "deltaPP": 12.281059063136457,
+      "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+      "min": 11.434782608695652,
+      "max": 13.52059925093633,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "deltaPP": -3.095723014256619,
+      "verdict": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "min": -5.0187265917602994,
+      "max": -2.6652452025586353,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "deltaPP": 12.871690427698574,
+      "verdict": "r2e-gym-mistral_devstral-2512",
+      "min": 11.652173913043478,
+      "max": 13.370786516853933,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "deltaPP": 13.136456211812627,
+      "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+      "min": 11.76086956521739,
+      "max": 13.534675615212528,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-agentica-org__DeepSWE-preview",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "deltaPP": -15.376782077393075,
+      "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+      "min": -18.53932584269663,
+      "max": -14.521739130434783,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-agentica-org__DeepSWE-preview",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "deltaPP": 0.5906313645621182,
+      "verdict": null,
+      "min": -0.149812734082397,
+      "max": 1.1538461538461537,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-agentica-org__DeepSWE-preview",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "deltaPP": 0.8553971486761711,
+      "verdict": null,
+      "min": -0.41198501872659177,
+      "max": 1.8028846153846154,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "deltaPP": 15.967413441955193,
+      "verdict": "r2e-gym-mistral_devstral-2512",
+      "min": 14.73913043478261,
+      "max": 18.38951310861423,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "deltaPP": 16.232179226069245,
+      "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+      "min": 14.847826086956522,
+      "max": 18.127340823970037,
+      "changes": []
+    },
+    {
+      "a": "r2e-gym-mistral_devstral-2512",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "deltaPP": 0.26476578411405294,
+      "verdict": null,
+      "min": -0.26217228464419473,
+      "max": 0.6490384615384616,
+      "changes": []
+    }
+  ]
+}

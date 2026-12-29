@@ -1,0 +1,540 @@
+{
+  "summary": {
+    "splits": 126,
+    "comparisons": 8316,
+    "same": 7936,
+    "tied": 20,
+    "reversed": 360,
+    "opposedNominal": 0
+  },
+  "results": [
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "same": 5,
+      "tied": 2,
+      "reversed": 119,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "nano-agent-agentica-org_DeepSWE-Preview",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "nano-agent-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "nano-agent-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "r2e-gym-Qwen_Qwen3-32B",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "nano-agent-agentica-org_DeepSWE-Preview",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "nano-agent-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "nano-agent-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "r2e-gym-Qwen_Qwen3-32B",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "nano-agent-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "nano-agent-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "r2e-gym-Qwen_Qwen3-32B",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "nano-agent-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "nano-agent-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "r2e-gym-Qwen_Qwen3-32B",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "same": 120,
+      "tied": 0,
+      "reversed": 6,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "nano-agent-mistral_devstral-2512__temp0",
+      "same": 55,
+      "tied": 8,
+      "reversed": 63,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "r2e-gym-Qwen_Qwen3-32B",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512__temp0",
+      "b": "r2e-gym-Qwen_Qwen3-32B",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512__temp0",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512__temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512__temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512__temp0",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "nano-agent-mistral_devstral-2512__temp0",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B",
+      "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "same": 122,
+      "tied": 0,
+      "reversed": 4,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-Qwen_Qwen3-32B__temp0",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-agentica-org__DeepSWE-preview",
+      "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-agentica-org__DeepSWE-preview",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "same": 71,
+      "tied": 4,
+      "reversed": 51,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-agentica-org__DeepSWE-preview",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "same": 98,
+      "tied": 1,
+      "reversed": 27,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "b": "r2e-gym-mistral_devstral-2512",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "same": 126,
+      "tied": 0,
+      "reversed": 0,
+      "opposedNominal": 0
+    },
+    {
+      "a": "r2e-gym-mistral_devstral-2512",
+      "b": "r2e-gym-mistral_devstral-2512__temp0",
+      "same": 31,
+      "tied": 5,
+      "reversed": 90,
+      "opposedNominal": 0
+    }
+  ]
+}

@@ -1,0 +1,1595 @@
+{
+  "stable": {
+    "identity": "811d101256ed856a331c8073f8bfce8274e4fbc8be890c20ba1e0938c6126b71",
+    "outcomes": {
+      "positive": 58,
+      "sameConfig": [
+        {
+          "agent": "nano-agent-Qwen_Qwen3-32B",
+          "splits": 126,
+          "falsePositives": 5
+        },
+        {
+          "agent": "nano-agent-Qwen_Qwen3-32B-temp0",
+          "splits": 126,
+          "falsePositives": 4
+        },
+        {
+          "agent": "nano-agent-agentica-org_DeepSWE-Preview",
+          "splits": 126,
+          "falsePositives": 4
+        },
+        {
+          "agent": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "splits": 126,
+          "falsePositives": 3
+        },
+        {
+          "agent": "nano-agent-mistral_devstral-2512",
+          "splits": 126,
+          "falsePositives": 5
+        },
+        {
+          "agent": "nano-agent-mistral_devstral-2512__temp0",
+          "splits": 126,
+          "falsePositives": 5
+        },
+        {
+          "agent": "r2e-gym-Qwen_Qwen3-32B",
+          "splits": 126,
+          "falsePositives": 5
+        },
+        {
+          "agent": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "splits": 126,
+          "falsePositives": 5
+        },
+        {
+          "agent": "r2e-gym-agentica-org__DeepSWE-preview",
+          "splits": 126,
+          "falsePositives": 6
+        },
+        {
+          "agent": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "splits": 126,
+          "falsePositives": 6
+        },
+        {
+          "agent": "r2e-gym-mistral_devstral-2512",
+          "splits": 126,
+          "falsePositives": 4
+        },
+        {
+          "agent": "r2e-gym-mistral_devstral-2512__temp0",
+          "splits": 126,
+          "falsePositives": 6
+        }
+      ],
+      "aaRejected": 58,
+      "holdout": {
+        "raw": {
+          "calls": 66,
+          "same": 61,
+          "tied": 0,
+          "reversed": 5
+        },
+        "nominal": {
+          "calls": 59,
+          "same": 58,
+          "tied": 0,
+          "reversed": 1
+        },
+        "holm": {
+          "calls": 0,
+          "same": 0,
+          "tied": 0,
+          "reversed": 0
+        }
+      },
+      "imputations": 512,
+      "unstable": []
+    },
+    "report": {
+      "schema": "harness-lab/repeated-1",
+      "agents": [
+        "nano-agent-Qwen_Qwen3-32B",
+        "nano-agent-Qwen_Qwen3-32B-temp0",
+        "nano-agent-agentica-org_DeepSWE-Preview",
+        "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+        "nano-agent-mistral_devstral-2512",
+        "nano-agent-mistral_devstral-2512__temp0",
+        "r2e-gym-Qwen_Qwen3-32B",
+        "r2e-gym-Qwen_Qwen3-32B__temp0",
+        "r2e-gym-agentica-org__DeepSWE-preview",
+        "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+        "r2e-gym-mistral_devstral-2512",
+        "r2e-gym-mistral_devstral-2512__temp0"
+      ],
+      "runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "counts": {
+        "nano-agent-Qwen_Qwen3-32B": [
+          83,
+          79,
+          79,
+          79,
+          78,
+          73,
+          84,
+          85,
+          83,
+          79
+        ],
+        "nano-agent-Qwen_Qwen3-32B-temp0": [
+          85,
+          74,
+          71,
+          81,
+          90,
+          82,
+          77,
+          71,
+          86,
+          82
+        ],
+        "nano-agent-agentica-org_DeepSWE-Preview": [
+          153,
+          152,
+          150,
+          156,
+          159,
+          154,
+          157,
+          153,
+          156,
+          141
+        ],
+        "nano-agent-agentica-org_DeepSWE-Preview__temp0": [
+          101,
+          101,
+          102,
+          102,
+          103,
+          96,
+          94,
+          101,
+          100,
+          89
+        ],
+        "nano-agent-mistral_devstral-2512": [
+          318,
+          320,
+          312,
+          312,
+          306,
+          303,
+          315,
+          314,
+          309,
+          316
+        ],
+        "nano-agent-mistral_devstral-2512__temp0": [
+          314,
+          327,
+          320,
+          319,
+          312,
+          314,
+          311,
+          308,
+          320,
+          298
+        ],
+        "r2e-gym-Qwen_Qwen3-32B": [
+          125,
+          120,
+          117,
+          130,
+          120,
+          108,
+          111,
+          118,
+          118,
+          105
+        ],
+        "r2e-gym-Qwen_Qwen3-32B__temp0": [
+          114,
+          106,
+          96,
+          97,
+          113,
+          101,
+          106,
+          113,
+          120,
+          123
+        ],
+        "r2e-gym-agentica-org__DeepSWE-preview": [
+          153,
+          170,
+          169,
+          183,
+          176,
+          167,
+          164,
+          165,
+          178,
+          167
+        ],
+        "r2e-gym-agentica-org__DeepSWE-preview__temp0": [
+          89,
+          92,
+          93,
+          92,
+          104,
+          83,
+          92,
+          88,
+          99,
+          105
+        ],
+        "r2e-gym-mistral_devstral-2512": [
+          171,
+          181,
+          175,
+          167,
+          168,
+          175,
+          168,
+          159,
+          176,
+          181
+        ],
+        "r2e-gym-mistral_devstral-2512__temp0": [
+          166,
+          158,
+          173,
+          180,
+          170,
+          179,
+          180,
+          171,
+          172,
+          185
+        ]
+      },
+      "bounds": {
+        "nano-agent-Qwen_Qwen3-32B": {
+          "low": [
+            86,
+            80,
+            80,
+            81,
+            79,
+            75,
+            86,
+            86,
+            85,
+            81
+          ],
+          "high": [
+            86,
+            80,
+            80,
+            81,
+            79,
+            75,
+            86,
+            86,
+            85,
+            81
+          ]
+        },
+        "nano-agent-Qwen_Qwen3-32B-temp0": {
+          "low": [
+            86,
+            78,
+            75,
+            82,
+            90,
+            84,
+            78,
+            72,
+            88,
+            85
+          ],
+          "high": [
+            86,
+            78,
+            75,
+            82,
+            90,
+            84,
+            78,
+            72,
+            88,
+            85
+          ]
+        },
+        "nano-agent-agentica-org_DeepSWE-Preview": {
+          "low": [
+            157,
+            156,
+            154,
+            161,
+            160,
+            158,
+            162,
+            158,
+            159,
+            144
+          ],
+          "high": [
+            157,
+            156,
+            154,
+            161,
+            160,
+            158,
+            162,
+            158,
+            159,
+            144
+          ]
+        },
+        "nano-agent-agentica-org_DeepSWE-Preview__temp0": {
+          "low": [
+            103,
+            103,
+            107,
+            105,
+            106,
+            100,
+            97,
+            104,
+            102,
+            91
+          ],
+          "high": [
+            103,
+            103,
+            107,
+            105,
+            106,
+            100,
+            97,
+            104,
+            102,
+            91
+          ]
+        },
+        "nano-agent-mistral_devstral-2512": {
+          "low": [
+            322,
+            325,
+            317,
+            318,
+            309,
+            309,
+            321,
+            321,
+            313,
+            322
+          ],
+          "high": [
+            322,
+            325,
+            317,
+            318,
+            309,
+            309,
+            321,
+            321,
+            313,
+            322
+          ]
+        },
+        "nano-agent-mistral_devstral-2512__temp0": {
+          "low": [
+            318,
+            333,
+            325,
+            324,
+            316,
+            320,
+            316,
+            312,
+            324,
+            303
+          ],
+          "high": [
+            318,
+            333,
+            325,
+            324,
+            316,
+            320,
+            316,
+            312,
+            324,
+            303
+          ]
+        },
+        "r2e-gym-Qwen_Qwen3-32B": {
+          "low": [
+            128,
+            121,
+            118,
+            132,
+            121,
+            112,
+            115,
+            120,
+            121,
+            107
+          ],
+          "high": [
+            128,
+            121,
+            118,
+            132,
+            121,
+            112,
+            115,
+            120,
+            121,
+            107
+          ]
+        },
+        "r2e-gym-Qwen_Qwen3-32B__temp0": {
+          "low": [
+            117,
+            108,
+            99,
+            102,
+            117,
+            104,
+            108,
+            114,
+            121,
+            126
+          ],
+          "high": [
+            117,
+            108,
+            99,
+            102,
+            117,
+            104,
+            108,
+            114,
+            121,
+            126
+          ]
+        },
+        "r2e-gym-agentica-org__DeepSWE-preview": {
+          "low": [
+            158,
+            173,
+            174,
+            185,
+            180,
+            171,
+            166,
+            168,
+            178,
+            169
+          ],
+          "high": [
+            158,
+            173,
+            174,
+            185,
+            180,
+            171,
+            166,
+            168,
+            187,
+            169
+          ]
+        },
+        "r2e-gym-agentica-org__DeepSWE-preview__temp0": {
+          "low": [
+            90,
+            94,
+            95,
+            95,
+            107,
+            85,
+            93,
+            90,
+            101,
+            108
+          ],
+          "high": [
+            90,
+            94,
+            95,
+            95,
+            107,
+            85,
+            93,
+            90,
+            101,
+            108
+          ]
+        },
+        "r2e-gym-mistral_devstral-2512": {
+          "low": [
+            172,
+            184,
+            179,
+            169,
+            171,
+            177,
+            170,
+            161,
+            179,
+            185
+          ],
+          "high": [
+            172,
+            184,
+            179,
+            169,
+            171,
+            177,
+            170,
+            161,
+            179,
+            185
+          ]
+        },
+        "r2e-gym-mistral_devstral-2512__temp0": {
+          "low": [
+            170,
+            160,
+            175,
+            184,
+            173,
+            183,
+            184,
+            173,
+            177,
+            189
+          ],
+          "high": [
+            170,
+            160,
+            175,
+            184,
+            173,
+            183,
+            184,
+            173,
+            177,
+            189
+          ]
+        }
+      },
+      "missing": 9,
+      "removed": [
+        "django__django-11490",
+        "django__django-11603",
+        "django__django-12308",
+        "django__django-13343",
+        "django__django-16612",
+        "django__django-16662",
+        "django__django-17084",
+        "pytest-dev__pytest-7205",
+        "scikit-learn__scikit-learn-13124"
+      ],
+      "rows": 59991,
+      "tasks": 491,
+      "minimumAdjusted": 0.0007144558228149559,
+      "warnings": [
+        "불완전한 과제를 모든 구성에서 제외했습니다."
+      ],
+      "pairs": [
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B",
+          "b": "nano-agent-Qwen_Qwen3-32B-temp0",
+          "deltaPP": -0.06109979633401222,
+          "p": 0.9323323735088441,
+          "ways": 184756,
+          "tail": 172254,
+          "adjusted": 1,
+          "verdict": null,
+          "allTaskDeltaRangePP": [
+            -0.02,
+            -0.02
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B",
+          "b": "nano-agent-agentica-org_DeepSWE-Preview",
+          "deltaPP": 14.847250509164969,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-agentica-org_DeepSWE-Preview",
+          "allTaskDeltaRangePP": [
+            15,
+            15
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B",
+          "b": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "deltaPP": 3.8085539714867616,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "allTaskDeltaRangePP": [
+            3.98,
+            3.98
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B",
+          "b": "nano-agent-mistral_devstral-2512",
+          "deltaPP": 47.31160896130346,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            47.16,
+            47.16
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B",
+          "b": "nano-agent-mistral_devstral-2512__temp0",
+          "deltaPP": 47.67820773930754,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            47.44,
+            47.44
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B",
+          "b": "r2e-gym-Qwen_Qwen3-32B",
+          "deltaPP": 7.535641547861507,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-Qwen_Qwen3-32B",
+          "allTaskDeltaRangePP": [
+            7.52,
+            7.52
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B",
+          "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "deltaPP": 5.845213849287169,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "allTaskDeltaRangePP": [
+            5.94,
+            5.94
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview",
+          "deltaPP": 18.126272912423627,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+          "allTaskDeltaRangePP": [
+            18.06,
+            18.24
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "deltaPP": 2.74949083503055,
+          "p": 0.00005412544112234515,
+          "ways": 184756,
+          "tail": 10,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "allTaskDeltaRangePP": [
+            2.78,
+            2.78
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B",
+          "b": "r2e-gym-mistral_devstral-2512",
+          "deltaPP": 18.716904276985744,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            18.56,
+            18.56
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B",
+          "b": "r2e-gym-mistral_devstral-2512__temp0",
+          "deltaPP": 18.981670061099795,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            18.98,
+            18.98
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+          "b": "nano-agent-agentica-org_DeepSWE-Preview",
+          "deltaPP": 14.908350305498981,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-agentica-org_DeepSWE-Preview",
+          "allTaskDeltaRangePP": [
+            15.02,
+            15.02
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+          "b": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "deltaPP": 3.869653767820774,
+          "p": 0.00002165017644893806,
+          "ways": 184756,
+          "tail": 4,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "allTaskDeltaRangePP": [
+            4,
+            4
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+          "b": "nano-agent-mistral_devstral-2512",
+          "deltaPP": 47.372708757637476,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            47.18,
+            47.18
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+          "b": "nano-agent-mistral_devstral-2512__temp0",
+          "deltaPP": 47.73930753564155,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            47.46,
+            47.46
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+          "b": "r2e-gym-Qwen_Qwen3-32B",
+          "deltaPP": 7.596741344195519,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-Qwen_Qwen3-32B",
+          "allTaskDeltaRangePP": [
+            7.54,
+            7.54
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+          "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "deltaPP": 5.906313645621181,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "allTaskDeltaRangePP": [
+            5.96,
+            5.96
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview",
+          "deltaPP": 18.18737270875764,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+          "allTaskDeltaRangePP": [
+            18.08,
+            18.26
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "deltaPP": 2.8105906313645623,
+          "p": 0.0002598021173872567,
+          "ways": 184756,
+          "tail": 48,
+          "adjusted": 0.0025980211738725672,
+          "verdict": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "allTaskDeltaRangePP": [
+            2.8,
+            2.8
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+          "b": "r2e-gym-mistral_devstral-2512",
+          "deltaPP": 18.778004073319757,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            18.58,
+            18.58
+          ]
+        },
+        {
+          "a": "nano-agent-Qwen_Qwen3-32B-temp0",
+          "b": "r2e-gym-mistral_devstral-2512__temp0",
+          "deltaPP": 19.042769857433807,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            19,
+            19
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview",
+          "b": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "deltaPP": -11.038696537678208,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-agentica-org_DeepSWE-Preview",
+          "allTaskDeltaRangePP": [
+            -11.02,
+            -11.02
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview",
+          "b": "nano-agent-mistral_devstral-2512",
+          "deltaPP": 32.46435845213849,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            32.16,
+            32.16
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview",
+          "b": "nano-agent-mistral_devstral-2512__temp0",
+          "deltaPP": 32.830957230142566,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            32.44,
+            32.44
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview",
+          "b": "r2e-gym-Qwen_Qwen3-32B",
+          "deltaPP": -7.311608961303462,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-agentica-org_DeepSWE-Preview",
+          "allTaskDeltaRangePP": [
+            -7.48,
+            -7.48
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview",
+          "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "deltaPP": -9.0020366598778,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-agentica-org_DeepSWE-Preview",
+          "allTaskDeltaRangePP": [
+            -9.06,
+            -9.06
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview",
+          "deltaPP": 3.2790224032586557,
+          "p": 0.00008660070579575224,
+          "ways": 184756,
+          "tail": 16,
+          "adjusted": 0.0009526077637532747,
+          "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+          "allTaskDeltaRangePP": [
+            3.06,
+            3.24
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "deltaPP": -12.09775967413442,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-agentica-org_DeepSWE-Preview",
+          "allTaskDeltaRangePP": [
+            -12.22,
+            -12.22
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview",
+          "b": "r2e-gym-mistral_devstral-2512",
+          "deltaPP": 3.869653767820774,
+          "p": 0.00002165017644893806,
+          "ways": 184756,
+          "tail": 4,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            3.56,
+            3.56
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview",
+          "b": "r2e-gym-mistral_devstral-2512__temp0",
+          "deltaPP": 4.134419551934827,
+          "p": 0.00002165017644893806,
+          "ways": 184756,
+          "tail": 4,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            3.98,
+            3.98
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "b": "nano-agent-mistral_devstral-2512",
+          "deltaPP": 43.503054989816704,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            43.18,
+            43.18
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "b": "nano-agent-mistral_devstral-2512__temp0",
+          "deltaPP": 43.86965376782077,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            43.46,
+            43.46
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "b": "r2e-gym-Qwen_Qwen3-32B",
+          "deltaPP": 3.7270875763747453,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-Qwen_Qwen3-32B",
+          "allTaskDeltaRangePP": [
+            3.54,
+            3.54
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "deltaPP": 2.0366598778004072,
+          "p": 0.007393535257312347,
+          "ways": 184756,
+          "tail": 1366,
+          "adjusted": 0.05914828205849878,
+          "verdict": null,
+          "allTaskDeltaRangePP": [
+            1.96,
+            1.96
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview",
+          "deltaPP": 14.317718940936864,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+          "allTaskDeltaRangePP": [
+            14.08,
+            14.26
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "deltaPP": -1.0590631364562118,
+          "p": 0.069908419753621,
+          "ways": 184756,
+          "tail": 12916,
+          "adjusted": 0.419450518521726,
+          "verdict": null,
+          "allTaskDeltaRangePP": [
+            -1.2,
+            -1.2
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "b": "r2e-gym-mistral_devstral-2512",
+          "deltaPP": 14.908350305498981,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            14.58,
+            14.58
+          ]
+        },
+        {
+          "a": "nano-agent-agentica-org_DeepSWE-Preview__temp0",
+          "b": "r2e-gym-mistral_devstral-2512__temp0",
+          "deltaPP": 15.173116089613035,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            15,
+            15
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512",
+          "b": "nano-agent-mistral_devstral-2512__temp0",
+          "deltaPP": 0.3665987780040733,
+          "p": 0.5838403082985126,
+          "ways": 184756,
+          "tail": 107868,
+          "adjusted": 1,
+          "verdict": null,
+          "allTaskDeltaRangePP": [
+            0.28,
+            0.28
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512",
+          "b": "r2e-gym-Qwen_Qwen3-32B",
+          "deltaPP": -39.775967413441954,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            -39.64,
+            -39.64
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512",
+          "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "deltaPP": -41.46639511201629,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            -41.22,
+            -41.22
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview",
+          "deltaPP": -29.185336048879837,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            -29.1,
+            -28.92
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "deltaPP": -44.562118126272914,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            -44.38,
+            -44.38
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512",
+          "b": "r2e-gym-mistral_devstral-2512",
+          "deltaPP": -28.59470468431772,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            -28.6,
+            -28.6
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512",
+          "b": "r2e-gym-mistral_devstral-2512__temp0",
+          "deltaPP": -28.329938900203665,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            -28.18,
+            -28.18
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512__temp0",
+          "b": "r2e-gym-Qwen_Qwen3-32B",
+          "deltaPP": -40.14256619144603,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            -39.92,
+            -39.92
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512__temp0",
+          "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "deltaPP": -41.83299389002037,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            -41.5,
+            -41.5
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512__temp0",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview",
+          "deltaPP": -29.55193482688391,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            -29.38,
+            -29.2
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512__temp0",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "deltaPP": -44.92871690427699,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            -44.66,
+            -44.66
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512__temp0",
+          "b": "r2e-gym-mistral_devstral-2512",
+          "deltaPP": -28.96130346232179,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            -28.88,
+            -28.88
+          ]
+        },
+        {
+          "a": "nano-agent-mistral_devstral-2512__temp0",
+          "b": "r2e-gym-mistral_devstral-2512__temp0",
+          "deltaPP": -28.69653767820774,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "nano-agent-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            -28.46,
+            -28.46
+          ]
+        },
+        {
+          "a": "r2e-gym-Qwen_Qwen3-32B",
+          "b": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "deltaPP": -1.690427698574338,
+          "p": 0.04508649245491351,
+          "ways": 184756,
+          "tail": 8330,
+          "adjusted": 0.31560544718439454,
+          "verdict": null,
+          "allTaskDeltaRangePP": [
+            -1.58,
+            -1.58
+          ]
+        },
+        {
+          "a": "r2e-gym-Qwen_Qwen3-32B",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview",
+          "deltaPP": 10.590631364562118,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+          "allTaskDeltaRangePP": [
+            10.54,
+            10.72
+          ]
+        },
+        {
+          "a": "r2e-gym-Qwen_Qwen3-32B",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "deltaPP": -4.786150712830957,
+          "p": 0.00002165017644893806,
+          "ways": 184756,
+          "tail": 4,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-Qwen_Qwen3-32B",
+          "allTaskDeltaRangePP": [
+            -4.74,
+            -4.74
+          ]
+        },
+        {
+          "a": "r2e-gym-Qwen_Qwen3-32B",
+          "b": "r2e-gym-mistral_devstral-2512",
+          "deltaPP": 11.181262729124237,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            11.04,
+            11.04
+          ]
+        },
+        {
+          "a": "r2e-gym-Qwen_Qwen3-32B",
+          "b": "r2e-gym-mistral_devstral-2512__temp0",
+          "deltaPP": 11.44602851323829,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            11.46,
+            11.46
+          ]
+        },
+        {
+          "a": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview",
+          "deltaPP": 12.281059063136457,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+          "allTaskDeltaRangePP": [
+            12.12,
+            12.3
+          ]
+        },
+        {
+          "a": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "deltaPP": -3.095723014256619,
+          "p": 0.0009959081166511508,
+          "ways": 184756,
+          "tail": 184,
+          "adjusted": 0.008963173049860357,
+          "verdict": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "allTaskDeltaRangePP": [
+            -3.16,
+            -3.16
+          ]
+        },
+        {
+          "a": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "b": "r2e-gym-mistral_devstral-2512",
+          "deltaPP": 12.871690427698574,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            12.62,
+            12.62
+          ]
+        },
+        {
+          "a": "r2e-gym-Qwen_Qwen3-32B__temp0",
+          "b": "r2e-gym-mistral_devstral-2512__temp0",
+          "deltaPP": 13.136456211812627,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            13.04,
+            13.04
+          ]
+        },
+        {
+          "a": "r2e-gym-agentica-org__DeepSWE-preview",
+          "b": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "deltaPP": -15.376782077393075,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-agentica-org__DeepSWE-preview",
+          "allTaskDeltaRangePP": [
+            -15.46,
+            -15.28
+          ]
+        },
+        {
+          "a": "r2e-gym-agentica-org__DeepSWE-preview",
+          "b": "r2e-gym-mistral_devstral-2512",
+          "deltaPP": 0.5906313645621182,
+          "p": 0.42535019160406157,
+          "ways": 184756,
+          "tail": 78586,
+          "adjusted": 1,
+          "verdict": null,
+          "allTaskDeltaRangePP": [
+            0.32,
+            0.5
+          ]
+        },
+        {
+          "a": "r2e-gym-agentica-org__DeepSWE-preview",
+          "b": "r2e-gym-mistral_devstral-2512__temp0",
+          "deltaPP": 0.8553971486761711,
+          "p": 0.27600727445928686,
+          "ways": 184756,
+          "tail": 50994,
+          "adjusted": 1,
+          "verdict": null,
+          "allTaskDeltaRangePP": [
+            0.74,
+            0.92
+          ]
+        },
+        {
+          "a": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "b": "r2e-gym-mistral_devstral-2512",
+          "deltaPP": 15.967413441955193,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512",
+          "allTaskDeltaRangePP": [
+            15.78,
+            15.78
+          ]
+        },
+        {
+          "a": "r2e-gym-agentica-org__DeepSWE-preview__temp0",
+          "b": "r2e-gym-mistral_devstral-2512__temp0",
+          "deltaPP": 16.232179226069245,
+          "p": 0.00001082508822446903,
+          "ways": 184756,
+          "tail": 2,
+          "adjusted": 0.0007144558228149559,
+          "verdict": "r2e-gym-mistral_devstral-2512__temp0",
+          "allTaskDeltaRangePP": [
+            16.2,
+            16.2
+          ]
+        },
+        {
+          "a": "r2e-gym-mistral_devstral-2512",
+          "b": "r2e-gym-mistral_devstral-2512__temp0",
+          "deltaPP": 0.26476578411405294,
+          "p": 0.7190997856632532,
+          "ways": 184756,
+          "tail": 132858,
+          "adjusted": 1,
+          "verdict": null,
+          "allTaskDeltaRangePP": [
+            0.42,
+            0.42
+          ]
+        }
+      ]
+    }
+  },
+  "hl": {
+    "node": "v24.22.0",
+    "cpu": "Apple M1 Pro",
+    "analysis": {
+      "samples": 31,
+      "median": 0.004413208000000054,
+      "min": 0.004026125000000093,
+      "max": 0.006754583999999965
+    },
+    "total": {
+      "samples": 11,
+      "median": 0.049764333999999966,
+      "min": 0.04726308300000005,
+      "max": 0.05715766599999995
+    }
+  },
+  "references": {
+    "agentstats": {
+      "mode": "agentstats",
+      "python": "3.13.13",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "numpy": "2.6.0",
+      "agentstats": "2541f99b4a4d7a514405b5e10863d0f7634a8e12",
+      "machine": "arm64",
+      "seconds": 166.70611379199545,
+      "analysisSeconds": 166.65632650000043,
+      "maxRawError": 0,
+      "maxAdjustedError": 0,
+      "different": 0
+    },
+    "scipy": {
+      "mode": "scipy",
+      "python": "3.13.13",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "numpy": "2.6.0",
+      "agentstats": "2541f99b4a4d7a514405b5e10863d0f7634a8e12",
+      "machine": "arm64",
+      "seconds": 46.62247175001539,
+      "analysisSeconds": 46.59334858402144,
+      "maxRawError": 0,
+      "maxAdjustedError": 0,
+      "different": 0
+    },
+    "numpy": {
+      "mode": "numpy",
+      "python": "3.13.13",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "numpy": "2.6.0",
+      "agentstats": "2541f99b4a4d7a514405b5e10863d0f7634a8e12",
+      "machine": "arm64",
+      "seconds": 0.21748791699064896,
+      "analysisSeconds": 0.18982974998652935,
+      "samples": 11,
+      "secondsRange": [
+        0.21079950002604164,
+        0.2682530420133844
+      ],
+      "analysisSecondsRange": [
+        0.18234687502263114,
+        0.24044120800681412
+      ],
+      "maxRawError": 0,
+      "maxAdjustedError": 0,
+      "different": 0
+    }
+  }
+}
