@@ -15,7 +15,10 @@
     "benchmark:normalize": "node benchmark/agent/normalize.mjs",
     "compare": "node --experimental-strip-types experiment/run.mjs",
     "preflight": "node --experimental-strip-types experiment/preflight.mjs",
-    "benchmark:github": "node --experimental-strip-types experiment/replay.mjs"
+    "benchmark:github": "node --experimental-strip-types experiment/replay.mjs",
+    "benchmark:semver": "node --experimental-strip-types experiment/semver.mjs",
+    "benchmark:patchdiff": "uv run --no-project --python 3.13 --with py7zr==1.1.5 python benchmark/patchdiff/study.py",
+    "benchmark:invariant": "node --experimental-strip-types experiment/invariant.mjs"
   },
   "type": "module",
   "dependencies": {

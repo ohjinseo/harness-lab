@@ -27,7 +27,7 @@ const { a, b, total, deltaPP, wins, losses, ties, p } = report.summary;
 for (const [i, s] of [a, b].entries())
   console.log(
     report.labels[i],
-    `해결 ${s.solved}/${total} · 실행 오류 ${s.errors} · ${s.ms}ms · 토큰 ${s.tokens ?? "미측정"}`,
+    `${report.summary.contract ? "기준 일치" : "해결"} ${s.solved}/${total} · 실행 오류 ${s.errors} · ${s.ms}ms · 토큰 ${s.tokens ?? "미측정"}`,
   );
 console.log(
   `B − A ${deltaPP.toFixed(1)}%p · B 기준 ${wins}승 ${losses}패 ${ties}무 · ${p === null ? "실행 오류로 판정 보류" : "양측 부호 검정 p=" + p.toPrecision(3)}`,
@@ -49,3 +49,12 @@ for (const item of report.summary.regressions)
 
 for (const item of report.summary.brokenBaseline)
   console.log("원본 동작 실패", item.task, "#" + item.repeat, item.check);
+if (report.summary.contract)
+  console.log("독립 검사 불일치", report.summary.contract);
+
+if (report.summary.groups)
+  console.log("독립 그룹별 순증감", report.summary.groups);
+for (const [task, project] of Object.entries(report.projects)) {
+  for (const name of project.contract?.referenceFailures ?? [])
+    console.log("기준 구현과 독립 검사 불일치", task, name);
+}

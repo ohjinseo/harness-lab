@@ -137,9 +137,53 @@ test("shared loss of baseline behavior blocks adoption even if every paired task
     });
   }
   const s = summarize(x);
-  assert.equal(s.p, 0.03125);
+  assert.equal(s.p, 1);
+  assert.equal(s.groups.count, 1);
   assert.equal(s.gained.length, 6);
   assert.equal(s.brokenBaseline.length, 1);
   assert.equal(s.decision, "기존 동작 실패로 교체 보류");
   assert.equal(s.a.ms, null);
+});
+
+import { parseTap } from "../experiment/tap.mjs";
+import { experimentPair } from "../src/experiment.ts";
+import { readFile } from "node:fs/promises";
+test("TAP requires every file, a matching status and a full plan", () => {
+  const text =
+    "TAP version 13\nok 1 - test/a.js # time=0.2ms\nnot ok 2 - test/b.js # time=15ms\n1..2\n";
+  assert.deepEqual(parseTap(text, 1, 2).value, {
+    count: 2,
+    failed: ["test/b.js"],
+  });
+  assert.throws(() => parseTap(text, 0, 2));
+  assert.throws(() => parseTap(text, 1, 3));
+  assert.throws(() => parseTap(text.replace("ok 1", "ok 2"), 1, 2));
+  assert.throws(() => parseTap(text.replace("time=0.2ms", "SKIP"), 1, 2));
+  assert.throws(() => parseTap("", 0, 2));
+});
+test("independent contract discrepancies remain visible even with a green upstream suite", async () => {
+  const report = JSON.parse(
+    await readFile(
+      new URL("../benchmark/semver/results.json", import.meta.url),
+    ),
+  );
+  const s = summarize(report);
+  assert.equal(s.a.solved, 2);
+  assert.equal(s.groups.count, 1);
+  assert.deepEqual(s.contract, {
+    base: 57,
+    reference: 3,
+    a: 3,
+    b: 3,
+    checks: 169,
+  });
+  assert.equal(s.decision, "독립 검사 불일치 검토");
+  assert.equal(
+    experimentPair(report).reports[0].cases.filter((r) =>
+      r.name.includes("기준과 독립 검사 불일치"),
+    ).length,
+    3,
+  );
+  report.trials[0].b.contractFailures = ["not a real check"];
+  assert.throws(() => summarize(report));
 });

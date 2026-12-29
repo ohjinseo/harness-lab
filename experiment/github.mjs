@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { promisify } from "node:util";
+import { promisify, isDeepStrictEqual } from "node:util";
 import {
   mkdir,
   mkdtemp,
@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import { observeAll, calibrate, score } from "./probe.mjs";
+import { tap, installTap } from "./tap.mjs";
 import { execute } from "./process.mjs";
 
 const git = promisify(execFile);
@@ -44,8 +45,20 @@ export function validProject(t) {
     new Set(t.files).size === t.files.length &&
     t.files.every(safePath) &&
     (!Object.hasOwn(t, "setup") || command(t.setup)) &&
-    t.tests.length <= 100 &&
-    t.tests.every((c) => typeof c.probe === "string" && c.probe.trim())
+    t.tests.length <= 256 &&
+    t.tests.every((c, i) =>
+      c.tap
+        ? i === t.tests.length - 1 &&
+          !c.probe &&
+          Number.isSafeInteger(c.tap.count) &&
+          c.tap.count > 0 &&
+          Array.isArray(c.tap.files) &&
+          c.tap.files.length &&
+          c.tap.files.every(
+            (p) => safePath(p) && p.startsWith("test/") && !t.files.includes(p),
+          )
+        : typeof c.probe === "string" && c.probe.trim(),
+    )
   );
 }
 async function temporary(fn) {
@@ -56,7 +69,7 @@ async function temporary(fn) {
     await rm(dir, { recursive: true, force: true });
   }
 }
-async function fetchRevision(dir, repo, commit) {
+export async function fetchRevision(dir, repo, commit) {
   await mkdir(dir, { recursive: true });
   const run = (...args) =>
     git("git", args, {
@@ -101,35 +114,81 @@ async function setup(dir, t) {
     if (r.error) throw Error(t.id + " setup " + r.error);
   }
 }
-async function grade(base, t, files) {
+async function grade(base, t, files, frozen) {
   return temporary(async (dir) => {
     await cp(base, dir, { recursive: true, verbatimSymlinks: true });
     for (const [i, file] of t.files.entries())
       await writeFile(await regular(dir, file), files[i]);
-    return observeAll(dir, t.tests);
+    const values = await observeAll(
+      dir,
+      t.tests.filter((c) => !c.tap),
+    );
+    if (frozen.length) {
+      for (const [file, bytes] of frozen)
+        await writeFile(await regular(dir, file), bytes);
+      values.push(await tap(dir, t.tests.at(-1).tap.count));
+    }
+    return values;
   });
 }
 export async function prepare(root, t, fetcher = fetchRevision) {
   const base = join(root, "base");
   await fetcher(base, t.repo, t.base);
   const original = await collect(base, t);
+  const frozen = [];
   const fixed = await temporary(async (dir) => {
     await fetcher(dir, t.repo, t.fixed);
+    for (const file of t.tests.at(-1).tap?.files ?? [])
+      frozen.push([file, await readFile(await regular(dir, file))]);
     return collect(dir, t);
   });
   await setup(base, t);
-  const originalValues = await grade(base, t, original);
-  const expected = await grade(base, t, fixed);
+  const originalValues = await grade(base, t, original, frozen);
+  const expected = await grade(base, t, fixed, frozen);
+  if (frozen.length && expected.at(-1).value.failed.length)
+    throw Error("upstream TAP failed on reference");
+  const audit = (values) =>
+    t.tests.flatMap((c, i) =>
+      Object.hasOwn(c, "contract") &&
+      (values[i].status !== "value" ||
+        !isDeepStrictEqual(values[i].value, c.contract))
+        ? [c.name]
+        : [],
+    );
+  const audited = t.tests.filter((c) => Object.hasOwn(c, "contract")).length;
   const kinds = calibrate(t, originalValues, expected);
   const before = score(originalValues, expected);
-  const after = score(await grade(base, t, fixed), expected);
-  if (
-    after.some((v) => v !== "PASS") ||
-    JSON.stringify(originalValues) !==
-      JSON.stringify(await grade(base, t, original))
-  )
-    throw Error(t.id + " unstable reference");
+  const after = score(await grade(base, t, fixed, frozen), expected);
+  const again = await grade(base, t, original, frozen);
+  const unstable = t.tests.filter(
+    (c, i) =>
+      after[i] !== "PASS" || !isDeepStrictEqual(originalValues[i], again[i]),
+  );
+  if (unstable.length)
+    throw Error(
+      t.id +
+        " unstable reference: " +
+        unstable.map((c) => c.name).join(", ") +
+        JSON.stringify([originalValues.at(-1), again.at(-1)]),
+    );
   const reference = {
+    ...(audited
+      ? {
+          contract: {
+            count: audited,
+            baseFailures: audit(originalValues),
+            referenceFailures: audit(expected),
+          },
+        }
+      : {}),
+    ...(frozen.length
+      ? {
+          tap: {
+            base: originalValues.at(-1).value,
+            reference: expected.at(-1).value,
+          },
+        }
+      : {}),
     repo: t.repo,
     base: t.base,
     fixed: t.fixed,
@@ -146,15 +205,19 @@ export async function prepare(root, t, fetcher = fetchRevision) {
     const sourceHash = createHash("sha256")
       .update(JSON.stringify(files.map((f) => f.toString("base64"))))
       .digest("hex");
+    const values = await grade(base, t, files, frozen);
     return {
+      ...(audited ? { contractFailures: audit(values) } : {}),
+      ...(frozen.length ? { tap: values.at(-1).value } : {}),
       changedFiles,
       sourceHash,
-      checks: score(await grade(base, t, files), expected),
+      checks: score(values, expected),
     };
   }
   async function attempt(arm, timeout) {
     return temporary(async (dir) => {
       await cp(base, dir, { recursive: true, verbatimSymlinks: true });
+      if (frozen.length) await installTap(dir);
       const instructions = join(dir, "AGENTS.md");
       try {
         await regular(dir, "AGENTS.md");

@@ -3,6 +3,7 @@ type Attempt = {
   ms: number | null;
   tokens: number | null;
   error: string | null;
+  contractFailures?: string[];
   checks: ("PASS" | "FAIL" | "ERROR")[];
 };
 type Trial = {
@@ -20,7 +21,16 @@ type Experiment = {
   taskCount: number;
   projects?: Record<
     string,
-    { repo: string; base: string; kinds: ("fix" | "regression")[] }
+    {
+      contract?: {
+        count: number;
+        referenceFailures: string[];
+        baseFailures: string[];
+      };
+      repo: string;
+      base: string;
+      kinds: ("fix" | "regression")[];
+    }
   >;
   trials: Trial[];
 };
@@ -119,12 +129,27 @@ export function summarize(x: Experiment) {
   const deltas = Array.from(tasks.values(), (v) => v.delta);
   const wins = deltas.filter((d) => d > 0).length,
     losses = deltas.filter((d) => d < 0).length;
-  const p = a.errors + b.errors ? null : signTest(wins, losses);
+  // A repository can contribute many related fixes. Treat its net direction
+  // as one vote when there is more than one task from that repository.
+  const clusters = new Map<string, number>();
+  for (const [id, { delta }] of tasks) {
+    const key =
+      x.projects && Object.hasOwn(x.projects, id)
+        ? "repo:" + x.projects[id].repo
+        : "task:" + id;
+    clusters.set(key, (clusters.get(key) ?? 0) + delta);
+  }
+  const directions = Array.from(clusters.values());
+  const positive = directions.filter((d) => d > 0).length;
+  const negative = directions.filter((d) => d < 0).length;
+  const p = a.errors + b.errors ? null : signTest(positive, negative);
   const deltaPP = (100 * (b.solved - a.solved)) / x.trials.length;
   const verdict =
     p === null
       ? "실행 오류로 판정 보류"
-      : p >= 0.05 || (wins - losses) * deltaPP <= 0
+      : p >= 0.05 ||
+          (positive - negative) * deltaPP <= 0 ||
+          (wins - losses) * deltaPP <= 0
         ? "우위 판단 근거 부족"
         : deltaPP > 0
           ? "B 해결률 우세"
@@ -133,6 +158,8 @@ export function summarize(x: Experiment) {
   const lost: typeof gained = [];
   const regressions: { task: string; repeat: number; check: string }[] = [];
   const brokenBaseline: typeof regressions = [];
+  const contract = { checks: 0, a: 0, b: 0, reference: 0, base: 0 };
+
   for (const t of x.trials) {
     const id = { task: t.task, repeat: t.repeat };
     const project =
@@ -148,6 +175,28 @@ export function summarize(x: Experiment) {
           project.kinds.every((v) => v === "fix" || v === "regression"),
       );
     if (t.a.error || t.b.error) continue;
+    if (project?.contract) {
+      const c = project.contract;
+      requireValid(valid(c.count) && c.count > 0 && c.count <= t.names.length);
+      for (const list of [
+        c.referenceFailures,
+        c.baseFailures,
+        t.a.contractFailures,
+        t.b.contractFailures,
+      ]) {
+        requireValid(
+          Array.isArray(list) &&
+            list.length <= c.count &&
+            new Set(list).size === list.length &&
+            list.every((v) => t.names.includes(v)),
+        );
+      }
+      contract.checks += c.count;
+      contract.reference += c.referenceFailures.length;
+      contract.base += c.baseFailures.length;
+      contract.a += t.a.contractFailures!.length;
+      contract.b += t.b.contractFailures!.length;
+    }
     if (ok(t.b) && !ok(t.a)) gained.push(id);
     if (ok(t.a) && !ok(t.b)) lost.push(id);
     t.names.forEach((check, i) => {
@@ -160,13 +209,15 @@ export function summarize(x: Experiment) {
   const decision =
     p === null
       ? "실행 오류로 교체 보류"
-      : brokenBaseline.length
-        ? "기존 동작 실패로 교체 보류"
-        : regressions.length
-          ? "신규 불일치 검토"
-          : verdict === "B 해결률 우세"
-            ? "B 교체 검토"
-            : "교체 근거 부족";
+      : contract.reference || contract.b
+        ? "독립 검사 불일치 검토"
+        : brokenBaseline.length
+          ? "기존 동작 실패로 교체 보류"
+          : regressions.length
+            ? "신규 불일치 검토"
+            : verdict === "B 해결률 우세"
+              ? "B 교체 검토"
+              : "교체 근거 부족";
   const extra = b.solved - a.solved;
   const tokensPerExtraSolve =
     extra > 0 && p !== null && a.tokens !== null && b.tokens !== null
@@ -180,6 +231,10 @@ export function summarize(x: Experiment) {
     gained,
     lost,
     regressions,
+    ...(clusters.size < tasks.size
+      ? { groups: { count: clusters.size, positive, negative } }
+      : {}),
+    ...(contract.checks ? { contract } : {}),
     brokenBaseline,
     decision,
     tokensPerExtraSolve,
@@ -231,9 +286,13 @@ export function experimentPair(x: Experiment): Pair {
         class: "#" + t.repeat,
         name:
           x.projects && Object.hasOwn(x.projects, t.task)
-            ? (x.projects[t.task].kinds[j] === "fix"
+            ? (x.projects[t.task].contract?.referenceFailures.includes(name)
+                ? "[기준과 독립 검사 불일치] "
+                : "") +
+              (x.projects[t.task].kinds[j] === "fix"
                 ? "[수정 전후 차이] "
-                : "[기존 동작] ") + name
+                : "[기존 동작] ") +
+              name
             : name,
         status: t[k].error ? ("SKIP" as const) : t[k].checks[j],
       })),
@@ -244,6 +303,6 @@ export function experimentPair(x: Experiment): Pair {
     a: run("a", 0),
     b: run("b", 1),
     reports: [report("a", 0), report("b", 1)],
-    experiment: `${s.decision} · 신규 해결 ${s.gained.length} · 해결 상실 ${s.lost.length} · 원본 동작 실패 ${s.brokenBaseline.length} · 해결 A ${s.a.solved}/${s.total} · B ${s.b.solved}/${s.total}　검사 통과 A ${s.a.passed}/${s.checks} · B ${s.b.passed}/${s.checks}　B 기준 ${s.wins}승 ${s.losses}패 ${s.ties}무 · ${s.p === null ? "p 미산출" : "p=" + s.p.toPrecision(3)} · ${x.fingerprint.slice(0, 8)}`,
+    experiment: `${s.decision} · ${s.contract ? `독립 검사 실패 A ${s.contract.a} · B ${s.contract.b} · 기준 ${s.contract.reference} / ${s.contract.checks} · ` : ""}신규 해결 ${s.gained.length} · 해결 상실 ${s.lost.length} · 원본 동작 실패 ${s.brokenBaseline.length} · ${s.contract ? "기준 일치" : "해결"} A ${s.a.solved}/${s.total} · B ${s.b.solved}/${s.total}　검사 통과 A ${s.a.passed}/${s.checks} · B ${s.b.passed}/${s.checks}　B 기준 ${s.wins}승 ${s.losses}패 ${s.ties}무 · ${s.groups ? `그룹 ${s.groups.count}개 · ` : ""}${s.p === null ? "p 미산출" : "p=" + s.p.toPrecision(3)} · ${x.fingerprint.slice(0, 8)}`,
   };
 }

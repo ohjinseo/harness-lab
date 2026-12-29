@@ -1,0 +1,889 @@
+[
+  {
+    "id": "semver-subset",
+    "repo": "npm/node-semver",
+    "base": "efa4be6096c1f9b77d9d27d6132f6220c43b4e31",
+    "fixed": "5f3ca133e040210b6ea80c350a1d61d9da02e722",
+    "files": [
+      "ranges/subset.js"
+    ],
+    "prompt": "Fix subset() incorrectly rejecting a narrower prerelease caret range when the enclosing caret starts at an earlier prerelease of the same release. Preserve existing semantics of stable ranges and prerelease options.",
+    "tests": [
+      {
+        "name": "\"^1.2.3-beta.2\",\"^1.2.3-alpha.1\",{}",
+        "probe": "f.subset(\"^1.2.3-beta.2\",\"^1.2.3-alpha.1\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"^1.2.3-alpha.1\",\"^1.2.3-beta.2\",{}",
+        "probe": "f.subset(\"^1.2.3-alpha.1\",\"^1.2.3-beta.2\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"^1.2.3-alpha.10\",\"^1.2.3-alpha.2\",{}",
+        "probe": "f.subset(\"^1.2.3-alpha.10\",\"^1.2.3-alpha.2\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"^1.2.3-alpha.2\",\"^1.2.3-alpha.10\",{}",
+        "probe": "f.subset(\"^1.2.3-alpha.2\",\"^1.2.3-alpha.10\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"^1.2.3\",\"^1.2.3-alpha.1\",{}",
+        "probe": "f.subset(\"^1.2.3\",\"^1.2.3-alpha.1\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"^1.2.3-beta.2\",\"^1.2.3\",{}",
+        "probe": "f.subset(\"^1.2.3-beta.2\",\"^1.2.3\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"1.2.3-beta.2\",\"^1.2.3-beta.2\",{}",
+        "probe": "f.subset(\"1.2.3-beta.2\",\"^1.2.3-beta.2\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"1.2.3-beta.1\",\"^1.2.3-beta.2\",{}",
+        "probe": "f.subset(\"1.2.3-beta.1\",\"^1.2.3-beta.2\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"1.2.3\",\"^1.2.3-beta.2\",{}",
+        "probe": "f.subset(\"1.2.3\",\"^1.2.3-beta.2\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"2.0.0\",\"^1.2.3-alpha.1\",{}",
+        "probe": "f.subset(\"2.0.0\",\"^1.2.3-alpha.1\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"^1.2.3-rc.1\",\"^1.2.3-beta.2\",{\"includePrerelease\":true}",
+        "probe": "f.subset(\"^1.2.3-rc.1\",\"^1.2.3-beta.2\",{\"includePrerelease\":true})",
+        "contract": true
+      },
+      {
+        "name": "\"^1.2.3-alpha.1\",\"^1.2.3-beta.2\",{\"includePrerelease\":true}",
+        "probe": "f.subset(\"^1.2.3-alpha.1\",\"^1.2.3-beta.2\",{\"includePrerelease\":true})",
+        "contract": false
+      },
+      {
+        "name": "\"^0.4.5-beta.2\",\"^0.4.5-alpha.1\",{}",
+        "probe": "f.subset(\"^0.4.5-beta.2\",\"^0.4.5-alpha.1\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"^0.4.5-alpha.1\",\"^0.4.5-beta.2\",{}",
+        "probe": "f.subset(\"^0.4.5-alpha.1\",\"^0.4.5-beta.2\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"^0.4.5-alpha.10\",\"^0.4.5-alpha.2\",{}",
+        "probe": "f.subset(\"^0.4.5-alpha.10\",\"^0.4.5-alpha.2\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"^0.4.5-alpha.2\",\"^0.4.5-alpha.10\",{}",
+        "probe": "f.subset(\"^0.4.5-alpha.2\",\"^0.4.5-alpha.10\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"^0.4.5\",\"^0.4.5-alpha.1\",{}",
+        "probe": "f.subset(\"^0.4.5\",\"^0.4.5-alpha.1\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"^0.4.5-beta.2\",\"^0.4.5\",{}",
+        "probe": "f.subset(\"^0.4.5-beta.2\",\"^0.4.5\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"0.4.5-beta.2\",\"^0.4.5-beta.2\",{}",
+        "probe": "f.subset(\"0.4.5-beta.2\",\"^0.4.5-beta.2\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"0.4.5-beta.1\",\"^0.4.5-beta.2\",{}",
+        "probe": "f.subset(\"0.4.5-beta.1\",\"^0.4.5-beta.2\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"0.4.5\",\"^0.4.5-beta.2\",{}",
+        "probe": "f.subset(\"0.4.5\",\"^0.4.5-beta.2\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"0.5.0\",\"^0.4.5-alpha.1\",{}",
+        "probe": "f.subset(\"0.5.0\",\"^0.4.5-alpha.1\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"^0.4.5-rc.1\",\"^0.4.5-beta.2\",{\"includePrerelease\":true}",
+        "probe": "f.subset(\"^0.4.5-rc.1\",\"^0.4.5-beta.2\",{\"includePrerelease\":true})",
+        "contract": true
+      },
+      {
+        "name": "\"^0.4.5-alpha.1\",\"^0.4.5-beta.2\",{\"includePrerelease\":true}",
+        "probe": "f.subset(\"^0.4.5-alpha.1\",\"^0.4.5-beta.2\",{\"includePrerelease\":true})",
+        "contract": false
+      },
+      {
+        "name": "\"^0.0.7-beta.2\",\"^0.0.7-alpha.1\",{}",
+        "probe": "f.subset(\"^0.0.7-beta.2\",\"^0.0.7-alpha.1\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"^0.0.7-alpha.1\",\"^0.0.7-beta.2\",{}",
+        "probe": "f.subset(\"^0.0.7-alpha.1\",\"^0.0.7-beta.2\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"^0.0.7-alpha.10\",\"^0.0.7-alpha.2\",{}",
+        "probe": "f.subset(\"^0.0.7-alpha.10\",\"^0.0.7-alpha.2\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"^0.0.7-alpha.2\",\"^0.0.7-alpha.10\",{}",
+        "probe": "f.subset(\"^0.0.7-alpha.2\",\"^0.0.7-alpha.10\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"^0.0.7\",\"^0.0.7-alpha.1\",{}",
+        "probe": "f.subset(\"^0.0.7\",\"^0.0.7-alpha.1\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"^0.0.7-beta.2\",\"^0.0.7\",{}",
+        "probe": "f.subset(\"^0.0.7-beta.2\",\"^0.0.7\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"0.0.7-beta.2\",\"^0.0.7-beta.2\",{}",
+        "probe": "f.subset(\"0.0.7-beta.2\",\"^0.0.7-beta.2\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"0.0.7-beta.1\",\"^0.0.7-beta.2\",{}",
+        "probe": "f.subset(\"0.0.7-beta.1\",\"^0.0.7-beta.2\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"0.0.7\",\"^0.0.7-beta.2\",{}",
+        "probe": "f.subset(\"0.0.7\",\"^0.0.7-beta.2\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"0.0.8\",\"^0.0.7-alpha.1\",{}",
+        "probe": "f.subset(\"0.0.8\",\"^0.0.7-alpha.1\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"^0.0.7-rc.1\",\"^0.0.7-beta.2\",{\"includePrerelease\":true}",
+        "probe": "f.subset(\"^0.0.7-rc.1\",\"^0.0.7-beta.2\",{\"includePrerelease\":true})",
+        "contract": true
+      },
+      {
+        "name": "\"^0.0.7-alpha.1\",\"^0.0.7-beta.2\",{\"includePrerelease\":true}",
+        "probe": "f.subset(\"^0.0.7-alpha.1\",\"^0.0.7-beta.2\",{\"includePrerelease\":true})",
+        "contract": false
+      },
+      {
+        "name": "\"^1.2.4-beta.1\",\"^1.2.3-alpha.1\",{}",
+        "probe": "f.subset(\"^1.2.4-beta.1\",\"^1.2.3-alpha.1\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"^1.2.4-beta.1\",\"^1.2.3-alpha.1\",{\"includePrerelease\":true}",
+        "probe": "f.subset(\"^1.2.4-beta.1\",\"^1.2.3-alpha.1\",{\"includePrerelease\":true})",
+        "contract": true
+      },
+      {
+        "name": "\"^1.3.0-rc.1\",\"^1.2.3-rc.1\",{}",
+        "probe": "f.subset(\"^1.3.0-rc.1\",\"^1.2.3-rc.1\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"^1.3.0-rc.1\",\"^1.2.3-rc.1\",{\"includePrerelease\":true}",
+        "probe": "f.subset(\"^1.3.0-rc.1\",\"^1.2.3-rc.1\",{\"includePrerelease\":true})",
+        "contract": true
+      },
+      {
+        "name": "\"1.2.4-alpha\",\"^1.2.3-beta\",{}",
+        "probe": "f.subset(\"1.2.4-alpha\",\"^1.2.3-beta\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"1.2.4-alpha\",\"^1.2.3-beta\",{\"includePrerelease\":true}",
+        "probe": "f.subset(\"1.2.4-alpha\",\"^1.2.3-beta\",{\"includePrerelease\":true})",
+        "contract": true
+      },
+      {
+        "name": "\">=1.2.3-beta.1 <1.2.3\",\"^1.2.3-alpha\",{}",
+        "probe": "f.subset(\">=1.2.3-beta.1 <1.2.3\",\"^1.2.3-alpha\",{})",
+        "contract": true
+      },
+      {
+        "name": "\">=1.2.3-alpha <1.2.3\",\"^1.2.3-beta\",{}",
+        "probe": "f.subset(\">=1.2.3-alpha <1.2.3\",\"^1.2.3-beta\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"~1.2.3-beta.2\",\"^1.2.3-beta.1\",{}",
+        "probe": "f.subset(\"~1.2.3-beta.2\",\"^1.2.3-beta.1\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"^1.2.3-beta.2\",\"~1.2.3-beta.1\",{}",
+        "probe": "f.subset(\"^1.2.3-beta.2\",\"~1.2.3-beta.1\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"1.2.x\",\"1.x\",{}",
+        "probe": "f.subset(\"1.2.x\",\"1.x\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"1.x\",\"1.2.x\",{}",
+        "probe": "f.subset(\"1.x\",\"1.2.x\",{})",
+        "contract": false
+      },
+      {
+        "name": "\">=1.2.3 <2.0.0\",\">=1.2.3 <=2.0.0\",{}",
+        "probe": "f.subset(\">=1.2.3 <2.0.0\",\">=1.2.3 <=2.0.0\",{})",
+        "contract": true
+      },
+      {
+        "name": "\">=1.2.3 <=2.0.0\",\">=1.2.3 <2.0.0\",{}",
+        "probe": "f.subset(\">=1.2.3 <=2.0.0\",\">=1.2.3 <2.0.0\",{})",
+        "contract": false
+      },
+      {
+        "name": "\">1.2.3\",\">=1.2.3\",{}",
+        "probe": "f.subset(\">1.2.3\",\">=1.2.3\",{})",
+        "contract": true
+      },
+      {
+        "name": "\">=1.2.3\",\">1.2.3\",{}",
+        "probe": "f.subset(\">=1.2.3\",\">1.2.3\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"1.2.3 - 1.6.0\",\"^1.2.3\",{}",
+        "probe": "f.subset(\"1.2.3 - 1.6.0\",\"^1.2.3\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"1.2.3 - 2.0.0\",\"^1.2.3\",{}",
+        "probe": "f.subset(\"1.2.3 - 2.0.0\",\"^1.2.3\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"1.2.x || 3.1.x\",\"1.x || 3.x\",{}",
+        "probe": "f.subset(\"1.2.x || 3.1.x\",\"1.x || 3.x\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"1.2.x || 2.1.x\",\"1.x || 3.x\",{}",
+        "probe": "f.subset(\"1.2.x || 2.1.x\",\"1.x || 3.x\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"1.2.3-alpha\",\"*\",{}",
+        "probe": "f.subset(\"1.2.3-alpha\",\"*\",{})",
+        "contract": false
+      },
+      {
+        "name": "\"1.2.3-alpha\",\"*\",{\"includePrerelease\":true}",
+        "probe": "f.subset(\"1.2.3-alpha\",\"*\",{\"includePrerelease\":true})",
+        "contract": true
+      },
+      {
+        "name": "\"^1.2.3-alpha\",\"^1.2.3-alpha\",{}",
+        "probe": "f.subset(\"^1.2.3-alpha\",\"^1.2.3-alpha\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"^1.2.3-alpha.1\",\"^1.2.3-alpha\",{}",
+        "probe": "f.subset(\"^1.2.3-alpha.1\",\"^1.2.3-alpha\",{})",
+        "contract": true
+      },
+      {
+        "name": "\"^1.2.3-alpha\",\"^1.2.3-alpha.1\",{}",
+        "probe": "f.subset(\"^1.2.3-alpha\",\"^1.2.3-alpha.1\",{})",
+        "contract": false
+      },
+      {
+        "name": "Upstream TAP suite",
+        "tap": {
+          "files": [
+            "test/ranges/subset.js"
+          ],
+          "count": 51
+        }
+      }
+    ]
+  },
+  {
+    "id": "semver-increment",
+    "repo": "npm/node-semver",
+    "base": "76416081a8413383cf6e24c82cafa438bd076d41",
+    "fixed": "bea6028694a75e840f48b288ac019e9644cfe6e8",
+    "files": [
+      "classes/semver.js"
+    ],
+    "prompt": "Fix prerelease increments with dotted identifiers. Treat identifier components as a prefix, continue the existing sequence for matching prefix followed by numeric component, reset if the next segment is nonnumeric. Preserve undotted behavior.",
+    "tests": [
+      {
+        "name": "\"0.0.0-alpha.0\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"0.0.0-alpha.0\",\"prerelease\",\"alpha\")",
+        "contract": "0.0.0-alpha.1"
+      },
+      {
+        "name": "\"0.0.0-alpha.9\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"0.0.0-alpha.9\",\"prerelease\",\"alpha\")",
+        "contract": "0.0.0-alpha.10"
+      },
+      {
+        "name": "\"0.0.0-alpha.58\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"0.0.0-alpha.58\",\"prerelease\",\"alpha\")",
+        "contract": "0.0.0-alpha.59"
+      },
+      {
+        "name": "\"0.0.0-alpha.extra\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"0.0.0-alpha.extra\",\"prerelease\",\"alpha\")",
+        "contract": "0.0.0-alpha.0"
+      },
+      {
+        "name": "\"0.0.0-other.9\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"0.0.0-other.9\",\"prerelease\",\"alpha\")",
+        "contract": "0.0.0-alpha.0"
+      },
+      {
+        "name": "\"0.0.0\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"0.0.0\",\"prerelease\",\"alpha\")",
+        "contract": "0.0.1-alpha.0"
+      },
+      {
+        "name": "\"0.0.0-beta.rc.0\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"0.0.0-beta.rc.0\",\"prerelease\",\"beta.rc\")",
+        "contract": "0.0.0-beta.rc.1"
+      },
+      {
+        "name": "\"0.0.0-beta.rc.9\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"0.0.0-beta.rc.9\",\"prerelease\",\"beta.rc\")",
+        "contract": "0.0.0-beta.rc.10"
+      },
+      {
+        "name": "\"0.0.0-beta.rc.58\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"0.0.0-beta.rc.58\",\"prerelease\",\"beta.rc\")",
+        "contract": "0.0.0-beta.rc.59"
+      },
+      {
+        "name": "\"0.0.0-beta.rc.extra\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"0.0.0-beta.rc.extra\",\"prerelease\",\"beta.rc\")",
+        "contract": "0.0.0-beta.rc.0"
+      },
+      {
+        "name": "\"0.0.0-other.9\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"0.0.0-other.9\",\"prerelease\",\"beta.rc\")",
+        "contract": "0.0.0-beta.rc.0"
+      },
+      {
+        "name": "\"0.0.0\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"0.0.0\",\"prerelease\",\"beta.rc\")",
+        "contract": "0.0.1-beta.rc.0"
+      },
+      {
+        "name": "\"0.0.0-qa.7.0\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"0.0.0-qa.7.0\",\"prerelease\",\"qa.7\")",
+        "contract": "0.0.0-qa.7.1"
+      },
+      {
+        "name": "\"0.0.0-qa.7.9\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"0.0.0-qa.7.9\",\"prerelease\",\"qa.7\")",
+        "contract": "0.0.0-qa.7.10"
+      },
+      {
+        "name": "\"0.0.0-qa.7.58\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"0.0.0-qa.7.58\",\"prerelease\",\"qa.7\")",
+        "contract": "0.0.0-qa.7.59"
+      },
+      {
+        "name": "\"0.0.0-qa.7.extra\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"0.0.0-qa.7.extra\",\"prerelease\",\"qa.7\")",
+        "contract": "0.0.0-qa.7.0"
+      },
+      {
+        "name": "\"0.0.0-other.9\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"0.0.0-other.9\",\"prerelease\",\"qa.7\")",
+        "contract": "0.0.0-qa.7.0"
+      },
+      {
+        "name": "\"0.0.0\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"0.0.0\",\"prerelease\",\"qa.7\")",
+        "contract": "0.0.1-qa.7.0"
+      },
+      {
+        "name": "\"0.0.0-alpha.beta.rc.0\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"0.0.0-alpha.beta.rc.0\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "0.0.0-alpha.beta.rc.1"
+      },
+      {
+        "name": "\"0.0.0-alpha.beta.rc.9\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"0.0.0-alpha.beta.rc.9\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "0.0.0-alpha.beta.rc.10"
+      },
+      {
+        "name": "\"0.0.0-alpha.beta.rc.58\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"0.0.0-alpha.beta.rc.58\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "0.0.0-alpha.beta.rc.59"
+      },
+      {
+        "name": "\"0.0.0-alpha.beta.rc.extra\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"0.0.0-alpha.beta.rc.extra\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "0.0.0-alpha.beta.rc.0"
+      },
+      {
+        "name": "\"0.0.0-other.9\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"0.0.0-other.9\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "0.0.0-alpha.beta.rc.0"
+      },
+      {
+        "name": "\"0.0.0\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"0.0.0\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "0.0.1-alpha.beta.rc.0"
+      },
+      {
+        "name": "\"0.0.0-x-1.test.0\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"0.0.0-x-1.test.0\",\"prerelease\",\"x-1.test\")",
+        "contract": "0.0.0-x-1.test.1"
+      },
+      {
+        "name": "\"0.0.0-x-1.test.9\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"0.0.0-x-1.test.9\",\"prerelease\",\"x-1.test\")",
+        "contract": "0.0.0-x-1.test.10"
+      },
+      {
+        "name": "\"0.0.0-x-1.test.58\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"0.0.0-x-1.test.58\",\"prerelease\",\"x-1.test\")",
+        "contract": "0.0.0-x-1.test.59"
+      },
+      {
+        "name": "\"0.0.0-x-1.test.extra\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"0.0.0-x-1.test.extra\",\"prerelease\",\"x-1.test\")",
+        "contract": "0.0.0-x-1.test.0"
+      },
+      {
+        "name": "\"0.0.0-other.9\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"0.0.0-other.9\",\"prerelease\",\"x-1.test\")",
+        "contract": "0.0.0-x-1.test.0"
+      },
+      {
+        "name": "\"0.0.0\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"0.0.0\",\"prerelease\",\"x-1.test\")",
+        "contract": "0.0.1-x-1.test.0"
+      },
+      {
+        "name": "\"0.0.0-canary.10.next.0\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"0.0.0-canary.10.next.0\",\"prerelease\",\"canary.10.next\")",
+        "contract": "0.0.0-canary.10.next.1"
+      },
+      {
+        "name": "\"0.0.0-canary.10.next.9\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"0.0.0-canary.10.next.9\",\"prerelease\",\"canary.10.next\")",
+        "contract": "0.0.0-canary.10.next.10"
+      },
+      {
+        "name": "\"0.0.0-canary.10.next.58\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"0.0.0-canary.10.next.58\",\"prerelease\",\"canary.10.next\")",
+        "contract": "0.0.0-canary.10.next.59"
+      },
+      {
+        "name": "\"0.0.0-canary.10.next.extra\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"0.0.0-canary.10.next.extra\",\"prerelease\",\"canary.10.next\")",
+        "contract": "0.0.0-canary.10.next.0"
+      },
+      {
+        "name": "\"0.0.0-other.9\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"0.0.0-other.9\",\"prerelease\",\"canary.10.next\")",
+        "contract": "0.0.0-canary.10.next.0"
+      },
+      {
+        "name": "\"0.0.0\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"0.0.0\",\"prerelease\",\"canary.10.next\")",
+        "contract": "0.0.1-canary.10.next.0"
+      },
+      {
+        "name": "\"1.2.3-alpha.0\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"1.2.3-alpha.0\",\"prerelease\",\"alpha\")",
+        "contract": "1.2.3-alpha.1"
+      },
+      {
+        "name": "\"1.2.3-alpha.9\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"1.2.3-alpha.9\",\"prerelease\",\"alpha\")",
+        "contract": "1.2.3-alpha.10"
+      },
+      {
+        "name": "\"1.2.3-alpha.58\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"1.2.3-alpha.58\",\"prerelease\",\"alpha\")",
+        "contract": "1.2.3-alpha.59"
+      },
+      {
+        "name": "\"1.2.3-alpha.extra\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"1.2.3-alpha.extra\",\"prerelease\",\"alpha\")",
+        "contract": "1.2.3-alpha.0"
+      },
+      {
+        "name": "\"1.2.3-other.9\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"1.2.3-other.9\",\"prerelease\",\"alpha\")",
+        "contract": "1.2.3-alpha.0"
+      },
+      {
+        "name": "\"1.2.3\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"1.2.3\",\"prerelease\",\"alpha\")",
+        "contract": "1.2.4-alpha.0"
+      },
+      {
+        "name": "\"1.2.3-beta.rc.0\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"1.2.3-beta.rc.0\",\"prerelease\",\"beta.rc\")",
+        "contract": "1.2.3-beta.rc.1"
+      },
+      {
+        "name": "\"1.2.3-beta.rc.9\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"1.2.3-beta.rc.9\",\"prerelease\",\"beta.rc\")",
+        "contract": "1.2.3-beta.rc.10"
+      },
+      {
+        "name": "\"1.2.3-beta.rc.58\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"1.2.3-beta.rc.58\",\"prerelease\",\"beta.rc\")",
+        "contract": "1.2.3-beta.rc.59"
+      },
+      {
+        "name": "\"1.2.3-beta.rc.extra\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"1.2.3-beta.rc.extra\",\"prerelease\",\"beta.rc\")",
+        "contract": "1.2.3-beta.rc.0"
+      },
+      {
+        "name": "\"1.2.3-other.9\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"1.2.3-other.9\",\"prerelease\",\"beta.rc\")",
+        "contract": "1.2.3-beta.rc.0"
+      },
+      {
+        "name": "\"1.2.3\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"1.2.3\",\"prerelease\",\"beta.rc\")",
+        "contract": "1.2.4-beta.rc.0"
+      },
+      {
+        "name": "\"1.2.3-qa.7.0\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"1.2.3-qa.7.0\",\"prerelease\",\"qa.7\")",
+        "contract": "1.2.3-qa.7.1"
+      },
+      {
+        "name": "\"1.2.3-qa.7.9\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"1.2.3-qa.7.9\",\"prerelease\",\"qa.7\")",
+        "contract": "1.2.3-qa.7.10"
+      },
+      {
+        "name": "\"1.2.3-qa.7.58\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"1.2.3-qa.7.58\",\"prerelease\",\"qa.7\")",
+        "contract": "1.2.3-qa.7.59"
+      },
+      {
+        "name": "\"1.2.3-qa.7.extra\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"1.2.3-qa.7.extra\",\"prerelease\",\"qa.7\")",
+        "contract": "1.2.3-qa.7.0"
+      },
+      {
+        "name": "\"1.2.3-other.9\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"1.2.3-other.9\",\"prerelease\",\"qa.7\")",
+        "contract": "1.2.3-qa.7.0"
+      },
+      {
+        "name": "\"1.2.3\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"1.2.3\",\"prerelease\",\"qa.7\")",
+        "contract": "1.2.4-qa.7.0"
+      },
+      {
+        "name": "\"1.2.3-alpha.beta.rc.0\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"1.2.3-alpha.beta.rc.0\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "1.2.3-alpha.beta.rc.1"
+      },
+      {
+        "name": "\"1.2.3-alpha.beta.rc.9\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"1.2.3-alpha.beta.rc.9\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "1.2.3-alpha.beta.rc.10"
+      },
+      {
+        "name": "\"1.2.3-alpha.beta.rc.58\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"1.2.3-alpha.beta.rc.58\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "1.2.3-alpha.beta.rc.59"
+      },
+      {
+        "name": "\"1.2.3-alpha.beta.rc.extra\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"1.2.3-alpha.beta.rc.extra\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "1.2.3-alpha.beta.rc.0"
+      },
+      {
+        "name": "\"1.2.3-other.9\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"1.2.3-other.9\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "1.2.3-alpha.beta.rc.0"
+      },
+      {
+        "name": "\"1.2.3\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"1.2.3\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "1.2.4-alpha.beta.rc.0"
+      },
+      {
+        "name": "\"1.2.3-x-1.test.0\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"1.2.3-x-1.test.0\",\"prerelease\",\"x-1.test\")",
+        "contract": "1.2.3-x-1.test.1"
+      },
+      {
+        "name": "\"1.2.3-x-1.test.9\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"1.2.3-x-1.test.9\",\"prerelease\",\"x-1.test\")",
+        "contract": "1.2.3-x-1.test.10"
+      },
+      {
+        "name": "\"1.2.3-x-1.test.58\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"1.2.3-x-1.test.58\",\"prerelease\",\"x-1.test\")",
+        "contract": "1.2.3-x-1.test.59"
+      },
+      {
+        "name": "\"1.2.3-x-1.test.extra\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"1.2.3-x-1.test.extra\",\"prerelease\",\"x-1.test\")",
+        "contract": "1.2.3-x-1.test.0"
+      },
+      {
+        "name": "\"1.2.3-other.9\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"1.2.3-other.9\",\"prerelease\",\"x-1.test\")",
+        "contract": "1.2.3-x-1.test.0"
+      },
+      {
+        "name": "\"1.2.3\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"1.2.3\",\"prerelease\",\"x-1.test\")",
+        "contract": "1.2.4-x-1.test.0"
+      },
+      {
+        "name": "\"1.2.3-canary.10.next.0\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"1.2.3-canary.10.next.0\",\"prerelease\",\"canary.10.next\")",
+        "contract": "1.2.3-canary.10.next.1"
+      },
+      {
+        "name": "\"1.2.3-canary.10.next.9\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"1.2.3-canary.10.next.9\",\"prerelease\",\"canary.10.next\")",
+        "contract": "1.2.3-canary.10.next.10"
+      },
+      {
+        "name": "\"1.2.3-canary.10.next.58\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"1.2.3-canary.10.next.58\",\"prerelease\",\"canary.10.next\")",
+        "contract": "1.2.3-canary.10.next.59"
+      },
+      {
+        "name": "\"1.2.3-canary.10.next.extra\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"1.2.3-canary.10.next.extra\",\"prerelease\",\"canary.10.next\")",
+        "contract": "1.2.3-canary.10.next.0"
+      },
+      {
+        "name": "\"1.2.3-other.9\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"1.2.3-other.9\",\"prerelease\",\"canary.10.next\")",
+        "contract": "1.2.3-canary.10.next.0"
+      },
+      {
+        "name": "\"1.2.3\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"1.2.3\",\"prerelease\",\"canary.10.next\")",
+        "contract": "1.2.4-canary.10.next.0"
+      },
+      {
+        "name": "\"12.20.77-alpha.0\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"12.20.77-alpha.0\",\"prerelease\",\"alpha\")",
+        "contract": "12.20.77-alpha.1"
+      },
+      {
+        "name": "\"12.20.77-alpha.9\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"12.20.77-alpha.9\",\"prerelease\",\"alpha\")",
+        "contract": "12.20.77-alpha.10"
+      },
+      {
+        "name": "\"12.20.77-alpha.58\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"12.20.77-alpha.58\",\"prerelease\",\"alpha\")",
+        "contract": "12.20.77-alpha.59"
+      },
+      {
+        "name": "\"12.20.77-alpha.extra\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"12.20.77-alpha.extra\",\"prerelease\",\"alpha\")",
+        "contract": "12.20.77-alpha.0"
+      },
+      {
+        "name": "\"12.20.77-other.9\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"12.20.77-other.9\",\"prerelease\",\"alpha\")",
+        "contract": "12.20.77-alpha.0"
+      },
+      {
+        "name": "\"12.20.77\",\"prerelease\",\"alpha\"",
+        "probe": "f.inc(\"12.20.77\",\"prerelease\",\"alpha\")",
+        "contract": "12.20.78-alpha.0"
+      },
+      {
+        "name": "\"12.20.77-beta.rc.0\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"12.20.77-beta.rc.0\",\"prerelease\",\"beta.rc\")",
+        "contract": "12.20.77-beta.rc.1"
+      },
+      {
+        "name": "\"12.20.77-beta.rc.9\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"12.20.77-beta.rc.9\",\"prerelease\",\"beta.rc\")",
+        "contract": "12.20.77-beta.rc.10"
+      },
+      {
+        "name": "\"12.20.77-beta.rc.58\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"12.20.77-beta.rc.58\",\"prerelease\",\"beta.rc\")",
+        "contract": "12.20.77-beta.rc.59"
+      },
+      {
+        "name": "\"12.20.77-beta.rc.extra\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"12.20.77-beta.rc.extra\",\"prerelease\",\"beta.rc\")",
+        "contract": "12.20.77-beta.rc.0"
+      },
+      {
+        "name": "\"12.20.77-other.9\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"12.20.77-other.9\",\"prerelease\",\"beta.rc\")",
+        "contract": "12.20.77-beta.rc.0"
+      },
+      {
+        "name": "\"12.20.77\",\"prerelease\",\"beta.rc\"",
+        "probe": "f.inc(\"12.20.77\",\"prerelease\",\"beta.rc\")",
+        "contract": "12.20.78-beta.rc.0"
+      },
+      {
+        "name": "\"12.20.77-qa.7.0\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"12.20.77-qa.7.0\",\"prerelease\",\"qa.7\")",
+        "contract": "12.20.77-qa.7.1"
+      },
+      {
+        "name": "\"12.20.77-qa.7.9\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"12.20.77-qa.7.9\",\"prerelease\",\"qa.7\")",
+        "contract": "12.20.77-qa.7.10"
+      },
+      {
+        "name": "\"12.20.77-qa.7.58\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"12.20.77-qa.7.58\",\"prerelease\",\"qa.7\")",
+        "contract": "12.20.77-qa.7.59"
+      },
+      {
+        "name": "\"12.20.77-qa.7.extra\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"12.20.77-qa.7.extra\",\"prerelease\",\"qa.7\")",
+        "contract": "12.20.77-qa.7.0"
+      },
+      {
+        "name": "\"12.20.77-other.9\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"12.20.77-other.9\",\"prerelease\",\"qa.7\")",
+        "contract": "12.20.77-qa.7.0"
+      },
+      {
+        "name": "\"12.20.77\",\"prerelease\",\"qa.7\"",
+        "probe": "f.inc(\"12.20.77\",\"prerelease\",\"qa.7\")",
+        "contract": "12.20.78-qa.7.0"
+      },
+      {
+        "name": "\"12.20.77-alpha.beta.rc.0\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"12.20.77-alpha.beta.rc.0\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "12.20.77-alpha.beta.rc.1"
+      },
+      {
+        "name": "\"12.20.77-alpha.beta.rc.9\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"12.20.77-alpha.beta.rc.9\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "12.20.77-alpha.beta.rc.10"
+      },
+      {
+        "name": "\"12.20.77-alpha.beta.rc.58\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"12.20.77-alpha.beta.rc.58\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "12.20.77-alpha.beta.rc.59"
+      },
+      {
+        "name": "\"12.20.77-alpha.beta.rc.extra\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"12.20.77-alpha.beta.rc.extra\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "12.20.77-alpha.beta.rc.0"
+      },
+      {
+        "name": "\"12.20.77-other.9\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"12.20.77-other.9\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "12.20.77-alpha.beta.rc.0"
+      },
+      {
+        "name": "\"12.20.77\",\"prerelease\",\"alpha.beta.rc\"",
+        "probe": "f.inc(\"12.20.77\",\"prerelease\",\"alpha.beta.rc\")",
+        "contract": "12.20.78-alpha.beta.rc.0"
+      },
+      {
+        "name": "\"12.20.77-x-1.test.0\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"12.20.77-x-1.test.0\",\"prerelease\",\"x-1.test\")",
+        "contract": "12.20.77-x-1.test.1"
+      },
+      {
+        "name": "\"12.20.77-x-1.test.9\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"12.20.77-x-1.test.9\",\"prerelease\",\"x-1.test\")",
+        "contract": "12.20.77-x-1.test.10"
+      },
+      {
+        "name": "\"12.20.77-x-1.test.58\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"12.20.77-x-1.test.58\",\"prerelease\",\"x-1.test\")",
+        "contract": "12.20.77-x-1.test.59"
+      },
+      {
+        "name": "\"12.20.77-x-1.test.extra\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"12.20.77-x-1.test.extra\",\"prerelease\",\"x-1.test\")",
+        "contract": "12.20.77-x-1.test.0"
+      },
+      {
+        "name": "\"12.20.77-other.9\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"12.20.77-other.9\",\"prerelease\",\"x-1.test\")",
+        "contract": "12.20.77-x-1.test.0"
+      },
+      {
+        "name": "\"12.20.77\",\"prerelease\",\"x-1.test\"",
+        "probe": "f.inc(\"12.20.77\",\"prerelease\",\"x-1.test\")",
+        "contract": "12.20.78-x-1.test.0"
+      },
+      {
+        "name": "\"12.20.77-canary.10.next.0\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"12.20.77-canary.10.next.0\",\"prerelease\",\"canary.10.next\")",
+        "contract": "12.20.77-canary.10.next.1"
+      },
+      {
+        "name": "\"12.20.77-canary.10.next.9\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"12.20.77-canary.10.next.9\",\"prerelease\",\"canary.10.next\")",
+        "contract": "12.20.77-canary.10.next.10"
+      },
+      {
+        "name": "\"12.20.77-canary.10.next.58\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"12.20.77-canary.10.next.58\",\"prerelease\",\"canary.10.next\")",
+        "contract": "12.20.77-canary.10.next.59"
+      },
+      {
+        "name": "\"12.20.77-canary.10.next.extra\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"12.20.77-canary.10.next.extra\",\"prerelease\",\"canary.10.next\")",
+        "contract": "12.20.77-canary.10.next.0"
+      },
+      {
+        "name": "\"12.20.77-other.9\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"12.20.77-other.9\",\"prerelease\",\"canary.10.next\")",
+        "contract": "12.20.77-canary.10.next.0"
+      },
+      {
+        "name": "\"12.20.77\",\"prerelease\",\"canary.10.next\"",
+        "probe": "f.inc(\"12.20.77\",\"prerelease\",\"canary.10.next\")",
+        "contract": "12.20.78-canary.10.next.0"
+      },
+      {
+        "name": "Upstream TAP suite",
+        "tap": {
+          "files": [
+            "test/fixtures/increments.js"
+          ],
+          "count": 51
+        }
+      }
+    ]
+  }
+]

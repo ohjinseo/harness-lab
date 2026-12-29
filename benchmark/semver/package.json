@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "tap": "16.3.10"
+  },
+  "name": "harness-lab-semver-tests",
+  "private": true
+}
