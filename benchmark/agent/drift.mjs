@@ -20,7 +20,7 @@ export function classify(source, target) {
 }
 
 export function diverse(inputs, drift, limit) {
-  // Greedy pairwise feature coverage. Saturating weights stop repeated patterns dominating.
+  // Greedy feature coverage. Saturating weights stop repeated patterns dominating.
   const groups = new Map();
   inputs.forEach((s, i) => {
     const mask = drift[i];
@@ -124,4 +124,69 @@ export function portfolio(xs, ys, ranked, fallback, limit) {
     selected.add(i);
   }
   return [...selected];
+}
+
+// Penalize redundant probes. Reserve slots for structural changes to the input, even
+// when all character-level operations agree.
+export function structural(xs, ys, drift, limit) {
+  const order = diverse(xs, drift, limit);
+  const chosen = new Set();
+  const covered = new Set();
+  // Prefer one input exercising several untested changes. Break ties on total signal count.
+  const masks = new Map();
+  drift.forEach((m, i) => {
+    if (!masks.has(m)) masks.set(m, i);
+  });
+  while (chosen.size < Math.ceil(limit * 0.75)) {
+    let best = -1,
+      score = 0;
+    for (const [mask, i] of masks) {
+      const bits = [...mask].flatMap((v, j) => (v === "1" ? [j] : []));
+      const gain = bits.filter((j) => !covered.has(j)).length;
+      const weight = gain ? gain * 100 + bits.length : 0;
+      if (weight > score) {
+        score = weight;
+        best = i;
+      }
+    }
+    if (best < 0) break;
+    chosen.add(best);
+    [...drift[best]].forEach((v, j) => {
+      if (v === "1") covered.add(j);
+    });
+  }
+  const priorities = xs.map((x, i) => {
+    const y = ys[i],
+      out = Array.isArray(y) ? y.join("") : String(y);
+    let prefix = 0;
+    while (prefix < x.length && x[prefix] === out[prefix]) prefix++;
+    const removed = x.length - prefix;
+    const replaced = out.length - prefix;
+    // Mid-token truncation with a new suffix, or a large layout change.
+    const internal = /[\p{L}\p{N}]\p{P}$/u.test(x.slice(0, prefix));
+    const change =
+      prefix > 0 && removed > 0 && replaced > 0 && !/\s/u.test(x)
+        ? (removed / (1 + replaced)) * (internal ? 2 : 1)
+        : 0;
+    const layout = x.includes("\t")
+      ? Math.abs(out.length - x.length) +
+        x.trim().length +
+        (x.startsWith("\t") ? 1 : 0)
+      : 0;
+    return { i, change, layout };
+  });
+  for (const k of ["change", "layout"]) {
+    if (chosen.size >= limit) break;
+    const best = priorities.reduce((a, b) => (a[k] >= b[k] ? a : b));
+    if (best[k] > 0) chosen.add(best.i);
+  }
+  for (const i of [...behaviors(xs, ys, limit), ...order]) {
+    if (chosen.size >= limit) break;
+    chosen.add(i);
+  }
+  return [...chosen];
+}
+
+export function extendedSignalsSource() {
+  return "s=>[...(" + signals.toString() + ")(s),s.replace(/[^\\p{M}]/gu,'')]";
 }

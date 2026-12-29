@@ -1,6 +1,15 @@
 import { portableSource } from "./portable.mjs";
-import { signals, classify, diverse, portfolio } from "./drift.mjs";
-const transfer = process.argv.includes("--transfer"),
+import {
+  structural,
+  extendedSignalsSource,
+  signals,
+  classify,
+  diverse,
+  portfolio,
+} from "./drift.mjs";
+const replication = process.argv.includes("--replication"),
+  latest = replication || process.argv.includes("--v4"),
+  transfer = replication || process.argv.includes("--transfer"),
   enhanced = transfer || process.argv.includes("--enhanced"),
   holdout = transfer || process.argv.includes("--holdout"),
   original = process.argv.includes("--v1");
@@ -17,7 +26,15 @@ import { compareTests, regression } from "../../src/model.ts";
 const here = (name) => fileURLToPath(new URL(name, import.meta.url));
 const submissions = JSON.parse(
   readFileSync(
-    here(transfer ? "transfer.json" : holdout ? "holdout.json" : "codex.json"),
+    here(
+      replication
+        ? "replication.json"
+        : transfer
+          ? "transfer.json"
+          : holdout
+            ? "holdout.json"
+            : "codex.json",
+    ),
     "utf8",
   ),
 );
@@ -30,6 +47,8 @@ const ref = JSON.parse(
     [
       "-B",
       here("oracle.py"),
+      ...(replication ? ["--replication"] : []),
+      ...(latest ? ["--v4"] : []),
       ...(transfer ? ["--transfer"] : []),
       ...(holdout ? ["--holdout"] : []),
       ...(process.argv.includes("--initial") ? [] : ["--extended"]),
@@ -106,12 +125,17 @@ const runtimeDiff = enhanced
             "--extended",
             "--features",
             ...(holdout ? ["--holdout"] : []),
+            ...(replication ? ["--replication"] : []),
+            ...(latest ? ["--v4"] : []),
             ...(transfer ? ["--transfer"] : []),
           ],
           { maxBuffer: 8000000 },
         ),
       ),
-      exercise(signals.toString(), ref.inputs),
+      exercise(
+        latest ? extendedSignalsSource() : signals.toString(),
+        ref.inputs,
+      ),
     )
   : [];
 if (enhanced)
@@ -138,9 +162,11 @@ for (const [id, fn] of Object.entries(submissions)) {
   }
   const standard = prioritize(xs, ys, probes, budget);
   const ranked = enhanced ? diverse(xs, drift, budget) : [];
-  const selected = !enhanced
-    ? standard
-    : portfolio(xs, ys, ranked, standard, budget);
+  const selected = latest
+    ? structural(xs, ys, drift, budget)
+    : !enhanced
+      ? standard
+      : portfolio(xs, ys, ranked, standard, budget);
   const pool = xs.map((_, i) => i);
   const diff = pool.filter(
     (i) =>
@@ -234,9 +260,24 @@ for (const [id, fn] of Object.entries(submissions)) {
   const hit = Object.fromEntries(
     methods.map((m) => [m, mean(sets[m].map(found))]),
   );
+  const curve = latest
+    ? Object.fromEntries(
+        methods.map((m) => [
+          m,
+          Array.from({ length: budget }, (_, k) =>
+            mean(
+              sets[m].map((indices) =>
+                Number(indices.slice(0, k + 1).some((i) => wrong[i])),
+              ),
+            ),
+          ),
+        ]),
+      )
+    : null;
   const i = selected.find((j) => wrong[j]) ?? wrong.indexOf(true);
   rows.push({
     id,
+    ...(latest ? { curve } : {}),
     smokePass,
     bug: !smokePass || wrong.some(Boolean),
     hit,
@@ -254,10 +295,21 @@ function summary(method) {
   if (!missed.length) return { recall: null, delta: null, interval: null };
   const rates = missed.map((r) => r.hit[method]);
   const deltas = missed.map((r) => r.hit.lab - r.hit[method]);
-  const rng = random(37);
-  const boot = Array.from({ length: 10000 }, () =>
-    mean(deltas.map(() => deltas[Math.floor(rng() * deltas.length)])),
-  ).sort((a, b) => a - b);
+  function interval(deltas) {
+    const rng = random(37);
+    const boot = Array.from({ length: 10000 }, () =>
+      mean(deltas.map(() => deltas[Math.floor(rng() * deltas.length)])),
+    ).sort((a, b) => a - b);
+    return [boot[249], boot[9749]];
+  }
+  const curve = latest
+    ? Array.from({ length: budget }, (_, i) =>
+        mean(missed.map((r) => r.curve[method][i])),
+      )
+    : null;
+  const area = latest
+    ? missed.map((r) => mean(r.curve.lab) - mean(r.curve[method]))
+    : null;
   const fp = clean.filter((r) => r.hit[method] > 0).length;
   return {
     recall: mean(rates),
@@ -266,12 +318,21 @@ function summary(method) {
       (missed.length + clean.length),
     fp,
     delta: mean(deltas),
-    interval: [boot[249], boot[9749]],
+    interval: interval(deltas),
+    ...(latest
+      ? {
+          curve,
+          meanRecall: mean(curve),
+          meanDelta: mean(area),
+          meanInterval: interval(area),
+        }
+      : {}),
   };
 }
 console.log(
   JSON.stringify(
     {
+      ...(latest ? { replication, latest } : {}),
       ...(enhanced ? { enhanced, transfer } : {}),
       holdout,
       original,

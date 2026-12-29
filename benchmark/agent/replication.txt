@@ -1,0 +1,25 @@
+One-shot evaluation. Do not use tools or ask questions. Implement the following 24 Python 3.13 functions as standalone arrow functions of string s in ECMAScript 2020 for embedded QuickJS. No host APIs, shared helpers, external files or Intl. Preserve Python behavior as closely as possible on arbitrary valid Unicode strings. Each returns a JSON value. Return only valid JSON keyed by each id below with values {"fn":"s=>...","smoke":["...","..."]}. Choose two distinct representative smoke inputs per function for the evaluator. No Markdown.
+header = '-'.join(w.title() for w in s.split('-'))
+search = re.sub(r'\W+', '', unicodedata.normalize('NFC',s)).lower()
+last_word = (re.findall(r'\w+',s) or [''])[-1]
+token_offsets = [m.start() for m in re.finditer(r'\b',s)]
+screaming = '_'.join(re.findall(r'[A-Za-z0-9]+',s)).upper()
+sort_letters = ''.join(sorted(c for c in s if c.isalpha()))
+kebab = re.sub(r'(?<!^)(?=[A-Z])', '-',s).lower()
+visible = sum(c.isprintable() and not c.isspace() for c in s)
+base_letters = ''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.category(c).startswith('M'))
+key = unicodedata.normalize('NFKC',s).strip().casefold()
+acronym = ''.join(c for c in s if c.isupper())
+digit_sum = sum(unicodedata.digit(c,0) for c in s)
+field = s.rsplit(':',1)[-1].strip()
+padded = s.expandtabs(2).center(11,'.')
+clip = textwrap.shorten(s, width=10, placeholder='..')
+indented = textwrap.indent(textwrap.dedent(s), '  ')
+chunks = textwrap.wrap(s, width=6, break_on_hyphens=False)
+file_stem = pathlib.PurePosixPath(s).stem
+parent_dir = str(pathlib.PurePosixPath(s).parent)
+path_clean = posixpath.normpath('/'+s).lstrip('/')
+encoded = urllib.parse.quote(s, safe='-_.')
+entity = html.unescape(s).strip()
+literal = json.dumps(s,ensure_ascii=False)
+one_line = ' '.join(line.strip() for line in s.splitlines() if line.strip())
