@@ -1,0 +1,182 @@
+{
+  "uniformExpected": 5.428349212664145,
+  "smoke": {
+    "tp": 3,
+    "fp": 0,
+    "tn": 4,
+    "fn": 11,
+    "precision": 1,
+    "recall": 0.21428571428571427,
+    "specificity": 1,
+    "accuracy": 0.3888888888888889,
+    "f1": 0.35294117647058826
+  },
+  "expanded": {
+    "tp": 10,
+    "fp": 0,
+    "tn": 4,
+    "fn": 4,
+    "precision": 1,
+    "recall": 0.7142857142857143,
+    "specificity": 1,
+    "accuracy": 0.7777777777777778,
+    "f1": 0.8333333333333334
+  },
+  "afterSmokePass": {
+    "tp": 7,
+    "fp": 0,
+    "tn": 4,
+    "fn": 4,
+    "precision": 1,
+    "recall": 0.6363636363636364,
+    "specificity": 1,
+    "accuracy": 0.7333333333333333,
+    "f1": 0.7777777777777778
+  },
+  "rows": [
+    {
+      "task": "page-count",
+      "id": "integer",
+      "bug": false,
+      "witness": null,
+      "smoke": false,
+      "alert": false
+    },
+    {
+      "task": "page-count",
+      "id": "minimum",
+      "bug": true,
+      "witness": 0,
+      "smoke": false,
+      "alert": true
+    },
+    {
+      "task": "page-count",
+      "id": "floor",
+      "bug": true,
+      "witness": 1,
+      "smoke": true,
+      "alert": true
+    },
+    {
+      "task": "page-count",
+      "id": "exact",
+      "bug": true,
+      "witness": 0,
+      "smoke": false,
+      "alert": true
+    },
+    {
+      "task": "page-count",
+      "id": "cap",
+      "bug": true,
+      "witness": 31,
+      "smoke": false,
+      "alert": false
+    },
+    {
+      "task": "page-count",
+      "id": "stale",
+      "bug": false,
+      "witness": null,
+      "smoke": false,
+      "alert": false
+    },
+    {
+      "task": "access",
+      "id": "equivalent",
+      "bug": false,
+      "witness": null,
+      "smoke": false,
+      "alert": false
+    },
+    {
+      "task": "access",
+      "id": "suspended",
+      "bug": true,
+      "witness": 10,
+      "smoke": false,
+      "alert": false
+    },
+    {
+      "task": "access",
+      "id": "expired",
+      "bug": true,
+      "witness": 5,
+      "smoke": false,
+      "alert": true
+    },
+    {
+      "task": "access",
+      "id": "memberOnly",
+      "bug": true,
+      "witness": 8,
+      "smoke": false,
+      "alert": true
+    },
+    {
+      "task": "access",
+      "id": "adminExpiry",
+      "bug": true,
+      "witness": 12,
+      "smoke": false,
+      "alert": false
+    },
+    {
+      "task": "access",
+      "id": "allowAll",
+      "bug": true,
+      "witness": 0,
+      "smoke": true,
+      "alert": true
+    },
+    {
+      "task": "undo",
+      "id": "copy",
+      "bug": false,
+      "witness": null,
+      "smoke": false,
+      "alert": false
+    },
+    {
+      "task": "undo",
+      "id": "cancelSaves",
+      "bug": true,
+      "witness": "02",
+      "smoke": false,
+      "alert": true
+    },
+    {
+      "task": "undo",
+      "id": "ignoreCancel",
+      "bug": true,
+      "witness": "021",
+      "smoke": false,
+      "alert": true
+    },
+    {
+      "task": "undo",
+      "id": "forgetSave",
+      "bug": true,
+      "witness": "01",
+      "smoke": true,
+      "alert": true
+    },
+    {
+      "task": "undo",
+      "id": "doubleSave",
+      "bug": true,
+      "witness": "11",
+      "smoke": false,
+      "alert": false
+    },
+    {
+      "task": "undo",
+      "id": "reset",
+      "bug": true,
+      "witness": "012",
+      "smoke": false,
+      "alert": true
+    }
+  ]
+}

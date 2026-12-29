@@ -28,6 +28,7 @@ import {
   regression,
   type Report,
   differs,
+  outcome,
   type Run,
   type Pair,
   type Row,
@@ -42,7 +43,11 @@ function status(x?: Call) {
   return !x
     ? "—"
     : x.exit === null
-      ? "기록"
+      ? x.success == null
+        ? "기록"
+        : x.success
+          ? "OK"
+          : "실패"
       : x.exit === 0
         ? "OK"
         : "오류 " + x.exit;
@@ -301,7 +306,7 @@ function App() {
         <div className="pad">
           <div className="intro">
             <div className="top">
-              로컬 비교 / {pair.sample ? "예제" : "Codex JSONL"}
+              로컬 비교 / {pair.sample ? "예제" : a.agent + " → " + b.agent}
             </div>
             <div className="title">
               <h1 title={pair.title}>{pair.title}</h1>
@@ -317,6 +322,14 @@ function App() {
                   : "사용자가 선택한 기록 · 검사 보고서 없음"}
             </div>
           </div>
+          {(a.format !== b.format ||
+            a.agent !== b.agent ||
+            a.format === "generic") && (
+            <div className="notice">
+              에이전트마다 턴과 토큰 집계 방식이 다릅니다. 토큰 수만으로
+              비용이나 성능을 판단할 수 없습니다.
+            </div>
+          )}
           {(a.failed || b.failed || a.warnings + b.warnings > 0) && (
             <div className="notice">
               실패 또는 불완전한 기록입니다. 실험 설정에서 상태를 확인하세요.
@@ -374,7 +387,8 @@ function App() {
                   {[a, b].map((x, i) => (
                     <div className="task" key={i}>
                       <b>
-                        {i ? "B" : "A"} · {x.turns}턴
+                        {i ? "B" : "A"} · {x.agent} ·{" "}
+                        {x.turns ? x.turns + "턴" : "턴 미측정"}
                       </b>
                       <p>
                         {x.failed ? "실패 기록 있음" : "실패 이벤트 없음"} ·
@@ -422,7 +436,7 @@ function App() {
                                 : failed(row.check[j])
                                   ? "red"
                                   : ""
-                              : row[k]?.exit
+                              : row[k] && outcome(row[k]) === false
                                 ? "red"
                                 : ""
                           }
@@ -473,10 +487,12 @@ function App() {
               </b>
             </span>
             <span>
-              종료 코드 오류{" "}
+              실패한 호출{" "}
               <b>
                 {[a, b]
-                  .map((x) => x.events.filter((e) => e.exit).length)
+                  .map(
+                    (x) => x.events.filter((e) => outcome(e) === false).length,
+                  )
                   .join(" → ")}
               </b>
             </span>
@@ -513,7 +529,7 @@ function App() {
             <p className="sub">
               {attaching
                 ? "각 로그와 같은 실행에서 생성된 JUnit XML을 선택하세요. 앱은 보고서의 출처를 검증하지 않습니다."
-                : "Codex exec --json 형식의 파일을 선택하세요. 명령에 민감한 정보가 포함될 수 있습니다."}
+                : "Codex, Claude Code 또는 범용 JSONL 파일을 선택하세요. 명령에 민감한 정보가 포함될 수 있습니다."}
             </p>
             {(attaching ? reports : draft).map((x, i) => (
               <button

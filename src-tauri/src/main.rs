@@ -7,7 +7,7 @@ use tauri_plugin_dialog::DialogExt;
 async fn import_log(app: tauri::AppHandle) -> Result<Option<trace::Run>, String> {
     pick(
         app,
-        "Codex JSONL",
+        "Agent JSONL",
         &["jsonl", "ndjson", "json"],
         trace::parse,
     )

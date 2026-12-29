@@ -2,9 +2,12 @@ export type Call = {
   kind: string;
   label: string;
   exit: number | null;
+  success?: boolean | null;
   line: number;
 };
 export type Run = {
+  agent: string;
+  format: "codex" | "claude" | "generic" | "demo";
   name: string;
   events: Call[];
   tokens: number | null;
@@ -36,6 +39,8 @@ export type Row = {
 function example(name: string, commands: string[], tokens: number): Run {
   return {
     name,
+    agent: "예제",
+    format: "demo",
     tokens,
     turns: 1,
     warnings: 0,
@@ -84,7 +89,10 @@ export function align(a: Call[], b: Call[]): Row[] {
   return rows;
 }
 export function differs(row: Row) {
-  return !row.a || !row.b || row.a.exit !== row.b.exit;
+  if (!row.a || !row.b) return true;
+  if (row.a.exit != null && row.b.exit != null)
+    return row.a.exit !== row.b.exit;
+  return outcome(row.a) !== outcome(row.b);
 }
 
 export function compareTests(a: Report, b: Report): Row[] {
@@ -121,4 +129,8 @@ export function describe({ check }: Row) {
   if (failed(a) && b === "PASS")
     return "기준에서 실패한 테스트가 후보에서 통과했습니다.";
   return failed(b) ? "양쪽 모두 실패했습니다." : "양쪽 모두 통과했습니다.";
+}
+
+export function outcome(call: Call) {
+  return call.exit == null ? (call.success ?? null) : call.exit === 0;
 }

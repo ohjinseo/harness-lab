@@ -1,0 +1,4 @@
+{"type":"system","subtype":"init","session_id":"example"}
+{"type":"assistant","session_id":"example","message":{"content":[{"type":"tool_use","id":"call-1","name":"Bash","input":{"command":"npm run test:unit"}}]}}
+{"type":"user","session_id":"example","message":{"content":[{"type":"tool_result","tool_use_id":"call-1","is_error":false}]}}
+{"type":"result","subtype":"success","session_id":"example","num_turns":2,"is_error":false,"usage":{"input_tokens":300,"output_tokens":200,"cache_read_input_tokens":100,"cache_creation_input_tokens":50}}

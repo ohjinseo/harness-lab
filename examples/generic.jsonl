@@ -1,0 +1,3 @@
+{"type":"harness.run","version":1,"agent":"Local Agent"}
+{"type":"call","kind":"command_execution","label":"npm run test:unit","exit":0}
+{"type":"summary","turns":1,"tokens":800,"failed":false}

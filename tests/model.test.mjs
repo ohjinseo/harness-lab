@@ -53,3 +53,10 @@ test("missing, skipped and different suites stay ungraded", () => {
   assert.equal(rows.some(regression), false);
   assert.equal(new Set(rows.map(describe)).size, 3);
 });
+test("tool success matches exit zero without inventing an exit code", () => {
+  const a = sample.a.events[0];
+  const b = { ...a, exit: null, success: true };
+  assert.equal(differs({ a, b }), false);
+  assert.equal(differs({ a, b: { ...b, success: false } }), true);
+  assert.equal(differs({ a, b: { ...b, success: null } }), true);
+});

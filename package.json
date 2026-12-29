@@ -5,7 +5,9 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs && cargo test --manifest-path src-tauri/Cargo.toml",
     "dev": "vite --port 1420 --strictPort",
     "build": "tsc --noEmit && vite build",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "benchmark": "node --experimental-strip-types benchmark/run.mjs",
+    "score": "node --experimental-strip-types benchmark/score.mjs"
   },
   "type": "module",
   "dependencies": {
