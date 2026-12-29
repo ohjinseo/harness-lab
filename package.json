@@ -7,7 +7,8 @@
     "build": "tsc --noEmit && vite build",
     "tauri": "tauri",
     "benchmark": "node --experimental-strip-types benchmark/run.mjs",
-    "score": "node --experimental-strip-types benchmark/score.mjs"
+    "score": "node --experimental-strip-types benchmark/score.mjs",
+    "benchmark:agent": "node --experimental-strip-types benchmark/agent/run.mjs"
   },
   "type": "module",
   "dependencies": {
