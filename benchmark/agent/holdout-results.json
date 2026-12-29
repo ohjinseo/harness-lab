@@ -1,0 +1,772 @@
+{
+  "holdout": true,
+  "original": false,
+  "inputs": 8903,
+  "budget": 8,
+  "repeats": 200,
+  "functions": 28,
+  "smokeFailures": 0,
+  "missed": 11,
+  "clean": 17,
+  "summary": {
+    "lab": {
+      "recall": 0.6363636363636364,
+      "accuracy": 0.8571428571428571,
+      "fp": 0,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ]
+    },
+    "fastCheck": {
+      "recall": 0.007727272727272728,
+      "accuracy": 0.6101785714285715,
+      "fp": 0,
+      "delta": 0.6286363636363637,
+      "interval": [
+        0.3536363636363637,
+        0.9018181818181819
+      ]
+    },
+    "jsVerify": {
+      "recall": 0.022727272727272728,
+      "accuracy": 0.6160714285714286,
+      "fp": 0,
+      "delta": 0.6136363636363636,
+      "interval": [
+        0.3322727272727273,
+        0.8895454545454544
+      ]
+    },
+    "fastCheckGuided": {
+      "recall": 0.5172727272727272,
+      "accuracy": 0.8103571428571428,
+      "fp": 0,
+      "delta": 0.1190909090909091,
+      "interval": [
+        -0.01636363636363636,
+        0.31181818181818177
+      ]
+    },
+    "jsVerifyGuided": {
+      "recall": 0.5263636363636364,
+      "accuracy": 0.8139285714285714,
+      "fp": 0,
+      "delta": 0.11,
+      "interval": [
+        -0.035454545454545454,
+        0.305
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "word",
+      "smokePass": true,
+      "bug": true,
+      "hit": {
+        "lab": 1,
+        "fastCheck": 0.01,
+        "jsVerify": 0.025,
+        "fastCheckGuided": 1,
+        "jsVerifyGuided": 1
+      },
+      "inputs": [
+        "࢏",
+        "౜",
+        "೜",
+        "Ᲊ",
+        "Ɤ",
+        "꟏",
+        "꟒",
+        "꟔"
+      ],
+      "example": {
+        "input": "࢏",
+        "expected": false,
+        "observed": true
+      }
+    },
+    {
+      "id": "nonword",
+      "smokePass": true,
+      "bug": true,
+      "hit": {
+        "lab": 1,
+        "fastCheck": 0.01,
+        "jsVerify": 0.015,
+        "fastCheckGuided": 1,
+        "jsVerifyGuided": 1
+      },
+      "inputs": [
+        "࢏",
+        "౜",
+        "೜",
+        "Ᲊ",
+        "Ɤ",
+        "꟏",
+        "꟒",
+        "꟔"
+      ],
+      "example": {
+        "input": "࢏",
+        "expected": true,
+        "observed": false
+      }
+    },
+    {
+      "id": "words",
+      "smokePass": true,
+      "bug": true,
+      "hit": {
+        "lab": 1,
+        "fastCheck": 0.01,
+        "jsVerify": 0.025,
+        "fastCheckGuided": 1,
+        "jsVerifyGuided": 1
+      },
+      "inputs": [
+        "࢏",
+        "౜",
+        "೜",
+        "Ᲊ",
+        "Ɤ",
+        "꟏",
+        "꟒",
+        "꟔"
+      ],
+      "example": {
+        "input": "࢏",
+        "expected": [],
+        "observed": [
+          "࢏"
+        ]
+      }
+    },
+    {
+      "id": "boundaries",
+      "smokePass": true,
+      "bug": true,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0.01,
+        "jsVerify": 0.025,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "x y zx y z",
+        "x y z-1",
+        "x y z",
+        "a\u0000B",
+        "a",
+        "x y za:b:c",
+        "a:b:c-1",
+        "a:b:c"
+      ],
+      "example": {
+        "input": "࢏",
+        "expected": [
+          "࢏"
+        ],
+        "observed": [
+          "",
+          "࢏",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "numbers",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "0 0",
+        "0",
+        "",
+        "1 1",
+        "1",
+        "a",
+        "2 2",
+        "2"
+      ],
+      "example": null
+    },
+    {
+      "id": "collapse",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "\u001c \u001c",
+        "\u001c",
+        "\u001c\tX",
+        "\u001d",
+        "\u001d \u001d",
+        "\u001e",
+        "\u001d\tX",
+        "\u001f"
+      ],
+      "example": null
+    },
+    {
+      "id": "lines",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "\n\n",
+        "\n",
+        "a",
+        "\n0\n",
+        "\r\n",
+        "A",
+        "\n \n",
+        "\na"
+      ],
+      "example": null
+    },
+    {
+      "id": "normalize",
+      "smokePass": true,
+      "bug": true,
+      "hit": {
+        "lab": 1,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 1,
+        "jsVerifyGuided": 1
+      },
+      "inputs": [
+        "꟱",
+        "¨",
+        "𝟡",
+        "",
+        "¯",
+        "𐞅",
+        "a",
+        "´"
+      ],
+      "example": {
+        "input": "꟱",
+        "expected": "꟱",
+        "observed": "S"
+      }
+    },
+    {
+      "id": "nfd",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "丽",
+        "À",
+        "",
+        "Á",
+        "a",
+        "Â",
+        "A",
+        "Ã"
+      ],
+      "example": null
+    },
+    {
+      "id": "combining",
+      "smokePass": true,
+      "bug": true,
+      "hit": {
+        "lab": 1,
+        "fastCheck": 0,
+        "jsVerify": 0.005,
+        "fastCheckGuided": 0.27,
+        "jsVerifyGuided": 0.04
+      },
+      "inputs": [
+        "҈",
+        "҉",
+        "ަ",
+        "ް",
+        "ࢗ",
+        "ं",
+        "ः",
+        "ऺ"
+      ],
+      "example": {
+        "input": "ࢗ",
+        "expected": "ࢗ",
+        "observed": ""
+      }
+    },
+    {
+      "id": "category",
+      "smokePass": true,
+      "bug": true,
+      "hit": {
+        "lab": 1,
+        "fastCheck": 0.02,
+        "jsVerify": 0.075,
+        "fastCheckGuided": 1,
+        "jsVerifyGuided": 1
+      },
+      "inputs": [
+        "ʕ",
+        "࢏",
+        "ࢗ",
+        "౜",
+        "೜",
+        "᫏",
+        "᭏",
+        "᭿"
+      ],
+      "example": {
+        "input": "ʕ",
+        "expected": [
+          "Ll"
+        ],
+        "observed": [
+          "Lo"
+        ]
+      }
+    },
+    {
+      "id": "decimal",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "A١\nB",
+        "١a",
+        "a١B",
+        "١",
+        "A१\nB",
+        "X١",
+        "١0١",
+        "१"
+      ],
+      "example": null
+    },
+    {
+      "id": "digit",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "A²\nB",
+        "²a",
+        "a²B",
+        "²",
+        "A³\nB",
+        "X²",
+        "²0²",
+        "³"
+      ],
+      "example": null
+    },
+    {
+      "id": "ascii",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "",
+        "a",
+        "A",
+        "0",
+        "1",
+        ":",
+        "_",
+        " "
+      ],
+      "example": null
+    },
+    {
+      "id": "repr",
+      "smokePass": true,
+      "bug": true,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0.02,
+        "jsVerify": 0.075,
+        "fastCheckGuided": 0.08,
+        "jsVerifyGuided": 0.165
+      },
+      "inputs": [
+        "\t",
+        "\n",
+        "\r",
+        "\u0000",
+        "\u0001",
+        "\u0002",
+        "\u0003",
+        "\u0004"
+      ],
+      "example": {
+        "input": "࢏",
+        "expected": "'\\u088f'",
+        "observed": "'࢏'"
+      }
+    },
+    {
+      "id": "quote",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "/",
+        "!",
+        "/a",
+        "'",
+        "X/",
+        "(",
+        "//",
+        ")"
+      ],
+      "example": null
+    },
+    {
+      "id": "unquote",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "%",
+        "/%ff",
+        "%a",
+        ".%ff",
+        "X%",
+        "a%ff",
+        "/%",
+        " %ff"
+      ],
+      "example": null
+    },
+    {
+      "id": "html",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "\"",
+        "'",
+        "\"a",
+        "X\"",
+        "'a",
+        "X'",
+        "a\"B",
+        "\"0\""
+      ],
+      "example": null
+    },
+    {
+      "id": "unescape",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "/&#32;",
+        ".&#32;",
+        "a&#32;",
+        " &#32;",
+        "\n&#32;",
+        "\t&#32;",
+        "%&#32;",
+        "&&#32;"
+      ],
+      "example": null
+    },
+    {
+      "id": "capwords",
+      "smokePass": true,
+      "bug": true,
+      "hit": {
+        "lab": 1,
+        "fastCheck": 0.005,
+        "jsVerify": 0.005,
+        "fastCheckGuided": 0.32,
+        "jsVerifyGuided": 0.525
+      },
+      "inputs": [
+        "ß",
+        "\u001c",
+        "ǅ",
+        "ﬀ",
+        "\u001d",
+        "﻿",
+        "ᾴ",
+        "\u001e"
+      ],
+      "example": {
+        "input": "ᾴ",
+        "expected": "Άͅ",
+        "observed": "Άι"
+      }
+    },
+    {
+      "id": "dedent",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "\t",
+        "\r ",
+        "\ta",
+        "\r \r",
+        " \t",
+        "   ",
+        "\tA",
+        "   "
+      ],
+      "example": null
+    },
+    {
+      "id": "shorten",
+      "smokePass": true,
+      "bug": true,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0.01,
+        "jsVerifyGuided": 0.06
+      },
+      "inputs": [
+        "﻿",
+        "\u001c",
+        "﻿a",
+        "\u001d",
+        "X﻿",
+        "\u001e",
+        "a\u001cB",
+        "\u001f"
+      ],
+      "example": {
+        "input": "x-y12345678",
+        "expected": "x- [...]",
+        "observed": "[...]"
+      }
+    },
+    {
+      "id": "wrap",
+      "smokePass": true,
+      "bug": true,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0.01,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "x-y12345678",
+        " ",
+        "\u0000\tX",
+        "\ta",
+        "\t",
+        "\u0001\tX",
+        "X\t",
+        "\u000b"
+      ],
+      "example": {
+        "input": "\tabcdefghi",
+        "expected": [
+          "abcdefgh",
+          "i"
+        ],
+        "observed": [
+          "        ",
+          "abcdefgh",
+          "i"
+        ]
+      }
+    },
+    {
+      "id": "indent",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "\u000ba",
+        " ",
+        "\fa",
+        "\t",
+        "\u001ca",
+        "\u000b",
+        "\u001da",
+        "\f"
+      ],
+      "example": null
+    },
+    {
+      "id": "basename",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "/",
+        "",
+        "/a",
+        "a",
+        "X/",
+        "A",
+        "//",
+        "0"
+      ],
+      "example": null
+    },
+    {
+      "id": "dirname",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "/",
+        "/a",
+        "//",
+        "/.",
+        "///",
+        "/ ",
+        "////",
+        "/\n"
+      ],
+      "example": null
+    },
+    {
+      "id": "normpath",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        "",
+        "//",
+        "X/",
+        "//a",
+        "/.",
+        "// ",
+        "./",
+        "//\n"
+      ],
+      "example": null
+    },
+    {
+      "id": "splitext",
+      "smokePass": true,
+      "bug": false,
+      "hit": {
+        "lab": 0,
+        "fastCheck": 0,
+        "jsVerify": 0,
+        "fastCheckGuided": 0,
+        "jsVerifyGuided": 0
+      },
+      "inputs": [
+        ".",
+        ".a",
+        "/.",
+        "./",
+        "..",
+        ". ",
+        ".\n",
+        ".\t"
+      ],
+      "example": null
+    }
+  ]
+}
