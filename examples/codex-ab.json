@@ -1,0 +1,34 @@
+{
+  "repeats": 3,
+  "timeoutMs": 180000,
+  "arms": [
+    {
+      "name": "Default",
+      "command": [
+        "codex",
+        "exec",
+        "--json",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "workspace-write",
+        "-"
+      ],
+      "instructions": ""
+    },
+    {
+      "name": "Review",
+      "command": [
+        "codex",
+        "exec",
+        "--json",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "workspace-write",
+        "-"
+      ],
+      "instructions": "Before finishing, derive boundary cases from the specification, run them locally and fix any failures."
+    }
+  ]
+}

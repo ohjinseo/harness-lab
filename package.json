@@ -12,7 +12,8 @@
     "plan": "node src/selection/plan.mjs",
     "benchmark:public": "node benchmark/agent/public.mjs",
     "benchmark:self": "python3 -B benchmark/agent/selftest.py",
-    "benchmark:normalize": "node benchmark/agent/normalize.mjs"
+    "benchmark:normalize": "node benchmark/agent/normalize.mjs",
+    "compare": "node --experimental-strip-types experiment/run.mjs"
   },
   "type": "module",
   "dependencies": {

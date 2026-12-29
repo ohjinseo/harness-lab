@@ -4,10 +4,11 @@ export type Call = {
   exit: number | null;
   success?: boolean | null;
   line: number;
+  details?: string;
 };
 export type Run = {
   agent: string;
-  format: "codex" | "claude" | "generic" | "demo";
+  format: "codex" | "claude" | "generic" | "demo" | "experiment";
   name: string;
   events: Call[];
   tokens: number | null;
@@ -28,6 +29,7 @@ export type Pair = {
   a: Run;
   b: Run;
   sample?: boolean;
+  experiment?: string;
   reports?: [Report, Report];
 };
 export type Row = {

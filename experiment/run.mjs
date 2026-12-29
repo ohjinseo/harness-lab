@@ -1,0 +1,36 @@
+import { readFile, writeFile, access } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { compare } from "./runner.mjs";
+const [configPath, suitePath, dest] = process.argv.slice(2);
+if (!configPath || !suitePath || !dest)
+  throw Error("npm run compare -- config.json tasks.json report.json");
+try {
+  await access(dest);
+  throw Error("결과 파일이 이미 있습니다. 새 경로를 지정하세요.");
+} catch (e) {
+  if (e.code !== "ENOENT") throw e;
+}
+const load = async (path) => JSON.parse(await readFile(path, "utf8"));
+const config = await load(configPath);
+for (const a of config.arms)
+  a.command = a.command.map((s) =>
+    s === "{fixture}"
+      ? fileURLToPath(new URL("./fixture.mjs", import.meta.url))
+      : s,
+  );
+const report = await compare(config, await load(suitePath));
+await writeFile(dest, JSON.stringify(report, null, 2) + "\n", {
+  flag: "wx",
+  mode: 0o600,
+});
+const { a, b, total, deltaPP, wins, losses, ties, p } = report.summary;
+for (const [i, s] of [a, b].entries())
+  console.log(
+    report.labels[i],
+    `해결 ${s.solved}/${total} · 실행 오류 ${s.errors} · ${s.ms}ms · 토큰 ${s.tokens ?? "미측정"}`,
+  );
+console.log(
+  `B − A ${deltaPP.toFixed(1)}%p · B 기준 ${wins}승 ${losses}패 ${ties}무 · ${p === null ? "실행 오류로 판정 보류" : "양측 부호 검정 p=" + p.toPrecision(3)}`,
+);
+console.log(report.summary.verdict);
+if (p === null) process.exitCode = 2;

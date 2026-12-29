@@ -34,23 +34,28 @@ import {
   type Row,
   type Call,
 } from "./model";
+import { experimentPair } from "./experiment";
 import "./style.css";
 
 const fmt = (n: number | null) =>
   n == null ? "미측정" : n.toLocaleString("en-US");
 const menus = ["검사 결과", "실행 경로", "실험 설정"];
 function status(x?: Call) {
-  return !x
-    ? "—"
-    : x.exit === null
-      ? x.success == null
-        ? "기록"
-        : x.success
+  return x?.kind === "trial"
+    ? x.success
+      ? "해결"
+      : "미해결"
+    : !x
+      ? "—"
+      : x.exit === null
+        ? x.success == null
+          ? "기록"
+          : x.success
+            ? "OK"
+            : "실패"
+        : x.exit === 0
           ? "OK"
-          : "실패"
-      : x.exit === 0
-        ? "OK"
-        : "오류 " + x.exit;
+          : "오류 " + x.exit;
 }
 function Detail({
   row,
@@ -63,12 +68,13 @@ function Detail({
 }) {
   const check = row.check;
   const value = (e?: Call) =>
-    e ? "L" + e.line + " · " + status(e) + "\n" + e.label : "실행 기록 없음";
+    e?.details ??
+    (e ? "L" + e.line + " · " + status(e) + "\n" + e.label : "실행 기록 없음");
   const demoFailure = !reports && regression(row);
   return (
     <section className="panel inspect" aria-live="polite">
       <div className="tools">
-        <h2>{check ? row.name : "호출 기록"}</h2>
+        <h2>{check || row.a?.details ? row.name : "호출 기록"}</h2>
         {check && (
           <button className="action end" onClick={go}>
             실행 경로 <ArrowRight />
@@ -81,7 +87,9 @@ function Detail({
             ? demoFailure
               ? "설정 취소 후 다시 열었을 때 변경값이 남았습니다."
               : describe(row)
-            : (row.a || row.b)?.kind}
+            : row.a?.details
+              ? "과제별 결과와 소요 시간"
+              : (row.a || row.b)?.kind}
         </p>
         <div className="mini">
           {(["a", "b"] as const).map((k, i) => (
@@ -119,6 +127,24 @@ function App() {
   const [draft, setDraft] = useState<(Run | null)[]>([null, null]),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
+  const [importError, setImportError] = useState("");
+  async function readExperiment(file: File) {
+    try {
+      if (file.size > 10_000_000) throw Error();
+      const next = experimentPair(JSON.parse(await file.text()));
+      setPairs([...pairs, next]);
+      setId(pairs.length);
+      navigate(0);
+      select(Math.max(0, compareTests(...next.reports!).findIndex(regression)));
+      setImportError("");
+      if (innerWidth <= 680) setSidebar(false);
+    } catch {
+      setImportError(
+        "비교 결과를 읽지 못했습니다. 10 MB 이하의 Harness Lab 실험 JSON을 선택하세요.",
+      );
+    }
+  }
   const modal = useRef<HTMLDialogElement>(null);
   const calls = useMemo(() => align(a.events, b.events), [a, b]);
   const [reports, setReports] = useState<(Report | null)[]>([null, null]);
@@ -159,7 +185,9 @@ function App() {
   }
   function choose(i: number) {
     setId(i);
-    navigate(pairs[i]?.sample ? 0 : 1);
+    navigate(pairs[i]?.sample || pairs[i]?.experiment ? 0 : 1);
+    if (pairs[i]?.experiment) select(0);
+    setImportError("");
     if (pairs[i]?.sample) select(4);
     setDialog("");
     if (innerWidth <= 680) setSidebar(false);
@@ -261,6 +289,10 @@ function App() {
                 <X />
               </button>
             </div>
+            <button className="nav" onClick={() => picker.current?.click()}>
+              <FlaskConical />
+              실험 결과 열기
+            </button>
             <button className="nav" onClick={() => open("new")}>
               <FileText />
               로그 가져오기
@@ -291,6 +323,22 @@ function App() {
         </>
       )}
       <main>
+        <input
+          type="file"
+          hidden
+          ref={picker}
+          accept=".json"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) void readExperiment(f);
+            e.target.value = "";
+          }}
+        />
+        {importError && (
+          <div className="notice" role="alert">
+            {importError}
+          </div>
+        )}
         <header>
           <button aria-label="실험 목록" onClick={() => setSidebar(!sidebar)}>
             <PanelLeft />
@@ -315,11 +363,12 @@ function App() {
               )}
             </div>
             <div className="meta">
-              {pair.sample
-                ? "합성 데이터 · 설정 취소 동작"
-                : pair.reports
-                  ? `JUnit · 회귀 ${regressions}건 · 비교 불가 ${incomplete}건`
-                  : "사용자가 선택한 기록 · 검사 보고서 없음"}
+              {pair.experiment ??
+                (pair.sample
+                  ? "합성 데이터 · 설정 취소 동작"
+                  : pair.reports
+                    ? `JUnit · 회귀 ${regressions}건 · 비교 불가 ${incomplete}건`
+                    : "사용자가 선택한 기록 · 검사 보고서 없음")}
             </div>
           </div>
           {(a.format !== b.format ||
@@ -359,7 +408,7 @@ function App() {
                 <span className="key b" title={b.name}>
                   B · {b.name}
                 </span>
-                {tab === 0 && !pair.sample && (
+                {tab === 0 && !pair.sample && !pair.experiment && (
                   <button
                     className="action end"
                     onClick={() => open("reports")}
@@ -400,7 +449,13 @@ function App() {
               ) : (
                 <>
                   <div className="tr axis test">
-                    <span>{tab ? "도구 호출" : "테스트"}</span>
+                    <span>
+                      {tab
+                        ? pair.experiment
+                          ? "과제 / 반복"
+                          : "도구 호출"
+                        : "테스트"}
+                    </span>
                     <span>기준 A</span>
                     <span>후보 B</span>
                   </div>
@@ -462,14 +517,27 @@ function App() {
                 reports={pair.reports}
                 go={() => {
                   navigate(1);
+                  if (pair.experiment && pair.reports) {
+                    const test = pair.reports[0].cases[selected];
+                    select(
+                      Math.max(
+                        0,
+                        calls.findIndex(
+                          (c) => c.name === test.suite + " " + test.class,
+                        ),
+                      ),
+                    );
+                  }
                   if (pair.sample) select(Math.max(0, calls.length - 1));
                 }}
               />
             ) : (
               <div className="inspect evidence sub">
-                {tab === 2
-                  ? "이름이 같은 호출은 등장 순서로 연결합니다. 두 로그의 과제와 모델이 동일한지 직접 확인하세요."
-                  : "로그는 이 창의 메모리에서만 처리합니다."}
+                {pair.experiment
+                  ? "동일한 과제의 반복 실행은 한 과제로 집계합니다. 실행 오류는 회귀 판정에서 제외합니다."
+                  : tab === 2
+                    ? "이름이 같은 호출은 등장 순서로 연결합니다. 두 로그의 과제와 모델이 동일한지 직접 확인하세요."
+                    : "로그는 이 창의 메모리에서만 처리합니다."}
               </div>
             )}
           </div>

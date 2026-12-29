@@ -1,0 +1,16 @@
+{
+  "repeats": 2,
+  "timeoutMs": 5000,
+  "arms": [
+    {
+      "name": "Example A",
+      "command": ["node", "{fixture}"],
+      "instructions": "Implement the function."
+    },
+    {
+      "name": "Example B",
+      "command": ["node", "{fixture}"],
+      "instructions": "Implement the function. Check boundaries."
+    }
+  ]
+}

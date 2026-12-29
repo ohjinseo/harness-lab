@@ -1,0 +1,30 @@
+[
+  {
+    "id": "pages",
+    "prompt": "Return the number of pages for a nonnegative integer count and positive integer pageSize. Zero items need zero pages.",
+    "starter": "function solve({count,pageSize}) { return undefined; }",
+    "tests": [
+      {
+        "name": "partial",
+        "input": { "count": 11, "pageSize": 10 },
+        "expected": 2
+      },
+      {
+        "name": "full",
+        "input": { "count": 10, "pageSize": 10 },
+        "expected": 1
+      },
+      { "name": "empty", "input": { "count": 0, "pageSize": 3 }, "expected": 0 }
+    ]
+  },
+  {
+    "id": "unique",
+    "prompt": "Remove duplicate strings from an array, keeping first occurrence order.",
+    "starter": "function solve(input) { return undefined; }",
+    "tests": [
+      { "name": "separated", "input": ["x", "a", "x"], "expected": ["x", "a"] },
+      { "name": "adjacent", "input": ["z", "z", "z"], "expected": ["z"] },
+      { "name": "empty", "input": [], "expected": [] }
+    ]
+  }
+]
