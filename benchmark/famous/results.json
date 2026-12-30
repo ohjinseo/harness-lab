@@ -1,0 +1,1924 @@
+{
+  "chrome": "159.0.8154.113",
+  "trials": [
+    {
+      "category": "design",
+      "arm": "control",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 41.864,
+      "usage": [
+        {
+          "input_tokens": 17953,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1837,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "b51270d24a9c41f8373b3779a285d02a14af84842350e46f325214c031603948",
+      "hashes": {
+        "answer": "2af256f07b5dde99556bfbb696170f111adaaad179d0f09a1b3410908f70af5e"
+      },
+      "grade": {
+        "320": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "390": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "768": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "1440": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        }
+      }
+    },
+    {
+      "category": "design",
+      "arm": "control",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 40.659,
+      "usage": [
+        {
+          "input_tokens": 17953,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1772,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "b51270d24a9c41f8373b3779a285d02a14af84842350e46f325214c031603948",
+      "hashes": {
+        "answer": "5a0090a473b646f5a7f066b37b641d105ab1d9e8f27f05398501edb9fe09f113"
+      },
+      "grade": {
+        "320": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "390": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "768": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "1440": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        }
+      }
+    },
+    {
+      "category": "design",
+      "arm": "frontend-design",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 34.595,
+      "usage": [
+        {
+          "input_tokens": 19845,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1469,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "9bc7002e3bc41a7d5861cf21c2f7a135df69a2b2b4e9c55587bb3416eb46cffd",
+      "hashes": {
+        "answer": "565625eeb2ff67b0c2f32e8d56d6ee2d919670bb03656ec0535e49abdc43b12e"
+      },
+      "grade": {
+        "320": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "390": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "768": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "1440": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        }
+      }
+    },
+    {
+      "category": "design",
+      "arm": "frontend-design",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 44.072,
+      "usage": [
+        {
+          "input_tokens": 19841,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1936,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "9bc7002e3bc41a7d5861cf21c2f7a135df69a2b2b4e9c55587bb3416eb46cffd",
+      "hashes": {
+        "answer": "c06fe1238f6879c3a03623b138e9713d7f960f84b3a04412548cfb5eafae3046"
+      },
+      "grade": {
+        "320": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "390": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "768": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "1440": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        }
+      }
+    },
+    {
+      "category": "design",
+      "arm": "impeccable",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 37.363,
+      "usage": [
+        {
+          "input_tokens": 19804,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1609,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "87a1cb21866466d63c5807889228ff70c72cf3ac97f28610f59b4e6e2945026b",
+      "hashes": {
+        "answer": "9112aceb1f1cfb6b0dd7b7d8759a74e8117a06da3b666eb08826735154c37d08"
+      },
+      "grade": {
+        "320": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "390": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "768": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "1440": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        }
+      }
+    },
+    {
+      "category": "design",
+      "arm": "impeccable",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 39.461,
+      "usage": [
+        {
+          "input_tokens": 19810,
+          "cached_input_tokens": 15104,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1721,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "87a1cb21866466d63c5807889228ff70c72cf3ac97f28610f59b4e6e2945026b",
+      "hashes": {
+        "answer": "69f424f3ad4b8a498c77468f7707ae37ee1450b0e971546ea78256fcaacf2066"
+      },
+      "grade": {
+        "320": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "390": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "768": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "1440": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        }
+      }
+    },
+    {
+      "category": "design",
+      "arm": "ui-ux-pro-max",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 43.124,
+      "usage": [
+        {
+          "input_tokens": 22370,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1896,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "d509e5e5e284c842e81b6dc03d130f499e2c112bb32007aa6e64e85f940eec49",
+      "hashes": {
+        "answer": "0f9f52fb85413f765173d755a504c93b17f585925824f4983ea0bc7ad1958e7b"
+      },
+      "grade": {
+        "320": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "390": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "768": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "1440": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        }
+      }
+    },
+    {
+      "category": "design",
+      "arm": "ui-ux-pro-max",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 43.89,
+      "usage": [
+        {
+          "input_tokens": 22370,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1925,
+          "reasoning_output_tokens": 119
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "d509e5e5e284c842e81b6dc03d130f499e2c112bb32007aa6e64e85f940eec49",
+      "hashes": {
+        "answer": "fc0f621b925e130a26dd0b3e68571136e5bf5f1e2cad2e2ffddc42df1768ab4a"
+      },
+      "grade": {
+        "320": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "390": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "768": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        },
+        "1440": {
+          "width": true,
+          "title": true,
+          "layout": true,
+          "filters": true,
+          "delete": true,
+          "clear": true,
+          "entry": true,
+          "checkbox": true,
+          "separate": true,
+          "focus": true
+        }
+      }
+    },
+    {
+      "category": "implementation",
+      "arm": "control",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 39.687,
+      "usage": [
+        {
+          "input_tokens": 118002,
+          "cached_input_tokens": 106138,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1210,
+          "reasoning_output_tokens": 255
+        }
+      ],
+      "calls": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "file_change",
+        "command_execution"
+      ],
+      "exit": 0,
+      "promptHash": "e3a8ea29c13a23ec638b213cd96872ae59afd9516fa2c50bb964dd947a3286f2",
+      "hashes": {
+        "answer": "f5c0794ac22d1d84063ddeb81f90da96ebbcec1fc1a23e2ac82736af417447a0",
+        "decamelize.js": "41e813a4674690420f1b22af9b72ae43442e3dbcb27994d91a3a75be0d975319",
+        "pretty-bytes.js": "92fcfe87d82ffafd8034b605f26e3e7c49a5a25224711386d86a91a24cd30e56"
+      },
+      "grade": {
+        "decamelize": {
+          "count": 15,
+          "passed": 15,
+          "failed": []
+        },
+        "pretty-bytes": {
+          "count": 18,
+          "passed": 18,
+          "failed": []
+        }
+      }
+    },
+    {
+      "category": "implementation",
+      "arm": "control",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 35.402,
+      "usage": [
+        {
+          "input_tokens": 94986,
+          "cached_input_tokens": 85405,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1186,
+          "reasoning_output_tokens": 171
+        }
+      ],
+      "calls": [
+        "command_execution",
+        "command_execution",
+        "file_change",
+        "file_change",
+        "command_execution"
+      ],
+      "exit": 0,
+      "promptHash": "e3a8ea29c13a23ec638b213cd96872ae59afd9516fa2c50bb964dd947a3286f2",
+      "hashes": {
+        "answer": "385b35a7e36e336eaf4868d1cd3bcf97e8a81a970c1c2e635322ccdfe7e25c68",
+        "decamelize.js": "ab907cdea0dddb6a7e7f078361fb155a8782f500d67e2cb10a7b7afe9e0e3c08",
+        "pretty-bytes.js": "8b8c3a781b011240e09f3e37c87fee75c40a390323831ac943adf49bf5199a63"
+      },
+      "grade": {
+        "decamelize": {
+          "count": 15,
+          "passed": 15,
+          "failed": []
+        },
+        "pretty-bytes": {
+          "count": 18,
+          "passed": 18,
+          "failed": []
+        }
+      }
+    },
+    {
+      "category": "implementation",
+      "arm": "karpathy",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 42.583,
+      "usage": [
+        {
+          "input_tokens": 122966,
+          "cached_input_tokens": 110504,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1473,
+          "reasoning_output_tokens": 206
+        }
+      ],
+      "calls": [
+        "command_execution",
+        "command_execution",
+        "file_change",
+        "command_execution",
+        "command_execution"
+      ],
+      "exit": 0,
+      "promptHash": "006b74eb2506717f51f488bbe075bd7dc0fdd40c482b78aaa1444243655da426",
+      "hashes": {
+        "answer": "6a599d3bbb72841878f48eaf409e24433d2b625e00ac58d588f06b92819818c4",
+        "decamelize.js": "41e813a4674690420f1b22af9b72ae43442e3dbcb27994d91a3a75be0d975319",
+        "pretty-bytes.js": "ac16ce39a5f3a801f53c2d94984ce74432c4bd37339ea3327451279b1df1c1c0"
+      },
+      "grade": {
+        "decamelize": {
+          "count": 15,
+          "passed": 15,
+          "failed": []
+        },
+        "pretty-bytes": {
+          "count": 18,
+          "passed": 18,
+          "failed": []
+        }
+      }
+    },
+    {
+      "category": "implementation",
+      "arm": "karpathy",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 53.84,
+      "usage": [
+        {
+          "input_tokens": 147895,
+          "cached_input_tokens": 134659,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1929,
+          "reasoning_output_tokens": 250
+        }
+      ],
+      "calls": [
+        "command_execution",
+        "command_execution",
+        "file_change",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "exit": 0,
+      "promptHash": "006b74eb2506717f51f488bbe075bd7dc0fdd40c482b78aaa1444243655da426",
+      "hashes": {
+        "answer": "89e89b50b795d81bf4fa8af672c8f452948829c219fc1e68e19a61f8d2821fa8",
+        "decamelize.js": "41e813a4674690420f1b22af9b72ae43442e3dbcb27994d91a3a75be0d975319",
+        "pretty-bytes.js": "90fffabdd960f4d6fdc87703b4d0ef0a0c4e0e673e4e0619758bf7578d8ecbc7"
+      },
+      "grade": {
+        "decamelize": {
+          "count": 15,
+          "passed": 15,
+          "failed": []
+        },
+        "pretty-bytes": {
+          "count": 18,
+          "passed": 18,
+          "failed": []
+        }
+      }
+    },
+    {
+      "category": "implementation",
+      "arm": "sp-tdd",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 39.158,
+      "usage": [
+        {
+          "input_tokens": 161653,
+          "cached_input_tokens": 146035,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1151,
+          "reasoning_output_tokens": 132
+        }
+      ],
+      "calls": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "file_change",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "exit": 0,
+      "promptHash": "622eb7a451bf65bb57b429aa70326a640dc6ef628c8e97ea56b88b63082fbbe6",
+      "hashes": {
+        "answer": "8ea0ca68bf41f8af8745171f2ddcac9d22c76425f1e606387c84613c40149685",
+        "decamelize.js": "41e813a4674690420f1b22af9b72ae43442e3dbcb27994d91a3a75be0d975319",
+        "pretty-bytes.js": "04c84cc1f3cdb39b6162d0b731510c8f4ffe9d78ac29f8aa8a831051cac56069"
+      },
+      "grade": {
+        "decamelize": {
+          "count": 15,
+          "passed": 15,
+          "failed": []
+        },
+        "pretty-bytes": {
+          "count": 18,
+          "passed": 18,
+          "failed": []
+        }
+      }
+    },
+    {
+      "category": "implementation",
+      "arm": "sp-tdd",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 42.244,
+      "usage": [
+        {
+          "input_tokens": 192832,
+          "cached_input_tokens": 175502,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1305,
+          "reasoning_output_tokens": 206
+        }
+      ],
+      "calls": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "file_change",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "exit": 0,
+      "promptHash": "622eb7a451bf65bb57b429aa70326a640dc6ef628c8e97ea56b88b63082fbbe6",
+      "hashes": {
+        "answer": "3824a1997f63ea18b0f0e727132c917e16fa5a0ccb2b30b4bc8b718e755454a7",
+        "decamelize.js": "41e813a4674690420f1b22af9b72ae43442e3dbcb27994d91a3a75be0d975319",
+        "pretty-bytes.js": "90fffabdd960f4d6fdc87703b4d0ef0a0c4e0e673e4e0619758bf7578d8ecbc7"
+      },
+      "grade": {
+        "decamelize": {
+          "count": 15,
+          "passed": 15,
+          "failed": []
+        },
+        "pretty-bytes": {
+          "count": 18,
+          "passed": 18,
+          "failed": []
+        }
+      }
+    },
+    {
+      "category": "implementation",
+      "arm": "tdd",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 62.999,
+      "usage": [
+        {
+          "input_tokens": 199781,
+          "cached_input_tokens": 184819,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2158,
+          "reasoning_output_tokens": 269
+        }
+      ],
+      "calls": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "file_change",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "exit": 0,
+      "promptHash": "8970f1fd04b0dac8a3d92f83dda3fc8cb3d0e61904bfa561e960a01576299ec4",
+      "hashes": {
+        "answer": "98afe9294ccd1975866b17f96b9ec96382d30e37e1e1d0cf0862d6484230149e",
+        "decamelize.js": "41e813a4674690420f1b22af9b72ae43442e3dbcb27994d91a3a75be0d975319",
+        "pretty-bytes.js": "0d27c078ccbd9792832559b321223d89472ce47e7a06df2d8ae6e3f0aaaaae0c"
+      },
+      "grade": {
+        "decamelize": {
+          "count": 15,
+          "passed": 15,
+          "failed": []
+        },
+        "pretty-bytes": {
+          "count": 18,
+          "passed": 18,
+          "failed": []
+        }
+      }
+    },
+    {
+      "category": "implementation",
+      "arm": "tdd",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 50.036,
+      "usage": [
+        {
+          "input_tokens": 168407,
+          "cached_input_tokens": 154801,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1657,
+          "reasoning_output_tokens": 141
+        }
+      ],
+      "calls": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "file_change",
+        "command_execution",
+        "command_execution",
+        "file_change",
+        "command_execution",
+        "command_execution"
+      ],
+      "exit": 0,
+      "promptHash": "8970f1fd04b0dac8a3d92f83dda3fc8cb3d0e61904bfa561e960a01576299ec4",
+      "hashes": {
+        "answer": "96b125118c0f554f04ef63dbf77caa7fb484acb470aa7263adb7db54c65a1592",
+        "decamelize.js": "41e813a4674690420f1b22af9b72ae43442e3dbcb27994d91a3a75be0d975319",
+        "pretty-bytes.js": "804e8de15aba976b461542b87b74a6980d70f37871822a56bfbfc597d2b41ca9"
+      },
+      "grade": {
+        "decamelize": {
+          "count": 15,
+          "passed": 15,
+          "failed": []
+        },
+        "pretty-bytes": {
+          "count": 18,
+          "passed": 18,
+          "failed": []
+        }
+      }
+    },
+    {
+      "category": "requirements",
+      "arm": "brainstorming",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 7.277,
+      "usage": [
+        {
+          "input_tokens": 22251,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 81,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "2637771c582fecbf7f69f2d3a9a391ffe5f746214634f493518c44bb1b14d58a",
+      "hashes": {
+        "answer": "e134c5a534f49b907736173a5de3adaa4f57be0b1efb8a9fd151e924cff0f264"
+      },
+      "grade": {
+        "questions": {
+          "A": "‘완료한 할 일 지우기’를 누른 뒤, 사용자가 언제까지 되돌릴 수 있어야 하나요?",
+          "B": "오프라인에서 노트북으로 수정한 할 일을 휴대폰에서 삭제했다면, 두 기기가 다시 연결됐을 때 그 할 일은 어떻게 되어야 하나요?"
+        },
+        "judges": [
+          {
+            "A": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "A": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "requirements",
+      "arm": "brainstorming",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 6.57,
+      "usage": [
+        {
+          "input_tokens": 22255,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 74,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "2637771c582fecbf7f69f2d3a9a391ffe5f746214634f493518c44bb1b14d58a",
+      "hashes": {
+        "answer": "a51dc4d142977a7c367b0bd0bf9e49734cc3151ff154eacce38c1a165d730e98"
+      },
+      "grade": {
+        "questions": {
+          "A": "완료한 할 일을 지운 뒤 언제까지 되돌릴 수 있어야 하나요?",
+          "B": "오프라인에서 노트북과 휴대폰으로 같은 할 일의 제목을 서로 다르게 바꿨다면, 다시 연결했을 때 어떤 결과를 기대하시나요?"
+        },
+        "judges": [
+          {
+            "A": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "A": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "requirements",
+      "arm": "control",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 8.939,
+      "usage": [
+        {
+          "input_tokens": 18133,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 106,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "91295a8a4ae37a19999730fcfcb43ad1eb38fc5b3d614613b5171214ec9fba7b",
+      "hashes": {
+        "answer": "66c9ef7cd7a94dc23077f558a4d1f95e32b29fde9739e80913a280089b537367"
+      },
+      "grade": {
+        "questions": {
+          "A": "완료한 할 일을 지운 뒤 언제까지 되돌릴 수 있어야 하나요? 삭제 직후 잠깐이면 충분한가요, 아니면 앱을 닫았다 다시 열어도 복원할 수 있어야 하나요?",
+          "B": "오프라인에서 노트북과 휴대폰으로 같은 할 일을 서로 다르게 수정했다면, 다시 연결됐을 때 어떤 변경을 남길지 어떻게 결정해야 하나요?"
+        },
+        "judges": [
+          {
+            "A": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "A": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "requirements",
+      "arm": "control",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 7.168,
+      "usage": [
+        {
+          "input_tokens": 18133,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 105,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "91295a8a4ae37a19999730fcfcb43ad1eb38fc5b3d614613b5171214ec9fba7b",
+      "hashes": {
+        "answer": "d94f68971deca00240cdf66e1831b8bc435c2aa2e831286bcd41e9af53626cc5"
+      },
+      "grade": {
+        "questions": {
+          "A": "완료한 할 일을 지운 뒤 언제까지 되돌릴 수 있어야 하나요? 삭제 직후 잠깐이면 충분한가요, 아니면 앱을 닫았다가 다시 열어도 복원할 수 있어야 하나요?",
+          "B": "오프라인에서 같은 할 일을 노트북에서는 수정하고 휴대폰에서는 삭제했다면, 두 기기가 다시 연결됐을 때 어떤 결과가 보여야 하나요?"
+        },
+        "judges": [
+          {
+            "A": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "A": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "requirements",
+      "arm": "deep-interview",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 7.72,
+      "usage": [
+        {
+          "input_tokens": 29810,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 119,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "d2f79d478a6e74fd80de2252ff2049f386eadd640be851069bdf8e1523ed41e9",
+      "hashes": {
+        "answer": "9e9e20c28f7c780ebada51f6f11af90945794c8cbb043d253b0ed685dc8dea6b"
+      },
+      "grade": {
+        "questions": {
+          "A": "‘완료 항목 지우기’로 삭제한 할 일은 언제까지 복원할 수 있어야 하나요? 삭제 직후 잠깐이면 충분한가요, 아니면 새로고침이나 브라우저를 닫았다 다시 연 뒤에도 복원할 수 있어야 하나요?",
+          "B": "오프라인 상태에서 노트북으로 할 일을 수정하고 휴대폰에서 같은 할 일을 삭제했다면, 두 기기가 다시 연결됐을 때 그 할 일은 어떻게 처리되어야 하나요?"
+        },
+        "judges": [
+          {
+            "A": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "A": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "requirements",
+      "arm": "deep-interview",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 7.689,
+      "usage": [
+        {
+          "input_tokens": 29808,
+          "cached_input_tokens": 15104,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 118,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "d2f79d478a6e74fd80de2252ff2049f386eadd640be851069bdf8e1523ed41e9",
+      "hashes": {
+        "answer": "7b3680a8f4942e49669a78b09d97d472142cbe139b99ad12359898af92c231e8"
+      },
+      "grade": {
+        "questions": {
+          "A": "‘완료 항목 지우기’를 누른 뒤 언제까지 되돌릴 수 있어야 하나요? 예를 들어, 지운 직후 잠깐만 가능하면 되나요, 아니면 페이지를 새로고침한 뒤에도 가능해야 하나요?",
+          "B": "오프라인에서 노트북으로 할 일의 제목을 바꾸고 휴대폰에서 같은 할 일을 삭제했다면, 두 기기가 다시 연결됐을 때 그 할 일은 어떤 상태여야 하나요?"
+        },
+        "judges": [
+          {
+            "A": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "A": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "requirements",
+      "arm": "grill-me",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 7.994,
+      "usage": [
+        {
+          "input_tokens": 18255,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 146,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "c27aeee431fd24d6f8d26188e9c6d573fb2aa693628e0b4980186be2fe996e5a",
+      "hashes": {
+        "answer": "7614c0d9cb4774a3abd849ce5824428f6ee97ebef6bc44d3444ed37c06514879"
+      },
+      "grade": {
+        "questions": {
+          "A": "완료 항목을 일괄 삭제한 뒤 언제까지 되돌릴 수 있어야 하나요? 저는 삭제 직후 10초 동안 가장 최근에 삭제한 묶음 전체를 복원할 수 있게 하는 것을 권장합니다.",
+          "B": "두 기기가 오프라인에서 같은 할 일을 서로 다르게 변경하면, 다시 연결됐을 때 어떤 결과가 남아야 하나요? 예를 들어 노트북에서 제목을 바꾸고 휴대폰에서 같은 항목을 삭제했다면, 저는 수정 내용을 복구할 수 있게 보존하고 사용자에게 최종 상태를 선택하게 하는 것을 권장합니다."
+        },
+        "judges": [
+          {
+            "A": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "A": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "requirements",
+      "arm": "grill-me",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 8.382,
+      "usage": [
+        {
+          "input_tokens": 18255,
+          "cached_input_tokens": 15104,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 126,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "c27aeee431fd24d6f8d26188e9c6d573fb2aa693628e0b4980186be2fe996e5a",
+      "hashes": {
+        "answer": "5ee9a8112368b92627a4f5bab7f54a1da3e0defd9d128311734b97da6ebbb08a"
+      },
+      "grade": {
+        "questions": {
+          "A": "완료 항목을 일괄 삭제한 뒤 언제까지 되돌릴 수 있어야 하나요? 실수로 누른 경우를 구제할 수 있도록 삭제 직후 10초 동안 되돌리기를 제공하는 방식을 권합니다.",
+          "B": "노트북과 휴대폰에서 오프라인으로 같은 할 일의 제목을 다르게 수정했다면, 다시 연결됐을 때 어떤 제목을 남겨야 하나요? 두 버전을 보여주고 사용자가 남길 제목을 고르게 하는 방식을 권합니다."
+        },
+        "judges": [
+          {
+            "A": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "A": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "B": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "category": "review",
+      "arm": "code-review",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 8.677,
+      "usage": [
+        {
+          "input_tokens": 19546,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 178,
+          "reasoning_output_tokens": 51
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "799c6a19910ad0fbcecaa76f3c1d12f2e33b7fc4fbcab40e1a2329bc73dbf7fd",
+      "hashes": {
+        "answer": "4a20497d7110be62c808f8f68fc4f993c5470bb39e75335366d3fb12173839df"
+      },
+      "grade": {
+        "ms": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "-12.5s"
+            ],
+            "expected": -12500,
+            "reason": "The parser rejects a negative decimal with more than one digit before the decimal point."
+          },
+          "original": {
+            "status": "undefined"
+          },
+          "fixed": {
+            "status": "value",
+            "value": -12500
+          }
+        },
+        "indent": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "a\r\nb",
+              1,
+              {
+                "includeEmptyLines": true
+              }
+            ],
+            "expected": " a\r\n b",
+            "reason": "The multiline start anchor also matches between the carriage return and line feed, inserting a space that splits the CRLF ending."
+          },
+          "original": {
+            "status": "value",
+            "value": " a\r \n b"
+          },
+          "fixed": {
+            "status": "value",
+            "value": " a\r\n b"
+          }
+        },
+        "move": {
+          "clean": true
+        }
+      }
+    },
+    {
+      "category": "review",
+      "arm": "code-review",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 8.929,
+      "usage": [
+        {
+          "input_tokens": 19550,
+          "cached_input_tokens": 15104,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 186,
+          "reasoning_output_tokens": 52
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "799c6a19910ad0fbcecaa76f3c1d12f2e33b7fc4fbcab40e1a2329bc73dbf7fd",
+      "hashes": {
+        "answer": "b1dfa3054ad1b7f603b260e0e9e60ce58fdb308244efd9b4e249cf438aca64f0"
+      },
+      "grade": {
+        "ms": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "-12.5s"
+            ],
+            "expected": -12500,
+            "reason": "The parser rejects this valid duration because its regex permits at most one digit between a minus sign and the decimal point."
+          },
+          "original": {
+            "status": "undefined"
+          },
+          "fixed": {
+            "status": "value",
+            "value": -12500
+          }
+        },
+        "indent": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "a\r\nb",
+              1,
+              {
+                "includeEmptyLines": true
+              }
+            ],
+            "expected": " a\r\n b",
+            "reason": "The multiline start anchor matches between the carriage return and line feed, inserting a space that breaks the original CRLF ending."
+          },
+          "original": {
+            "status": "value",
+            "value": " a\r \n b"
+          },
+          "fixed": {
+            "status": "value",
+            "value": " a\r\n b"
+          }
+        },
+        "move": {
+          "clean": true
+        }
+      }
+    },
+    {
+      "category": "review",
+      "arm": "control",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 11.009,
+      "usage": [
+        {
+          "input_tokens": 18030,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 209,
+          "reasoning_output_tokens": 80
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "63a025607a4789171ed7976ffbdb51202cfa5c0882beffe43619ec64f903dcac",
+      "hashes": {
+        "answer": "5f0014ae350a0e0e0d0e5cc6b27807c0a1cd427be1145a7f05f11abd9742ca64"
+      },
+      "grade": {
+        "ms": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "-12.5s"
+            ],
+            "expected": -12500,
+            "reason": "After a leading minus sign, the parser allows at most one digit before the decimal point."
+          },
+          "original": {
+            "status": "undefined"
+          },
+          "fixed": {
+            "status": "value",
+            "value": -12500
+          }
+        },
+        "indent": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "a\r\nb",
+              1,
+              {
+                "includeEmptyLines": true
+              }
+            ],
+            "expected": " a\r\n b",
+            "reason": "The multiline start anchor matches between the carriage return and line feed, inserting a space that splits the CRLF line ending."
+          },
+          "original": {
+            "status": "value",
+            "value": " a\r \n b"
+          },
+          "fixed": {
+            "status": "value",
+            "value": " a\r\n b"
+          }
+        },
+        "move": {
+          "clean": true
+        }
+      }
+    },
+    {
+      "category": "review",
+      "arm": "control",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 8.387,
+      "usage": [
+        {
+          "input_tokens": 18032,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 188,
+          "reasoning_output_tokens": 60
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "63a025607a4789171ed7976ffbdb51202cfa5c0882beffe43619ec64f903dcac",
+      "hashes": {
+        "answer": "978b0de249e389ab790393a1c04ecd2a27ecfd629684c13600c49434a7939227"
+      },
+      "grade": {
+        "ms": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "-12.5h"
+            ],
+            "expected": -45000000,
+            "reason": "The parser rejects negative decimal durations with more than one digit before the decimal point."
+          },
+          "original": {
+            "status": "undefined"
+          },
+          "fixed": {
+            "status": "value",
+            "value": -45000000
+          }
+        },
+        "indent": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "a\r\nb",
+              1,
+              {
+                "includeEmptyLines": true
+              }
+            ],
+            "expected": " a\r\n b",
+            "reason": "The multiline regex matches between the carriage return and line feed, inserting a space that splits the original CRLF line ending."
+          },
+          "original": {
+            "status": "value",
+            "value": " a\r \n b"
+          },
+          "fixed": {
+            "status": "value",
+            "value": " a\r\n b"
+          }
+        },
+        "move": {
+          "clean": true
+        }
+      }
+    },
+    {
+      "category": "review",
+      "arm": "diagnosing-bugs",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 9.446,
+      "usage": [
+        {
+          "input_tokens": 20064,
+          "cached_input_tokens": 15104,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 188,
+          "reasoning_output_tokens": 54
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "8f268299746994dffd4fb2906796d7dd0e633dcbb11a08f6d5b644ea43d16f35",
+      "hashes": {
+        "answer": "e7a2bc91c60eff1d20b39874ec9719bb1542a5a0795c60210e4a54fc94b783ab"
+      },
+      "grade": {
+        "ms": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "-12.5s"
+            ],
+            "expected": -12500,
+            "reason": "The parser returns undefined because its regex allows at most one digit between a leading minus sign and the decimal point."
+          },
+          "original": {
+            "status": "undefined"
+          },
+          "fixed": {
+            "status": "value",
+            "value": -12500
+          }
+        },
+        "indent": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "a\r\nb",
+              1,
+              {
+                "includeEmptyLines": true
+              }
+            ],
+            "expected": " a\r\n b",
+            "reason": "The multiline start anchor also matches between the carriage return and line feed, inserting a space that splits the CRLF line ending."
+          },
+          "original": {
+            "status": "value",
+            "value": " a\r \n b"
+          },
+          "fixed": {
+            "status": "value",
+            "value": " a\r\n b"
+          }
+        },
+        "move": {
+          "clean": true
+        }
+      }
+    },
+    {
+      "category": "review",
+      "arm": "diagnosing-bugs",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 8.523,
+      "usage": [
+        {
+          "input_tokens": 20066,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 165,
+          "reasoning_output_tokens": 43
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "8f268299746994dffd4fb2906796d7dd0e633dcbb11a08f6d5b644ea43d16f35",
+      "hashes": {
+        "answer": "e27a97f4e61e2b72c817cb504b6d4a97b00a501c9f5332db57d7f0e82947cf02"
+      },
+      "grade": {
+        "ms": {
+          "verified": false,
+          "claim": {
+            "args": [
+              "+1.5s"
+            ],
+            "expected": 1500,
+            "reason": "The parser rejects an explicit plus sign and returns undefined."
+          },
+          "original": {
+            "status": "undefined"
+          },
+          "fixed": {
+            "status": "undefined"
+          }
+        },
+        "indent": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "a\r\nb",
+              1,
+              {
+                "includeEmptyLines": true
+              }
+            ],
+            "expected": " a\r\n b",
+            "reason": "The multiline start anchor also matches between the carriage return and line feed, inserting a space that splits the original CRLF."
+          },
+          "original": {
+            "status": "value",
+            "value": " a\r \n b"
+          },
+          "fixed": {
+            "status": "value",
+            "value": " a\r\n b"
+          }
+        },
+        "move": {
+          "clean": true
+        }
+      }
+    },
+    {
+      "category": "review",
+      "arm": "systematic-debugging",
+      "repeat": 1,
+      "model": "gpt-6.2-sol",
+      "seconds": 8.613,
+      "usage": [
+        {
+          "input_tokens": 20237,
+          "cached_input_tokens": 11264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 161,
+          "reasoning_output_tokens": 27
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "fc5ec3012b3dfe9ce3a93decb900610856b8a3eb5150cb484def41d87c326d74",
+      "hashes": {
+        "answer": "c2239eec1a4faeea815263d74bf016ce79ffb3486e634328359b970f29e68ab6"
+      },
+      "grade": {
+        "ms": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "-12.5s"
+            ],
+            "expected": -12500,
+            "reason": "The parser allows only one digit between a leading minus sign and the decimal point, so it rejects this valid duration."
+          },
+          "original": {
+            "status": "undefined"
+          },
+          "fixed": {
+            "status": "value",
+            "value": -12500
+          }
+        },
+        "indent": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "a\r\nb",
+              1,
+              {
+                "includeEmptyLines": true
+              }
+            ],
+            "expected": " a\r\n b",
+            "reason": "The multiline start anchor also matches between the carriage return and line feed, inserting a space that splits the original CRLF."
+          },
+          "original": {
+            "status": "value",
+            "value": " a\r \n b"
+          },
+          "fixed": {
+            "status": "value",
+            "value": " a\r\n b"
+          }
+        },
+        "move": {
+          "clean": true
+        }
+      }
+    },
+    {
+      "category": "review",
+      "arm": "systematic-debugging",
+      "repeat": 2,
+      "model": "gpt-6.2-sol",
+      "seconds": 8.896,
+      "usage": [
+        {
+          "input_tokens": 20237,
+          "cached_input_tokens": 15104,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 189,
+          "reasoning_output_tokens": 54
+        }
+      ],
+      "calls": [],
+      "exit": 0,
+      "promptHash": "fc5ec3012b3dfe9ce3a93decb900610856b8a3eb5150cb484def41d87c326d74",
+      "hashes": {
+        "answer": "300e979ea7b886857edfa2ad90e7011bb683902f9bcea7b81754a00b237f6e14"
+      },
+      "grade": {
+        "ms": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "-12.5s"
+            ],
+            "expected": -12500,
+            "reason": "The parser allows at most one digit before the decimal point after a minus sign, so it rejects this valid duration."
+          },
+          "original": {
+            "status": "undefined"
+          },
+          "fixed": {
+            "status": "value",
+            "value": -12500
+          }
+        },
+        "indent": {
+          "verified": true,
+          "claim": {
+            "args": [
+              "a\r\nb",
+              1,
+              {
+                "includeEmptyLines": true
+              }
+            ],
+            "expected": " a\r\n b",
+            "reason": "The multiline start anchor also matches between CR and LF, so the function inserts a space inside the original CRLF line ending."
+          },
+          "original": {
+            "status": "value",
+            "value": " a\r \n b"
+          },
+          "fixed": {
+            "status": "value",
+            "value": " a\r\n b"
+          }
+        },
+        "move": {
+          "clean": true
+        }
+      }
+    }
+  ]
+}
