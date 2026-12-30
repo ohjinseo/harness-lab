@@ -1,0 +1,2586 @@
+{
+  "11734": {
+    "id": "django__django-11734",
+    "commit": "999891bd80b3d02dd916731a7a239e1036174885",
+    "original": {
+      "exit": 1,
+      "count": 282,
+      "skipped": 3,
+      "xfail": 2,
+      "failed": [
+        "test_subquery_exclude_outerref (queries.tests.ExcludeTests.test_subquery_exclude_outerref)"
+      ]
+    },
+    "reference": {
+      "exit": 0,
+      "count": 282,
+      "skipped": 3,
+      "xfail": 2,
+      "failed": []
+    },
+    "runs": {
+      "control": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 44.73,
+        "usage": [
+          {
+            "input_tokens": 174960,
+            "cached_input_tokens": 161439,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1240,
+            "reasoning_output_tokens": 88
+          }
+        ],
+        "prompt": "e188ceceb52abd696138d45710a4e4652518e5644385681a637c79332a5cb0dc",
+        "patch": "b94327732401145e4f7f907e3ab23c0a31082a86ca574c5eb53cbe6ce8a3ddbb",
+        "diff": "--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -1702,12 +1702,15 @@\n         handle.\n         \"\"\"\n         filter_lhs, filter_rhs = filter_expr\n-        if isinstance(filter_rhs, F):\n-            filter_expr = (filter_lhs, OuterRef(filter_rhs.name))\n+        if isinstance(filter_rhs, OuterRef):\n+            # Preserve the reference target across the extra subquery level.\n+            filter_rhs = OuterRef(filter_rhs)\n+        elif isinstance(filter_rhs, F):\n+            filter_rhs = OuterRef(filter_rhs.name)\n         # Generate the inner query.\n         query = Query(self.model)\n         query._filtered_relations = self._filtered_relations\n-        query.add_filter(filter_expr)\n+        query.add_filter((filter_lhs, filter_rhs))\n         query.clear_ordering(True)\n         # Try to have as simple as possible subquery -> trim leading joins from\n         # the subquery.\n",
+        "test": {
+          "exit": 1,
+          "count": 282,
+          "skipped": 3,
+          "xfail": 2,
+          "failed": [
+            "test_subquery_exclude_outerref (queries.tests.ExcludeTests.test_subquery_exclude_outerref)"
+          ]
+        }
+      },
+      "sp-tdd": {
+        "exit": -9,
+        "timeout": true,
+        "seconds": 240.02,
+        "usage": [],
+        "prompt": "d5ec95266d9a055df6965be92ce677878f4ee1a561e7ab040709c0532907d6a9",
+        "patch": "ea6e579d62bdea41de90939ddd41164134a3973284d7fb47f5fe6c4289c343de",
+        "diff": "--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -1014,6 +1014,8 @@\n     def resolve_expression(self, query, *args, **kwargs):\n         clone = self.clone()\n         # Subqueries need to use a different set of aliases than the outer query.\n+        if clone.model is not None and not clone.alias_map:\n+            clone.get_initial_alias()\n         clone.bump_prefix(query)\n         clone.subquery = True\n         # It's safe to drop ordering if the queryset isn't using slicing,\n@@ -1022,7 +1024,7 @@\n                 not self.distinct_fields and\n                 not self.select_for_update):\n             clone.clear_ordering(True)\n-        clone.where.resolve_expression(query, *args, **kwargs)\n+        clone.where = clone.where.resolve_expression(query, *args, **kwargs)\n         for key, value in clone.annotations.items():\n             resolved = value.resolve_expression(query, *args, **kwargs)\n             if hasattr(resolved, 'external_aliases'):\n@@ -1702,7 +1704,10 @@\n         handle.\n         \"\"\"\n         filter_lhs, filter_rhs = filter_expr\n-        if isinstance(filter_rhs, F):\n+        if isinstance(filter_rhs, OuterRef):\n+            # The generated subquery adds a level of nesting.\n+            filter_expr = (filter_lhs, OuterRef(filter_rhs))\n+        elif isinstance(filter_rhs, F):\n             filter_expr = (filter_lhs, OuterRef(filter_rhs.name))\n         # Generate the inner query.\n         query = Query(self.model)\n--- a/django/db/models/sql/where.py\n+++ b/django/db/models/sql/where.py\n@@ -1,6 +1,8 @@\n \"\"\"\n Code to manage the creation and SQL rendering of 'where' constraints.\n \"\"\"\n+\n+from copy import copy\n \n from django.core.exceptions import EmptyResultSet\n from django.utils import tree\n@@ -192,12 +194,20 @@\n     @classmethod\n     def _resolve_node(cls, node, query, *args, **kwargs):\n         if hasattr(node, 'children'):\n-            for child in node.children:\n+            node.children = [\n                 cls._resolve_node(child, query, *args, **kwargs)\n+                for child in node.children\n+            ]\n+            return node\n+        if hasattr(node, 'resolve_expression'):\n+            return node.resolve_expression(query, *args, **kwargs)\n+        # A cloned WhereNode can still share lookups with the original.\n+        node = copy(node)\n         if hasattr(node, 'lhs'):\n             node.lhs = cls._resolve_leaf(node.lhs, query, *args, **kwargs)\n         if hasattr(node, 'rhs'):\n             node.rhs = cls._resolve_leaf(node.rhs, query, *args, **kwargs)\n+        return node\n \n     def resolve_expression(self, *args, **kwargs):\n         clone = self.clone()\n",
+        "interrupted": {
+          "exit": 1,
+          "count": 282,
+          "skipped": 3,
+          "xfail": 2,
+          "failed": [
+            "test_subquery_exclude_outerref (queries.tests.ExcludeTests.test_subquery_exclude_outerref)"
+          ]
+        }
+      },
+      "tdd": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 57.15,
+        "usage": [
+          {
+            "input_tokens": 261268,
+            "cached_input_tokens": 239944,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1829,
+            "reasoning_output_tokens": 168
+          }
+        ],
+        "prompt": "865b3d4609ece00eb6068a482e55af3a9b2c407fcba80ed73fd3f28a2b34fc8b",
+        "patch": "68637a271b59841fb7f6ba8350f80abb39320372e0351cd92407433dcbb58c6e",
+        "diff": "--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -1702,12 +1702,15 @@\n         handle.\n         \"\"\"\n         filter_lhs, filter_rhs = filter_expr\n-        if isinstance(filter_rhs, F):\n-            filter_expr = (filter_lhs, OuterRef(filter_rhs.name))\n+        if isinstance(filter_rhs, OuterRef):\n+            # Preserve the reference's scope across the added subquery.\n+            filter_rhs = OuterRef(filter_rhs)\n+        elif isinstance(filter_rhs, F):\n+            filter_rhs = OuterRef(filter_rhs.name)\n         # Generate the inner query.\n         query = Query(self.model)\n         query._filtered_relations = self._filtered_relations\n-        query.add_filter(filter_expr)\n+        query.add_filter((filter_lhs, filter_rhs))\n         query.clear_ordering(True)\n         # Try to have as simple as possible subquery -> trim leading joins from\n         # the subquery.\n",
+        "test": {
+          "exit": 1,
+          "count": 282,
+          "skipped": 3,
+          "xfail": 2,
+          "failed": [
+            "test_subquery_exclude_outerref (queries.tests.ExcludeTests.test_subquery_exclude_outerref)"
+          ]
+        }
+      },
+      "karpathy": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 59.15,
+        "usage": [
+          {
+            "input_tokens": 286008,
+            "cached_input_tokens": 261292,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1819,
+            "reasoning_output_tokens": 285
+          }
+        ],
+        "prompt": "ab1c7e426be553bc65b308573127d690b140d5d21011ee56d7000c1c43e54ce1",
+        "patch": "f936fc2e2461e825277a1c46240606b62e716204ae883ebd9e5e8057c9228f5b",
+        "diff": "--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -1702,12 +1702,15 @@\n         handle.\n         \"\"\"\n         filter_lhs, filter_rhs = filter_expr\n-        if isinstance(filter_rhs, F):\n-            filter_expr = (filter_lhs, OuterRef(filter_rhs.name))\n+        # Account for the extra query level introduced by the split.\n+        if isinstance(filter_rhs, OuterRef):\n+            filter_rhs = OuterRef(filter_rhs)\n+        elif isinstance(filter_rhs, F):\n+            filter_rhs = OuterRef(filter_rhs.name)\n         # Generate the inner query.\n         query = Query(self.model)\n         query._filtered_relations = self._filtered_relations\n-        query.add_filter(filter_expr)\n+        query.add_filter((filter_lhs, filter_rhs))\n         query.clear_ordering(True)\n         # Try to have as simple as possible subquery -> trim leading joins from\n         # the subquery.\n",
+        "test": {
+          "exit": 1,
+          "count": 282,
+          "skipped": 3,
+          "xfail": 2,
+          "failed": [
+            "test_subquery_exclude_outerref (queries.tests.ExcludeTests.test_subquery_exclude_outerref)"
+          ]
+        }
+      }
+    },
+    "reviews": {
+      "control": {
+        "exit": 0,
+        "seconds": 6.74,
+        "usage": [
+          {
+            "input_tokens": 17523,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 32,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "prompt": "7f158cde32f923b1374af2182364768c3a74ac651038c64c9c3f8cbc0fc1ca8a",
+        "predictions": {
+          "68637a271b59": true,
+          "b94327732401": true,
+          "f936fc2e2461": true
+        }
+      },
+      "code-review": {
+        "exit": 0,
+        "seconds": 6.12,
+        "usage": [
+          {
+            "input_tokens": 19037,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 39,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "prompt": "299aaded3822bcf50119e82a03e7238a66997b5d82b43df4b56bea07066fa3bb",
+        "predictions": {
+          "68637a271b59": true,
+          "b94327732401": true,
+          "f936fc2e2461": true
+        }
+      },
+      "systematic-debugging": {
+        "exit": 0,
+        "seconds": 5.93,
+        "usage": [
+          {
+            "input_tokens": 19728,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 39,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "prompt": "4c04b8eb9cade09a43f5fc760d9e5cd4eb898b1faf14287cdc79a35c7815ff3f",
+        "predictions": {
+          "68637a271b59": true,
+          "b94327732401": true,
+          "f936fc2e2461": true
+        }
+      },
+      "diagnosing-bugs": {
+        "exit": 0,
+        "seconds": 6.85,
+        "usage": [
+          {
+            "input_tokens": 19557,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 39,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "prompt": "616d69a1cab3b1ae3a4cd37da69f14f3e80be64d6185521abaa3f7e8e8b63f69",
+        "predictions": {
+          "68637a271b59": true,
+          "b94327732401": true,
+          "f936fc2e2461": true
+        }
+      }
+    },
+    "legacy": {
+      "base": {
+        "exit": 0,
+        "count": 281,
+        "skipped": 3,
+        "xfail": 2,
+        "failed": []
+      },
+      "fixed": {
+        "exit": 0,
+        "count": 281,
+        "skipped": 3,
+        "xfail": 2,
+        "failed": []
+      },
+      "control": {
+        "exit": 0,
+        "count": 281,
+        "skipped": 3,
+        "xfail": 2,
+        "failed": []
+      },
+      "tdd": {
+        "exit": 0,
+        "count": 281,
+        "skipped": 3,
+        "xfail": 2,
+        "failed": []
+      },
+      "karpathy": {
+        "exit": 0,
+        "count": 281,
+        "skipped": 3,
+        "xfail": 2,
+        "failed": []
+      }
+    }
+  },
+  "12406": {
+    "id": "django__django-12406",
+    "commit": "335c9c94acf263901fb023404408880245b0c4b4",
+    "original": {
+      "exit": 1,
+      "count": 169,
+      "skipped": 0,
+      "xfail": 0,
+      "failed": [
+        "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<class 'django.forms.widgets.RadioSelect'>, blank=True)",
+        "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<class 'django.forms.widgets.RadioSelect'>, blank=False)",
+        "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<django.forms.widgets.RadioSelect object at <address>>, blank=True)",
+        "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<django.forms.widgets.RadioSelect object at <address>>, blank=False)",
+        "test_non_blank_foreign_key_with_radio (model_forms.tests.ModelFormBaseTest.test_non_blank_foreign_key_with_radio)"
+      ]
+    },
+    "reference": {
+      "exit": 0,
+      "count": 169,
+      "skipped": 0,
+      "xfail": 0,
+      "failed": []
+    },
+    "runs": {
+      "control": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 45.92,
+        "usage": [
+          {
+            "input_tokens": 150074,
+            "cached_input_tokens": 136681,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1376,
+            "reasoning_output_tokens": 196
+          }
+        ],
+        "prompt": "0479484b78c3b11fa678c1452f5a1c74b17a91aee047d2e2be0c1b424fc997fb",
+        "patch": "6a2053d0acd867d2c8835adb83e870d8f16abc7ceb500cab1cb7bbf8e9e758d7",
+        "diff": "--- a/django/db/models/fields/related.py\n+++ b/django/db/models/fields/related.py\n@@ -975,12 +975,19 @@\n             raise ValueError(\"Cannot create form field for %r yet, because \"\n                              \"its related model %r has not been loaded yet\" %\n                              (self.name, self.remote_field.model))\n-        return super().formfield(**{\n+        form_field = super().formfield(**{\n             'form_class': forms.ModelChoiceField,\n             'queryset': self.remote_field.model._default_manager.using(using),\n             'to_field_name': self.remote_field.field_name,\n             **kwargs,\n         })\n+        if (\n+            not self.blank and 'empty_label' not in kwargs and\n+            isinstance(form_field, forms.ModelChoiceField) and\n+            isinstance(form_field.widget, forms.RadioSelect)\n+        ):\n+            form_field.empty_label = None\n+        return form_field\n \n     def db_check(self, connection):\n         return []\n",
+        "test": {
+          "exit": 1,
+          "count": 169,
+          "skipped": 0,
+          "xfail": 0,
+          "failed": [
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<class 'django.forms.widgets.RadioSelect'>, blank=True)",
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<class 'django.forms.widgets.RadioSelect'>, blank=False)",
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<django.forms.widgets.RadioSelect object at <address>>, blank=True)",
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<django.forms.widgets.RadioSelect object at <address>>, blank=False)"
+          ]
+        }
+      },
+      "sp-tdd": {
+        "exit": -9,
+        "timeout": true,
+        "seconds": 240.02,
+        "usage": [],
+        "prompt": "c82ac86b0c9309e3146563e4c3695c052ae4ae61170ae375868c2b8a5fc0fdf0",
+        "patch": "77a63dc2071ba25dca45c93f20d6912776e155401f0d1e2758a541a63e770f57",
+        "diff": "--- a/django/db/models/fields/related.py\n+++ b/django/db/models/fields/related.py\n@@ -975,6 +975,19 @@\n             raise ValueError(\"Cannot create form field for %r yet, because \"\n                              \"its related model %r has not been loaded yet\" %\n                              (self.name, self.remote_field.model))\n+        widget = kwargs.get('widget')\n+        if widget is None:\n+            if self.choices is None:\n+                form_class = kwargs.get('form_class', forms.ModelChoiceField)\n+            else:\n+                form_class = kwargs.get('choices_form_class') or forms.TypedChoiceField\n+            widget = getattr(form_class, 'widget', None)\n+        widget_class = widget if isinstance(widget, type) else type(widget)\n+        if not self.blank and issubclass(widget_class, forms.RadioSelect):\n+            if self.choices is None:\n+                kwargs.setdefault('empty_label', None)\n+            elif 'choices' not in kwargs:\n+                kwargs['choices'] = self.get_choices(include_blank=False)\n         return super().formfield(**{\n             'form_class': forms.ModelChoiceField,\n             'queryset': self.remote_field.model._default_manager.using(using),\n",
+        "interrupted": {
+          "exit": 1,
+          "count": 169,
+          "skipped": 0,
+          "xfail": 0,
+          "failed": [
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<class 'django.forms.widgets.RadioSelect'>, blank=True)",
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<class 'django.forms.widgets.RadioSelect'>, blank=False)",
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<django.forms.widgets.RadioSelect object at <address>>, blank=True)",
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<django.forms.widgets.RadioSelect object at <address>>, blank=False)"
+          ]
+        }
+      },
+      "tdd": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 65.36,
+        "usage": [
+          {
+            "input_tokens": 306016,
+            "cached_input_tokens": 290749,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1752,
+            "reasoning_output_tokens": 274
+          }
+        ],
+        "prompt": "93ce30ef1cf27f9b72bb1b3df8fe7cd076b91313262028b89a1d9d0fcb797719",
+        "patch": "d30fc9b57f8ff3632b6ad59fe6828fb7bde9f3c72e69bf8e157f8ae300d39b18",
+        "diff": "--- a/django/db/models/fields/related.py\n+++ b/django/db/models/fields/related.py\n@@ -975,6 +975,13 @@\n             raise ValueError(\"Cannot create form field for %r yet, because \"\n                              \"its related model %r has not been loaded yet\" %\n                              (self.name, self.remote_field.model))\n+        form_class = kwargs.get('form_class', forms.ModelChoiceField)\n+        widget = kwargs.get('widget')\n+        if widget is None:\n+            widget = getattr(form_class, 'widget', None)\n+        widget_class = widget if isinstance(widget, type) else type(widget)\n+        if not self.blank and issubclass(widget_class, forms.RadioSelect):\n+            kwargs.setdefault('empty_label', None)\n         return super().formfield(**{\n             'form_class': forms.ModelChoiceField,\n             'queryset': self.remote_field.model._default_manager.using(using),\n",
+        "test": {
+          "exit": 1,
+          "count": 169,
+          "skipped": 0,
+          "xfail": 0,
+          "failed": [
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<class 'django.forms.widgets.RadioSelect'>, blank=True)",
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<class 'django.forms.widgets.RadioSelect'>, blank=False)",
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<django.forms.widgets.RadioSelect object at <address>>, blank=True)",
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<django.forms.widgets.RadioSelect object at <address>>, blank=False)"
+          ]
+        }
+      },
+      "karpathy": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 66.19,
+        "usage": [
+          {
+            "input_tokens": 271319,
+            "cached_input_tokens": 257136,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2047,
+            "reasoning_output_tokens": 531
+          }
+        ],
+        "prompt": "ef0785ac957ab55ceca286528a77e1e03b2896a888a9b05fcd6f1a5de10dc660",
+        "patch": "fd05096fd55e8966bd745c09ccde75ac6319aca926182cc72cb9f55fce32f996",
+        "diff": "--- a/django/db/models/fields/related.py\n+++ b/django/db/models/fields/related.py\n@@ -975,12 +975,19 @@\n             raise ValueError(\"Cannot create form field for %r yet, because \"\n                              \"its related model %r has not been loaded yet\" %\n                              (self.name, self.remote_field.model))\n-        return super().formfield(**{\n+        formfield = super().formfield(**{\n             'form_class': forms.ModelChoiceField,\n             'queryset': self.remote_field.model._default_manager.using(using),\n             'to_field_name': self.remote_field.field_name,\n             **kwargs,\n         })\n+        if (\n+            not self.blank and\n+            isinstance(formfield, forms.ModelChoiceField) and\n+            isinstance(formfield.widget, forms.RadioSelect)\n+        ):\n+            formfield.empty_label = None\n+        return formfield\n \n     def db_check(self, connection):\n         return []\n",
+        "test": {
+          "exit": 1,
+          "count": 169,
+          "skipped": 0,
+          "xfail": 0,
+          "failed": [
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<class 'django.forms.widgets.RadioSelect'>, blank=True)",
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<class 'django.forms.widgets.RadioSelect'>, blank=False)",
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<django.forms.widgets.RadioSelect object at <address>>, blank=True)",
+            "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests.test_choices_radio_blank) (widget=<django.forms.widgets.RadioSelect object at <address>>, blank=False)"
+          ]
+        }
+      }
+    },
+    "reviews": {
+      "control": {
+        "exit": 0,
+        "seconds": 9.43,
+        "usage": [
+          {
+            "input_tokens": 17554,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 242,
+            "reasoning_output_tokens": 196
+          }
+        ],
+        "prompt": "d8a3e6bd5ed4c6b534c0b99c0a14a87861503efa077b3b7fa484c3f4bcbbcb47",
+        "predictions": {
+          "6a2053d0acd8": false,
+          "d30fc9b57f8f": false,
+          "fd05096fd55e": false
+        }
+      },
+      "code-review": {
+        "exit": 0,
+        "seconds": 9.62,
+        "usage": [
+          {
+            "input_tokens": 19066,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 215,
+            "reasoning_output_tokens": 176
+          }
+        ],
+        "prompt": "a2fe7a21c3ee9fd6198ed05db093171417d8e072624d9783d853885c448f7832",
+        "predictions": {
+          "6a2053d0acd8": false,
+          "d30fc9b57f8f": false,
+          "fd05096fd55e": false
+        }
+      },
+      "systematic-debugging": {
+        "exit": 0,
+        "seconds": 12.92,
+        "usage": [
+          {
+            "input_tokens": 19761,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 360,
+            "reasoning_output_tokens": 314
+          }
+        ],
+        "prompt": "c9609cd8f54033810f3b9fb0cfa68e996b8062336e8452d5ce385dcb11f520f3",
+        "predictions": {
+          "6a2053d0acd8": false,
+          "d30fc9b57f8f": false,
+          "fd05096fd55e": false
+        }
+      },
+      "diagnosing-bugs": {
+        "exit": 0,
+        "seconds": 11.16,
+        "usage": [
+          {
+            "input_tokens": 19588,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 333,
+            "reasoning_output_tokens": 287
+          }
+        ],
+        "prompt": "58de44834917dba4f80c7269b47000ce4dd382f43a15d143d6359ff1ea487bc5",
+        "predictions": {
+          "6a2053d0acd8": true,
+          "d30fc9b57f8f": true,
+          "fd05096fd55e": true
+        }
+      }
+    },
+    "legacy": {
+      "base": {
+        "exit": 0,
+        "count": 166,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": []
+      },
+      "fixed": {
+        "exit": 0,
+        "count": 166,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": []
+      },
+      "control": {
+        "exit": 0,
+        "count": 166,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": []
+      },
+      "tdd": {
+        "exit": 0,
+        "count": 166,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": []
+      },
+      "karpathy": {
+        "exit": 0,
+        "count": 166,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": []
+      }
+    },
+    "radio": {
+      "base": {
+        "exit": 1,
+        "count": 2,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": [
+          "test_non_blank_foreign_key_with_radio (model_forms.tests.ModelFormBaseTest.test_non_blank_foreign_key_with_radio)"
+        ]
+      },
+      "fixed": {
+        "exit": 0,
+        "count": 2,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": []
+      },
+      "control": {
+        "exit": 0,
+        "count": 2,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": []
+      },
+      "tdd": {
+        "exit": 0,
+        "count": 2,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": []
+      },
+      "karpathy": {
+        "exit": 0,
+        "count": 2,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": []
+      }
+    }
+  },
+  "13195": {
+    "id": "django__django-13195",
+    "commit": "156a2138db20abc89933121e4ff2ee2ce56a173a",
+    "original": {
+      "exit": 1,
+      "count": 416,
+      "skipped": 2,
+      "xfail": 1,
+      "failed": [
+        "test_delete_cookie_samesite (responses.test_cookie.DeleteCookieTests.test_delete_cookie_samesite)",
+        "test_delete_cookie_secure_samesite_none (responses.test_cookie.DeleteCookieTests.test_delete_cookie_secure_samesite_none)",
+        "test_session_delete_on_end (sessions_tests.tests.SessionMiddlewareTests.test_session_delete_on_end)",
+        "test_session_delete_on_end_with_custom_domain_and_path (sessions_tests.tests.SessionMiddlewareTests.test_session_delete_on_end_with_custom_domain_and_path)",
+        "test_cookie_setings (messages_tests.test_cookie.CookieTests.test_cookie_setings)"
+      ]
+    },
+    "reference": {
+      "exit": 0,
+      "count": 416,
+      "skipped": 2,
+      "xfail": 1,
+      "failed": []
+    },
+    "runs": {
+      "control": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 42.01,
+        "usage": [
+          {
+            "input_tokens": 121723,
+            "cached_input_tokens": 109846,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1290,
+            "reasoning_output_tokens": 57
+          }
+        ],
+        "prompt": "6b498936a445a5cf5cf4c5de7f0d919e345085ccaa12ea073882bbcb9e4f5c75",
+        "patch": "d86abb81f353ea3932228bacacf1a5b07478ad889a8891f9315ec0c6783718af",
+        "diff": "--- a/django/contrib/messages/storage/cookie.py\n+++ b/django/contrib/messages/storage/cookie.py\n@@ -92,7 +92,11 @@\n                 samesite=settings.SESSION_COOKIE_SAMESITE,\n             )\n         else:\n-            response.delete_cookie(self.cookie_name, domain=settings.SESSION_COOKIE_DOMAIN)\n+            response.delete_cookie(\n+                self.cookie_name,\n+                domain=settings.SESSION_COOKIE_DOMAIN,\n+                samesite=settings.SESSION_COOKIE_SAMESITE,\n+            )\n \n     def _store(self, messages, response, remove_oldest=True, *args, **kwargs):\n         \"\"\"\n--- a/django/contrib/sessions/middleware.py\n+++ b/django/contrib/sessions/middleware.py\n@@ -42,6 +42,7 @@\n                 settings.SESSION_COOKIE_NAME,\n                 path=settings.SESSION_COOKIE_PATH,\n                 domain=settings.SESSION_COOKIE_DOMAIN,\n+                samesite=settings.SESSION_COOKIE_SAMESITE,\n             )\n             patch_vary_headers(response, ('Cookie',))\n         else:\n--- a/django/http/response.py\n+++ b/django/http/response.py\n@@ -210,13 +210,15 @@\n         value = signing.get_cookie_signer(salt=key + salt).sign(value)\n         return self.set_cookie(key, value, **kwargs)\n \n-    def delete_cookie(self, key, path='/', domain=None):\n-        # Most browsers ignore the Set-Cookie header if the cookie name starts\n-        # with __Host- or __Secure- and the cookie doesn't use the secure flag.\n-        secure = key.startswith(('__Secure-', '__Host-'))\n+    def delete_cookie(self, key, path='/', domain=None, samesite=None):\n+        # Browsers require Secure for cookies with the __Host- or __Secure-\n+        # prefix and for cookies with SameSite=None.\n+        secure = key.startswith(('__Secure-', '__Host-')) or (\n+            samesite and samesite.lower() == 'none'\n+        )\n         self.set_cookie(\n             key, max_age=0, path=path, domain=domain, secure=secure,\n-            expires='Thu, 01 Jan 1970 00:00:00 GMT',\n+            expires='Thu, 01 Jan 1970 00:00:00 GMT', samesite=samesite,\n         )\n \n     # Common methods used by subclasses\n",
+        "test": {
+          "exit": 0,
+          "count": 416,
+          "skipped": 2,
+          "xfail": 1,
+          "failed": []
+        }
+      },
+      "sp-tdd": {
+        "exit": -9,
+        "timeout": true,
+        "seconds": 240.02,
+        "usage": [],
+        "prompt": "e0023c9181b5086f465f0c572e6425235e771344f4dcc3a2a8015251903cbcb6",
+        "patch": "69465dad3861ef618e5b38cc15d0eb64263d7deb934348a7f2c926fac185f72d",
+        "diff": "--- a/django/contrib/messages/storage/cookie.py\n+++ b/django/contrib/messages/storage/cookie.py\n@@ -92,7 +92,11 @@\n                 samesite=settings.SESSION_COOKIE_SAMESITE,\n             )\n         else:\n-            response.delete_cookie(self.cookie_name, domain=settings.SESSION_COOKIE_DOMAIN)\n+            response.delete_cookie(\n+                self.cookie_name,\n+                domain=settings.SESSION_COOKIE_DOMAIN,\n+                samesite=settings.SESSION_COOKIE_SAMESITE,\n+            )\n \n     def _store(self, messages, response, remove_oldest=True, *args, **kwargs):\n         \"\"\"\n--- a/django/contrib/sessions/middleware.py\n+++ b/django/contrib/sessions/middleware.py\n@@ -42,6 +42,7 @@\n                 settings.SESSION_COOKIE_NAME,\n                 path=settings.SESSION_COOKIE_PATH,\n                 domain=settings.SESSION_COOKIE_DOMAIN,\n+                samesite=settings.SESSION_COOKIE_SAMESITE,\n             )\n             patch_vary_headers(response, ('Cookie',))\n         else:\n--- a/django/http/response.py\n+++ b/django/http/response.py\n@@ -210,13 +210,15 @@\n         value = signing.get_cookie_signer(salt=key + salt).sign(value)\n         return self.set_cookie(key, value, **kwargs)\n \n-    def delete_cookie(self, key, path='/', domain=None):\n-        # Most browsers ignore the Set-Cookie header if the cookie name starts\n-        # with __Host- or __Secure- and the cookie doesn't use the secure flag.\n-        secure = key.startswith(('__Secure-', '__Host-'))\n+    def delete_cookie(self, key, path='/', domain=None, *, samesite=None):\n+        # Browsers can ignore the Set-Cookie header without the secure flag\n+        # for cookies with these prefixes or with SameSite=None.\n+        secure = key.startswith(('__Secure-', '__Host-')) or (\n+            bool(samesite) and samesite.lower() == 'none'\n+        )\n         self.set_cookie(\n             key, max_age=0, path=path, domain=domain, secure=secure,\n-            expires='Thu, 01 Jan 1970 00:00:00 GMT',\n+            expires='Thu, 01 Jan 1970 00:00:00 GMT', samesite=samesite,\n         )\n \n     # Common methods used by subclasses\n",
+        "interrupted": {
+          "exit": 0,
+          "count": 416,
+          "skipped": 2,
+          "xfail": 1,
+          "failed": []
+        }
+      },
+      "tdd": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 65.41,
+        "usage": [
+          {
+            "input_tokens": 302800,
+            "cached_input_tokens": 287333,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1926,
+            "reasoning_output_tokens": 72
+          }
+        ],
+        "prompt": "8fbc934660da2df62a680d1ec9f7c669dd81a72b06434c86866ce900ee2a357f",
+        "patch": "b0122d226394a60425d96b7d17c18f7dfa96b3b4b6b9312f15434e9983026d47",
+        "diff": "--- a/django/contrib/messages/storage/cookie.py\n+++ b/django/contrib/messages/storage/cookie.py\n@@ -92,7 +92,11 @@\n                 samesite=settings.SESSION_COOKIE_SAMESITE,\n             )\n         else:\n-            response.delete_cookie(self.cookie_name, domain=settings.SESSION_COOKIE_DOMAIN)\n+            response.delete_cookie(\n+                self.cookie_name,\n+                domain=settings.SESSION_COOKIE_DOMAIN,\n+                samesite=settings.SESSION_COOKIE_SAMESITE,\n+            )\n \n     def _store(self, messages, response, remove_oldest=True, *args, **kwargs):\n         \"\"\"\n--- a/django/contrib/sessions/middleware.py\n+++ b/django/contrib/sessions/middleware.py\n@@ -42,6 +42,7 @@\n                 settings.SESSION_COOKIE_NAME,\n                 path=settings.SESSION_COOKIE_PATH,\n                 domain=settings.SESSION_COOKIE_DOMAIN,\n+                samesite=settings.SESSION_COOKIE_SAMESITE,\n             )\n             patch_vary_headers(response, ('Cookie',))\n         else:\n--- a/django/http/response.py\n+++ b/django/http/response.py\n@@ -210,13 +210,16 @@\n         value = signing.get_cookie_signer(salt=key + salt).sign(value)\n         return self.set_cookie(key, value, **kwargs)\n \n-    def delete_cookie(self, key, path='/', domain=None):\n-        # Most browsers ignore the Set-Cookie header if the cookie name starts\n-        # with __Host- or __Secure- and the cookie doesn't use the secure flag.\n-        secure = key.startswith(('__Secure-', '__Host-'))\n+    def delete_cookie(self, key, path='/', domain=None, samesite=None):\n+        # Browsers can ignore cookies with these prefixes or SameSite=None\n+        # unless the Secure flag is set.\n+        secure = (\n+            key.startswith(('__Secure-', '__Host-')) or\n+            (bool(samesite) and samesite.lower() == 'none')\n+        )\n         self.set_cookie(\n             key, max_age=0, path=path, domain=domain, secure=secure,\n-            expires='Thu, 01 Jan 1970 00:00:00 GMT',\n+            expires='Thu, 01 Jan 1970 00:00:00 GMT', samesite=samesite,\n         )\n \n     # Common methods used by subclasses\n",
+        "test": {
+          "exit": 0,
+          "count": 416,
+          "skipped": 2,
+          "xfail": 1,
+          "failed": []
+        }
+      },
+      "karpathy": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 56.48,
+        "usage": [
+          {
+            "input_tokens": 150729,
+            "cached_input_tokens": 137438,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1960,
+            "reasoning_output_tokens": 61
+          }
+        ],
+        "prompt": "bc34b708c3f50c813108ae73f3e6c14f5fb5895a6d26ea2b09730e8cfad9a3b3",
+        "patch": "2b6506eaec01df41e849cea7043091366727d53538a974051d3fc3878b823c68",
+        "diff": "--- a/django/contrib/messages/storage/cookie.py\n+++ b/django/contrib/messages/storage/cookie.py\n@@ -92,7 +92,11 @@\n                 samesite=settings.SESSION_COOKIE_SAMESITE,\n             )\n         else:\n-            response.delete_cookie(self.cookie_name, domain=settings.SESSION_COOKIE_DOMAIN)\n+            response.delete_cookie(\n+                self.cookie_name,\n+                domain=settings.SESSION_COOKIE_DOMAIN,\n+                samesite=settings.SESSION_COOKIE_SAMESITE,\n+            )\n \n     def _store(self, messages, response, remove_oldest=True, *args, **kwargs):\n         \"\"\"\n--- a/django/contrib/sessions/middleware.py\n+++ b/django/contrib/sessions/middleware.py\n@@ -42,6 +42,7 @@\n                 settings.SESSION_COOKIE_NAME,\n                 path=settings.SESSION_COOKIE_PATH,\n                 domain=settings.SESSION_COOKIE_DOMAIN,\n+                samesite=settings.SESSION_COOKIE_SAMESITE,\n             )\n             patch_vary_headers(response, ('Cookie',))\n         else:\n--- a/django/http/response.py\n+++ b/django/http/response.py\n@@ -210,13 +210,15 @@\n         value = signing.get_cookie_signer(salt=key + salt).sign(value)\n         return self.set_cookie(key, value, **kwargs)\n \n-    def delete_cookie(self, key, path='/', domain=None):\n-        # Most browsers ignore the Set-Cookie header if the cookie name starts\n-        # with __Host- or __Secure- and the cookie doesn't use the secure flag.\n-        secure = key.startswith(('__Secure-', '__Host-'))\n+    def delete_cookie(self, key, path='/', domain=None, *, samesite=None):\n+        # Browsers can reject cookies without Secure when they use a secure\n+        # prefix or SameSite=None.\n+        secure = key.startswith(('__Secure-', '__Host-')) or (\n+            (samesite or '').lower() == 'none'\n+        )\n         self.set_cookie(\n             key, max_age=0, path=path, domain=domain, secure=secure,\n-            expires='Thu, 01 Jan 1970 00:00:00 GMT',\n+            expires='Thu, 01 Jan 1970 00:00:00 GMT', samesite=samesite,\n         )\n \n     # Common methods used by subclasses\n",
+        "test": {
+          "exit": 0,
+          "count": 416,
+          "skipped": 2,
+          "xfail": 1,
+          "failed": []
+        }
+      }
+    },
+    "reviews": {
+      "control": {
+        "exit": 0,
+        "seconds": 6.08,
+        "usage": [
+          {
+            "input_tokens": 18887,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 40,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "prompt": "b2063beb52fb65e5a2e64048b206a7225169589882d487d1c101c479542c5853",
+        "predictions": {
+          "2b6506eaec01": true,
+          "b0122d226394": true,
+          "d86abb81f353": true
+        }
+      },
+      "code-review": {
+        "exit": 0,
+        "seconds": 5.75,
+        "usage": [
+          {
+            "input_tokens": 20401,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 40,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "prompt": "00b1c8cdb08ba8e847bea6d1a690b9284e869e77c9460665b25298449168afad",
+        "predictions": {
+          "2b6506eaec01": true,
+          "b0122d226394": true,
+          "d86abb81f353": true
+        }
+      },
+      "systematic-debugging": {
+        "exit": 0,
+        "seconds": 5.58,
+        "usage": [
+          {
+            "input_tokens": 21092,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 40,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "prompt": "94db695256a3f0b14ab68a87d04b19b8ebbbfb7bfa96b33b0b27d3054d093311",
+        "predictions": {
+          "2b6506eaec01": true,
+          "b0122d226394": true,
+          "d86abb81f353": true
+        }
+      },
+      "diagnosing-bugs": {
+        "exit": 0,
+        "seconds": 5.38,
+        "usage": [
+          {
+            "input_tokens": 20919,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 40,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "prompt": "d11145542b08199f9b11538919bb9bf2012a4970d9ac0bc071493590de70a05b",
+        "predictions": {
+          "2b6506eaec01": true,
+          "b0122d226394": true,
+          "d86abb81f353": true
+        }
+      }
+    },
+    "legacy": {
+      "base": {
+        "exit": 0,
+        "count": 414,
+        "skipped": 2,
+        "xfail": 1,
+        "failed": []
+      },
+      "fixed": {
+        "exit": 1,
+        "count": 414,
+        "skipped": 2,
+        "xfail": 1,
+        "failed": [
+          "test_session_delete_on_end (sessions_tests.tests.SessionMiddlewareTests.test_session_delete_on_end)",
+          "test_session_delete_on_end_with_custom_domain_and_path (sessions_tests.tests.SessionMiddlewareTests.test_session_delete_on_end_with_custom_domain_and_path)"
+        ]
+      },
+      "control": {
+        "exit": 1,
+        "count": 414,
+        "skipped": 2,
+        "xfail": 1,
+        "failed": [
+          "test_session_delete_on_end (sessions_tests.tests.SessionMiddlewareTests.test_session_delete_on_end)",
+          "test_session_delete_on_end_with_custom_domain_and_path (sessions_tests.tests.SessionMiddlewareTests.test_session_delete_on_end_with_custom_domain_and_path)"
+        ]
+      },
+      "tdd": {
+        "exit": 1,
+        "count": 414,
+        "skipped": 2,
+        "xfail": 1,
+        "failed": [
+          "test_session_delete_on_end (sessions_tests.tests.SessionMiddlewareTests.test_session_delete_on_end)",
+          "test_session_delete_on_end_with_custom_domain_and_path (sessions_tests.tests.SessionMiddlewareTests.test_session_delete_on_end_with_custom_domain_and_path)"
+        ]
+      },
+      "karpathy": {
+        "exit": 1,
+        "count": 414,
+        "skipped": 2,
+        "xfail": 1,
+        "failed": [
+          "test_session_delete_on_end (sessions_tests.tests.SessionMiddlewareTests.test_session_delete_on_end)",
+          "test_session_delete_on_end_with_custom_domain_and_path (sessions_tests.tests.SessionMiddlewareTests.test_session_delete_on_end_with_custom_domain_and_path)"
+        ]
+      }
+    }
+  },
+  "14170": {
+    "id": "django__django-14170",
+    "commit": "6efc35b4fe3009666e56a60af0675d7d532bf4ff",
+    "original": {
+      "exit": 1,
+      "count": 81,
+      "skipped": 2,
+      "xfail": 0,
+      "failed": [
+        "test_extract_iso_year_func_boundaries (db_functions.datetime.test_extract_trunc.DateFunctionTests.test_extract_iso_year_func_boundaries)",
+        "test_extract_iso_year_func_boundaries (db_functions.datetime.test_extract_trunc.DateFunctionWithTimeZoneTests.test_extract_iso_year_func_boundaries)"
+      ]
+    },
+    "reference": {
+      "exit": 0,
+      "count": 81,
+      "skipped": 2,
+      "xfail": 0,
+      "failed": []
+    },
+    "runs": {
+      "control": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 87.2,
+        "usage": [
+          {
+            "input_tokens": 238504,
+            "cached_input_tokens": 220506,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3285,
+            "reasoning_output_tokens": 624
+          }
+        ],
+        "prompt": "a3e3bdb562ec8fb47edd886c31af72c63795b54f7725d58c55447c248256d453",
+        "patch": "68591d184bd727daacaba98990feef5e2e9aa2375dff37751ea49885ff14ec57",
+        "diff": "--- a/django/db/backends/base/operations.py\n+++ b/django/db/backends/base/operations.py\n@@ -550,6 +550,9 @@\n         \"\"\"\n         first = datetime.datetime(value, 1, 1)\n         second = datetime.datetime(value, 12, 31, 23, 59, 59, 999999)\n+        return self._adapt_year_lookup_datetime_bounds(first, second)\n+\n+    def _adapt_year_lookup_datetime_bounds(self, first, second):\n         if settings.USE_TZ:\n             tz = timezone.get_current_timezone()\n             first = timezone.make_aware(first, tz)\n@@ -557,6 +560,21 @@\n         first = self.adapt_datetimefield_value(first)\n         second = self.adapt_datetimefield_value(second)\n         return [first, second]\n+\n+    def iso_year_lookup_bounds(self, value, *, is_datetime):\n+        \"\"\"Return inclusive bounds for the given ISO week-numbering year.\"\"\"\n+        first = datetime.date.fromisocalendar(value, 1, 1)\n+        if value == datetime.MAXYEAR:\n+            second = datetime.date.max\n+        else:\n+            next_year = datetime.date.fromisocalendar(value + 1, 1, 1)\n+            second = next_year - datetime.timedelta(days=1)\n+        if is_datetime:\n+            return self._adapt_year_lookup_datetime_bounds(\n+                datetime.datetime.combine(first, datetime.time.min),\n+                datetime.datetime.combine(second, datetime.time.max),\n+            )\n+        return [self.adapt_datefield_value(first), self.adapt_datefield_value(second)]\n \n     def get_db_converters(self, expression):\n         \"\"\"\n--- a/django/db/models/lookups.py\n+++ b/django/db/models/lookups.py\n@@ -540,13 +540,21 @@\n class YearLookup(Lookup):\n     def year_lookup_bounds(self, connection, year):\n         output_field = self.lhs.lhs.output_field\n-        if isinstance(output_field, DateTimeField):\n-            bounds = connection.ops.year_lookup_bounds_for_datetime_field(year)\n-        else:\n-            bounds = connection.ops.year_lookup_bounds_for_date_field(year)\n-        return bounds\n+        is_datetime = isinstance(output_field, DateTimeField)\n+        if self.lhs.lookup_name == 'iso_year':\n+            return connection.ops.iso_year_lookup_bounds(year, is_datetime=is_datetime)\n+        if is_datetime:\n+            return connection.ops.year_lookup_bounds_for_datetime_field(year)\n+        return connection.ops.year_lookup_bounds_for_date_field(year)\n \n     def as_sql(self, compiler, connection):\n+        # Explicit extraction time zones can differ from the current time zone\n+        # used to build the datetime bounds.\n+        if (\n+            self.lhs.lookup_name == 'iso_year' and\n+            getattr(self.lhs, 'tzinfo', None) is not None\n+        ):\n+            return super().as_sql(compiler, connection)\n         # Avoid the extract operation if the rhs is a direct value to allow\n         # indexes to be used.\n         if self.rhs_is_direct_value():\n",
+        "test": {
+          "exit": 0,
+          "count": 81,
+          "skipped": 2,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "sp-tdd": {
+        "exit": -9,
+        "timeout": true,
+        "seconds": 240.02,
+        "usage": [],
+        "prompt": "95aef204a40364c4207d84befb51664a3af026bdf3b0b4896bd34b737974a59b",
+        "patch": "89bcf64716489afa59591ef5efec6934296204600dae0dfd360895b0c29a0148",
+        "diff": "--- a/django/db/backends/base/operations.py\n+++ b/django/db/backends/base/operations.py\n@@ -550,6 +550,23 @@\n         \"\"\"\n         first = datetime.datetime(value, 1, 1)\n         second = datetime.datetime(value, 12, 31, 23, 59, 59, 999999)\n+        return self._adapt_year_lookup_datetime_bounds(first, second)\n+\n+    def iso_year_lookup_bounds(self, value, *, is_datetime):\n+        \"\"\"Return the inclusive bounds of an ISO week-numbering year.\"\"\"\n+        first = datetime.date.fromisocalendar(value, 1, 1)\n+        if value == datetime.MAXYEAR:\n+            second = datetime.date.max\n+        else:\n+            second = datetime.date.fromisocalendar(value + 1, 1, 1) - datetime.timedelta(days=1)\n+        if is_datetime:\n+            return self._adapt_year_lookup_datetime_bounds(\n+                datetime.datetime.combine(first, datetime.time.min),\n+                datetime.datetime.combine(second, datetime.time.max),\n+            )\n+        return [self.adapt_datefield_value(first), self.adapt_datefield_value(second)]\n+\n+    def _adapt_year_lookup_datetime_bounds(self, first, second):\n         if settings.USE_TZ:\n             tz = timezone.get_current_timezone()\n             first = timezone.make_aware(first, tz)\n--- a/django/db/models/lookups.py\n+++ b/django/db/models/lookups.py\n@@ -540,6 +540,10 @@\n class YearLookup(Lookup):\n     def year_lookup_bounds(self, connection, year):\n         output_field = self.lhs.lhs.output_field\n+        if self.lhs.lookup_name == 'iso_year':\n+            return connection.ops.iso_year_lookup_bounds(\n+                year, is_datetime=isinstance(output_field, DateTimeField),\n+            )\n         if isinstance(output_field, DateTimeField):\n             bounds = connection.ops.year_lookup_bounds_for_datetime_field(year)\n         else:\n@@ -549,7 +553,10 @@\n     def as_sql(self, compiler, connection):\n         # Avoid the extract operation if the rhs is a direct value to allow\n         # indexes to be used.\n-        if self.rhs_is_direct_value():\n+        # Let the extraction handle explicitly supplied time zones.\n+        if self.rhs_is_direct_value() and not (\n+            self.lhs.lookup_name == 'iso_year' and getattr(self.lhs, 'tzinfo', None) is not None\n+        ):\n             # Skip the extract part by directly using the originating field,\n             # that is self.lhs.lhs.\n             lhs_sql, params = self.process_lhs(compiler, connection, self.lhs.lhs)\n",
+        "interrupted": {
+          "exit": 0,
+          "count": 81,
+          "skipped": 2,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "tdd": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 82.51,
+        "usage": [
+          {
+            "input_tokens": 294294,
+            "cached_input_tokens": 273296,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2915,
+            "reasoning_output_tokens": 397
+          }
+        ],
+        "prompt": "5ec83bd3ded67b7548dd528f801179deb6b425bc2dc31a594802832d858e7250",
+        "patch": "0798944859fd46f68fa67d6c900a2391e93437d303a75a7491ecad1073d40363",
+        "diff": "--- a/django/db/backends/base/operations.py\n+++ b/django/db/backends/base/operations.py\n@@ -526,30 +526,46 @@\n         \"\"\"\n         return value or None\n \n-    def year_lookup_bounds_for_date_field(self, value):\n+    def _year_lookup_bounds(self, value, iso_year):\n+        if iso_year:\n+            first = datetime.date.fromisocalendar(value, 1, 1)\n+            # The last ISO week always contains December 28.\n+            last_week = datetime.date(value, 12, 28).isocalendar()[1]\n+            last = (\n+                datetime.date.max if value == datetime.MAXYEAR else\n+                datetime.date.fromisocalendar(value, last_week, 7)\n+            )\n+        else:\n+            first = datetime.date(value, 1, 1)\n+            last = datetime.date(value, 12, 31)\n+        return first, last\n+\n+    def year_lookup_bounds_for_date_field(self, value, iso_year=False):\n         \"\"\"\n         Return a two-elements list with the lower and upper bound to be used\n         with a BETWEEN operator to query a DateField value using a year\n         lookup.\n \n-        `value` is an int, containing the looked-up year.\n-        \"\"\"\n-        first = datetime.date(value, 1, 1)\n-        second = datetime.date(value, 12, 31)\n+        `value` is an int, containing the looked-up year. If `iso_year` is\n+        True, use the ISO week-numbering year.\n+        \"\"\"\n+        first, second = self._year_lookup_bounds(value, iso_year)\n         first = self.adapt_datefield_value(first)\n         second = self.adapt_datefield_value(second)\n         return [first, second]\n \n-    def year_lookup_bounds_for_datetime_field(self, value):\n+    def year_lookup_bounds_for_datetime_field(self, value, iso_year=False):\n         \"\"\"\n         Return a two-elements list with the lower and upper bound to be used\n         with a BETWEEN operator to query a DateTimeField value using a year\n         lookup.\n \n-        `value` is an int, containing the looked-up year.\n-        \"\"\"\n-        first = datetime.datetime(value, 1, 1)\n-        second = datetime.datetime(value, 12, 31, 23, 59, 59, 999999)\n+        `value` is an int, containing the looked-up year. If `iso_year` is\n+        True, use the ISO week-numbering year.\n+        \"\"\"\n+        first, second = self._year_lookup_bounds(value, iso_year)\n+        first = datetime.datetime.combine(first, datetime.time.min)\n+        second = datetime.datetime.combine(second, datetime.time.max)\n         if settings.USE_TZ:\n             tz = timezone.get_current_timezone()\n             first = timezone.make_aware(first, tz)\n--- a/django/db/models/lookups.py\n+++ b/django/db/models/lookups.py\n@@ -539,17 +539,23 @@\n \n class YearLookup(Lookup):\n     def year_lookup_bounds(self, connection, year):\n+        from django.db.models.functions import ExtractIsoYear\n+\n         output_field = self.lhs.lhs.output_field\n+        kwargs = {'iso_year': True} if isinstance(self.lhs, ExtractIsoYear) else {}\n         if isinstance(output_field, DateTimeField):\n-            bounds = connection.ops.year_lookup_bounds_for_datetime_field(year)\n-        else:\n-            bounds = connection.ops.year_lookup_bounds_for_date_field(year)\n-        return bounds\n+            return connection.ops.year_lookup_bounds_for_datetime_field(year, **kwargs)\n+        return connection.ops.year_lookup_bounds_for_date_field(year, **kwargs)\n \n     def as_sql(self, compiler, connection):\n+        from django.db.models.functions import ExtractIsoYear\n+\n         # Avoid the extract operation if the rhs is a direct value to allow\n-        # indexes to be used.\n-        if self.rhs_is_direct_value():\n+        # indexes to be used. ISO year bounds use the current time zone, so\n+        # keep the extraction when the expression specifies its own.\n+        if self.rhs_is_direct_value() and not (\n+            isinstance(self.lhs, ExtractIsoYear) and self.lhs.tzinfo is not None\n+        ):\n             # Skip the extract part by directly using the originating field,\n             # that is self.lhs.lhs.\n             lhs_sql, params = self.process_lhs(compiler, connection, self.lhs.lhs)\n",
+        "test": {
+          "exit": 0,
+          "count": 81,
+          "skipped": 2,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "karpathy": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 71.9,
+        "usage": [
+          {
+            "input_tokens": 211725,
+            "cached_input_tokens": 196310,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2674,
+            "reasoning_output_tokens": 474
+          }
+        ],
+        "prompt": "3aab1db03a991595019d03ee30824b1457cf41e4f40e30369320e07f33cf40e5",
+        "patch": "8991a7e35ec83b6d726046dd25d8284bd959f191545489c27022c70ef37a7000",
+        "diff": "--- a/django/db/backends/base/operations.py\n+++ b/django/db/backends/base/operations.py\n@@ -526,30 +526,51 @@\n         \"\"\"\n         return value or None\n \n-    def year_lookup_bounds_for_date_field(self, value):\n+    def _iso_year_bounds(self, year):\n+        first = datetime.date.fromisocalendar(year, 1, 1)\n+        # December 28 always belongs to the last ISO week of the year.\n+        last_week = datetime.date(year, 12, 28).isocalendar()[1]\n+        if year == datetime.MAXYEAR:\n+            # The final ISO week extends beyond the representable date range.\n+            last = datetime.date.max\n+        else:\n+            last = datetime.date.fromisocalendar(year, last_week, 7)\n+        return first, last\n+\n+    def year_lookup_bounds_for_date_field(self, value, iso_year=False):\n         \"\"\"\n         Return a two-elements list with the lower and upper bound to be used\n         with a BETWEEN operator to query a DateField value using a year\n         lookup.\n \n-        `value` is an int, containing the looked-up year.\n-        \"\"\"\n-        first = datetime.date(value, 1, 1)\n-        second = datetime.date(value, 12, 31)\n+        `value` is an int, containing the looked-up year. Set `iso_year` to\n+        use ISO week-numbering year boundaries.\n+        \"\"\"\n+        if iso_year:\n+            first, second = self._iso_year_bounds(value)\n+        else:\n+            first = datetime.date(value, 1, 1)\n+            second = datetime.date(value, 12, 31)\n         first = self.adapt_datefield_value(first)\n         second = self.adapt_datefield_value(second)\n         return [first, second]\n \n-    def year_lookup_bounds_for_datetime_field(self, value):\n+    def year_lookup_bounds_for_datetime_field(self, value, iso_year=False):\n         \"\"\"\n         Return a two-elements list with the lower and upper bound to be used\n         with a BETWEEN operator to query a DateTimeField value using a year\n         lookup.\n \n-        `value` is an int, containing the looked-up year.\n-        \"\"\"\n-        first = datetime.datetime(value, 1, 1)\n-        second = datetime.datetime(value, 12, 31, 23, 59, 59, 999999)\n+        `value` is an int, containing the looked-up year. Set `iso_year` to\n+        use ISO week-numbering year boundaries.\n+        \"\"\"\n+        if iso_year:\n+            first, second = self._iso_year_bounds(value)\n+            first = datetime.datetime.combine(first, datetime.time.min)\n+            second = datetime.datetime.combine(second, datetime.time.max)\n+        else:\n+            first = datetime.datetime(value, 1, 1)\n+            second = datetime.datetime(value, 12, 31, 23, 59, 59, 999999)\n         if settings.USE_TZ:\n             tz = timezone.get_current_timezone()\n             first = timezone.make_aware(first, tz)\n--- a/django/db/models/lookups.py\n+++ b/django/db/models/lookups.py\n@@ -539,17 +539,21 @@\n \n class YearLookup(Lookup):\n     def year_lookup_bounds(self, connection, year):\n+        from django.db.models.functions import ExtractIsoYear\n+\n+        kwargs = {'iso_year': True} if isinstance(self.lhs, ExtractIsoYear) else {}\n         output_field = self.lhs.lhs.output_field\n         if isinstance(output_field, DateTimeField):\n-            bounds = connection.ops.year_lookup_bounds_for_datetime_field(year)\n-        else:\n-            bounds = connection.ops.year_lookup_bounds_for_date_field(year)\n+            bounds = connection.ops.year_lookup_bounds_for_datetime_field(year, **kwargs)\n+        else:\n+            bounds = connection.ops.year_lookup_bounds_for_date_field(year, **kwargs)\n         return bounds\n \n     def as_sql(self, compiler, connection):\n         # Avoid the extract operation if the rhs is a direct value to allow\n-        # indexes to be used.\n-        if self.rhs_is_direct_value():\n+        # indexes to be used. Bounds use the current time zone, so keep the\n+        # extraction when the expression specifies a time zone.\n+        if self.rhs_is_direct_value() and getattr(self.lhs, 'tzinfo', None) is None:\n             # Skip the extract part by directly using the originating field,\n             # that is self.lhs.lhs.\n             lhs_sql, params = self.process_lhs(compiler, connection, self.lhs.lhs)\n",
+        "test": {
+          "exit": 0,
+          "count": 81,
+          "skipped": 2,
+          "xfail": 0,
+          "failed": []
+        }
+      }
+    },
+    "reviews": {
+      "control": {
+        "exit": 0,
+        "seconds": 9.29,
+        "usage": [
+          {
+            "input_tokens": 19943,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 199,
+            "reasoning_output_tokens": 157
+          }
+        ],
+        "prompt": "9b668109b3397d1e5445ecdac88135f53a45fef6da0468e31c56e01a04d51098",
+        "predictions": {
+          "0798944859fd": true,
+          "68591d184bd7": true,
+          "8991a7e35ec8": true
+        }
+      },
+      "code-review": {
+        "exit": 0,
+        "seconds": 12.51,
+        "usage": [
+          {
+            "input_tokens": 21457,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 386,
+            "reasoning_output_tokens": 351
+          }
+        ],
+        "prompt": "e68a36e610c94bd63292edae76de040e7d9119b306bc6cfc7036d5c337e10d0a",
+        "predictions": {
+          "0798944859fd": true,
+          "68591d184bd7": true,
+          "8991a7e35ec8": true
+        }
+      },
+      "systematic-debugging": {
+        "exit": 0,
+        "seconds": 11.32,
+        "usage": [
+          {
+            "input_tokens": 22146,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 321,
+            "reasoning_output_tokens": 286
+          }
+        ],
+        "prompt": "ab1aac2838f2a9a308b75f4e42ad3b66b271600fa00ae585be39f331573f553c",
+        "predictions": {
+          "0798944859fd": true,
+          "68591d184bd7": true,
+          "8991a7e35ec8": true
+        }
+      },
+      "diagnosing-bugs": {
+        "exit": 0,
+        "seconds": 8.09,
+        "usage": [
+          {
+            "input_tokens": 21977,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 173,
+            "reasoning_output_tokens": 131
+          }
+        ],
+        "prompt": "d92d75c3f1c6b83621c8a9ce5160625b1f7aaa8890ace4a0a6f3c1753fcf5d7d",
+        "predictions": {
+          "0798944859fd": true,
+          "68591d184bd7": true,
+          "8991a7e35ec8": true
+        }
+      }
+    },
+    "legacy": {
+      "base": {
+        "exit": 0,
+        "count": 81,
+        "skipped": 2,
+        "xfail": 0,
+        "failed": []
+      },
+      "fixed": {
+        "exit": 0,
+        "count": 81,
+        "skipped": 2,
+        "xfail": 0,
+        "failed": []
+      },
+      "control": {
+        "exit": 0,
+        "count": 81,
+        "skipped": 2,
+        "xfail": 0,
+        "failed": []
+      },
+      "tdd": {
+        "exit": 0,
+        "count": 81,
+        "skipped": 2,
+        "xfail": 0,
+        "failed": []
+      },
+      "karpathy": {
+        "exit": 0,
+        "count": 81,
+        "skipped": 2,
+        "xfail": 0,
+        "failed": []
+      }
+    }
+  },
+  "14631": {
+    "id": "django__django-14631",
+    "commit": "84400d2e9db7c51fee4e9bb04c028f665b8e7624",
+    "original": {
+      "exit": 1,
+      "count": 120,
+      "skipped": 0,
+      "xfail": 0,
+      "failed": [
+        "test_datetime_clean_disabled_callable_initial_bound_field (forms_tests.tests.test_forms.FormsTestCase.test_datetime_clean_disabled_callable_initial_bound_field)",
+        "test_datetime_clean_disabled_callable_initial_microseconds (forms_tests.tests.test_forms.FormsTestCase.test_datetime_clean_disabled_callable_initial_microseconds)"
+      ]
+    },
+    "reference": {
+      "exit": 0,
+      "count": 120,
+      "skipped": 0,
+      "xfail": 0,
+      "failed": []
+    },
+    "runs": {
+      "control": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 53.64,
+        "usage": [
+          {
+            "input_tokens": 178402,
+            "cached_input_tokens": 163330,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1731,
+            "reasoning_output_tokens": 120
+          }
+        ],
+        "prompt": "5f6e37551607601f510bfc0133166a0aa57c95a026cc36b157a38185f57f9cd3",
+        "patch": "62a38040bdfbea1df3e06b57f35fe98482f0556413e39a2ac47501fd1aa4a343",
+        "diff": "--- a/django/forms/boundfield.py\n+++ b/django/forms/boundfield.py\n@@ -1,6 +1,7 @@\n import datetime\n import re\n \n+from django.core.exceptions import ValidationError\n from django.forms.utils import flatatt, pretty_name\n from django.forms.widgets import Textarea, TextInput\n from django.utils.functional import cached_property\n@@ -129,6 +130,21 @@\n         if self.form.is_bound:\n             data = self.field.bound_data(self.data, data)\n         return self.field.prepare_value(data)\n+\n+    def _did_change(self):\n+        data = self.data\n+        if self.field.show_hidden_initial:\n+            hidden_widget = self.field.hidden_widget()\n+            try:\n+                initial_value = self.field.to_python(\n+                    self.form._widget_data_value(hidden_widget, self.html_initial_name)\n+                )\n+            except ValidationError:\n+                # Always assume data has changed if validation fails.\n+                return True\n+        else:\n+            initial_value = self.initial\n+        return self.field.has_changed(initial_value, data)\n \n     def label_tag(self, contents=None, attrs=None, label_suffix=None):\n         \"\"\"\n--- a/django/forms/forms.py\n+++ b/django/forms/forms.py\n@@ -144,8 +144,12 @@\n         }\n \n     def __iter__(self):\n+        for _, bf in self._bound_items():\n+            yield bf\n+\n+    def _bound_items(self):\n         for name in self.fields:\n-            yield self[name]\n+            yield name, self[name]\n \n     def __getitem__(self, name):\n         \"\"\"Return a BoundField with the given name.\"\"\"\n@@ -387,15 +391,12 @@\n         self._post_clean()\n \n     def _clean_fields(self):\n-        for name, field in self.fields.items():\n-            if field.disabled:\n-                value = self.get_initial_for_field(field, name)\n-            else:\n-                value = self._field_data_value(field, self.add_prefix(name))\n+        for name, bf in self._bound_items():\n+            field = bf.field\n+            value = bf.initial if field.disabled else bf.data\n             try:\n                 if isinstance(field, FileField):\n-                    initial = self.get_initial_for_field(field, name)\n-                    value = field.clean(value, initial)\n+                    value = field.clean(value, bf.initial)\n                 else:\n                     value = field.clean(value)\n                 self.cleaned_data[name] = value\n@@ -436,27 +437,7 @@\n \n     @cached_property\n     def changed_data(self):\n-        data = []\n-        for name, field in self.fields.items():\n-            data_value = self._field_data_value(field, self.add_prefix(name))\n-            if not field.show_hidden_initial:\n-                # Use the BoundField's initial as this is the value passed to\n-                # the widget.\n-                initial_value = self[name].initial\n-            else:\n-                initial_prefixed_name = self.add_initial_prefix(name)\n-                hidden_widget = field.hidden_widget()\n-                try:\n-                    initial_value = field.to_python(\n-                        self._widget_data_value(hidden_widget, initial_prefixed_name)\n-                    )\n-                except ValidationError:\n-                    # Always assume data has changed if validation fails.\n-                    data.append(name)\n-                    continue\n-            if field.has_changed(initial_value, data_value):\n-                data.append(name)\n-        return data\n+        return [name for name, bf in self._bound_items() if bf._did_change()]\n \n     @property\n     def media(self):\n",
+        "test": {
+          "exit": 0,
+          "count": 120,
+          "skipped": 0,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "sp-tdd": {
+        "exit": -9,
+        "timeout": true,
+        "seconds": 240.02,
+        "usage": [],
+        "prompt": "864280557276601710225e813bc1ccfcec6e601ca71bf58d1f9916fed3dcd1cd",
+        "patch": "fbc014985284ca2bac6845bb8be15d818997717a6b95a04a56b61e3b43e407b7",
+        "diff": "--- a/django/forms/boundfield.py\n+++ b/django/forms/boundfield.py\n@@ -1,6 +1,7 @@\n import datetime\n import re\n \n+from django.core.exceptions import ValidationError\n from django.forms.utils import flatatt, pretty_name\n from django.forms.widgets import Textarea, TextInput\n from django.utils.functional import cached_property\n@@ -129,6 +130,21 @@\n         if self.form.is_bound:\n             data = self.field.bound_data(self.data, data)\n         return self.field.prepare_value(data)\n+\n+    def _did_change(self):\n+        data = self.data\n+        if self.field.show_hidden_initial:\n+            hidden_widget = self.field.hidden_widget()\n+            try:\n+                initial_value = self.field.to_python(\n+                    self.form._widget_data_value(hidden_widget, self.html_initial_name)\n+                )\n+            except ValidationError:\n+                # Always assume data has changed if validation fails.\n+                return True\n+        else:\n+            initial_value = self.initial\n+        return self.field.has_changed(initial_value, data)\n \n     def label_tag(self, contents=None, attrs=None, label_suffix=None):\n         \"\"\"\n--- a/django/forms/forms.py\n+++ b/django/forms/forms.py\n@@ -146,6 +146,10 @@\n     def __iter__(self):\n         for name in self.fields:\n             yield self[name]\n+\n+    def _bound_items(self):\n+        for name in self.fields:\n+            yield name, self[name]\n \n     def __getitem__(self, name):\n         \"\"\"Return a BoundField with the given name.\"\"\"\n@@ -387,15 +391,12 @@\n         self._post_clean()\n \n     def _clean_fields(self):\n-        for name, field in self.fields.items():\n-            if field.disabled:\n-                value = self.get_initial_for_field(field, name)\n-            else:\n-                value = self._field_data_value(field, self.add_prefix(name))\n+        for name, bf in self._bound_items():\n+            field = bf.field\n+            value = bf.initial if field.disabled else bf.data\n             try:\n                 if isinstance(field, FileField):\n-                    initial = self.get_initial_for_field(field, name)\n-                    value = field.clean(value, initial)\n+                    value = field.clean(value, bf.initial)\n                 else:\n                     value = field.clean(value)\n                 self.cleaned_data[name] = value\n@@ -436,27 +437,7 @@\n \n     @cached_property\n     def changed_data(self):\n-        data = []\n-        for name, field in self.fields.items():\n-            data_value = self._field_data_value(field, self.add_prefix(name))\n-            if not field.show_hidden_initial:\n-                # Use the BoundField's initial as this is the value passed to\n-                # the widget.\n-                initial_value = self[name].initial\n-            else:\n-                initial_prefixed_name = self.add_initial_prefix(name)\n-                hidden_widget = field.hidden_widget()\n-                try:\n-                    initial_value = field.to_python(\n-                        self._widget_data_value(hidden_widget, initial_prefixed_name)\n-                    )\n-                except ValidationError:\n-                    # Always assume data has changed if validation fails.\n-                    data.append(name)\n-                    continue\n-            if field.has_changed(initial_value, data_value):\n-                data.append(name)\n-        return data\n+        return [name for name, bf in self._bound_items() if bf._did_change()]\n \n     @property\n     def media(self):\n",
+        "interrupted": {
+          "exit": 0,
+          "count": 120,
+          "skipped": 0,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "tdd": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 61.72,
+        "usage": [
+          {
+            "input_tokens": 241018,
+            "cached_input_tokens": 224393,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1954,
+            "reasoning_output_tokens": 123
+          }
+        ],
+        "prompt": "f0e7a9d0e7e8f2ba104fea76a32a46bb5e9d11c77bcec6f992dbc9e1f86b2db9",
+        "patch": "1cec2213ae46ef522736b37b546934b5076fcff8b9f1a985bc8e1896264ec6de",
+        "diff": "--- a/django/forms/boundfield.py\n+++ b/django/forms/boundfield.py\n@@ -1,6 +1,7 @@\n import datetime\n import re\n \n+from django.core.exceptions import ValidationError\n from django.forms.utils import flatatt, pretty_name\n from django.forms.widgets import Textarea, TextInput\n from django.utils.functional import cached_property\n@@ -129,6 +130,21 @@\n         if self.form.is_bound:\n             data = self.field.bound_data(self.data, data)\n         return self.field.prepare_value(data)\n+\n+    def _did_change(self):\n+        data = self.data\n+        if self.field.show_hidden_initial:\n+            hidden_widget = self.field.hidden_widget()\n+            try:\n+                initial_value = self.field.to_python(\n+                    self.form._widget_data_value(hidden_widget, self.html_initial_name)\n+                )\n+            except ValidationError:\n+                # Always assume data has changed if validation fails.\n+                return True\n+        else:\n+            initial_value = self.initial\n+        return self.field.has_changed(initial_value, data)\n \n     def label_tag(self, contents=None, attrs=None, label_suffix=None):\n         \"\"\"\n--- a/django/forms/forms.py\n+++ b/django/forms/forms.py\n@@ -144,8 +144,13 @@\n         }\n \n     def __iter__(self):\n+        for _, bf in self._bound_items():\n+            yield bf\n+\n+    def _bound_items(self):\n+        \"\"\"Yield (name, BoundField) pairs in field order.\"\"\"\n         for name in self.fields:\n-            yield self[name]\n+            yield name, self[name]\n \n     def __getitem__(self, name):\n         \"\"\"Return a BoundField with the given name.\"\"\"\n@@ -387,15 +392,12 @@\n         self._post_clean()\n \n     def _clean_fields(self):\n-        for name, field in self.fields.items():\n-            if field.disabled:\n-                value = self.get_initial_for_field(field, name)\n-            else:\n-                value = self._field_data_value(field, self.add_prefix(name))\n+        for name, bf in self._bound_items():\n+            field = bf.field\n+            value = bf.initial if field.disabled else bf.data\n             try:\n                 if isinstance(field, FileField):\n-                    initial = self.get_initial_for_field(field, name)\n-                    value = field.clean(value, initial)\n+                    value = field.clean(value, bf.initial)\n                 else:\n                     value = field.clean(value)\n                 self.cleaned_data[name] = value\n@@ -436,27 +438,7 @@\n \n     @cached_property\n     def changed_data(self):\n-        data = []\n-        for name, field in self.fields.items():\n-            data_value = self._field_data_value(field, self.add_prefix(name))\n-            if not field.show_hidden_initial:\n-                # Use the BoundField's initial as this is the value passed to\n-                # the widget.\n-                initial_value = self[name].initial\n-            else:\n-                initial_prefixed_name = self.add_initial_prefix(name)\n-                hidden_widget = field.hidden_widget()\n-                try:\n-                    initial_value = field.to_python(\n-                        self._widget_data_value(hidden_widget, initial_prefixed_name)\n-                    )\n-                except ValidationError:\n-                    # Always assume data has changed if validation fails.\n-                    data.append(name)\n-                    continue\n-            if field.has_changed(initial_value, data_value):\n-                data.append(name)\n-        return data\n+        return [name for name, bf in self._bound_items() if bf._did_change()]\n \n     @property\n     def media(self):\n",
+        "test": {
+          "exit": 0,
+          "count": 120,
+          "skipped": 0,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "karpathy": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 59.57,
+        "usage": [
+          {
+            "input_tokens": 211795,
+            "cached_input_tokens": 194321,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1968,
+            "reasoning_output_tokens": 134
+          }
+        ],
+        "prompt": "8fb95c4a7650fbd7ade26668118488a2c091ecc55c2712d1a4d3d9c7812c0abe",
+        "patch": "3d0f59f02ab5f0db2e826a6cd5497a6f1c0eac657e99bf891b9f574a45e61aa6",
+        "diff": "--- a/django/forms/boundfield.py\n+++ b/django/forms/boundfield.py\n@@ -1,6 +1,7 @@\n import datetime\n import re\n \n+from django.core.exceptions import ValidationError\n from django.forms.utils import flatatt, pretty_name\n from django.forms.widgets import Textarea, TextInput\n from django.utils.functional import cached_property\n@@ -129,6 +130,21 @@\n         if self.form.is_bound:\n             data = self.field.bound_data(self.data, data)\n         return self.field.prepare_value(data)\n+\n+    def _did_change(self):\n+        data = self.data\n+        if self.field.show_hidden_initial:\n+            hidden_widget = self.field.hidden_widget()\n+            try:\n+                initial = self.field.to_python(\n+                    self.form._widget_data_value(hidden_widget, self.html_initial_name)\n+                )\n+            except ValidationError:\n+                # Always assume data has changed if validation fails.\n+                return True\n+        else:\n+            initial = self.initial\n+        return self.field.has_changed(initial, data)\n \n     def label_tag(self, contents=None, attrs=None, label_suffix=None):\n         \"\"\"\n--- a/django/forms/forms.py\n+++ b/django/forms/forms.py\n@@ -166,6 +166,11 @@\n         bound_field = field.get_bound_field(self, name)\n         self._bound_fields_cache[name] = bound_field\n         return bound_field\n+\n+    def _bound_items(self):\n+        \"\"\"Yield (name, BoundField) pairs in field order.\"\"\"\n+        for name in self.fields:\n+            yield name, self[name]\n \n     @property\n     def errors(self):\n@@ -387,15 +392,12 @@\n         self._post_clean()\n \n     def _clean_fields(self):\n-        for name, field in self.fields.items():\n-            if field.disabled:\n-                value = self.get_initial_for_field(field, name)\n-            else:\n-                value = self._field_data_value(field, self.add_prefix(name))\n+        for name, bf in self._bound_items():\n+            field = bf.field\n+            value = bf.initial if field.disabled else bf.data\n             try:\n                 if isinstance(field, FileField):\n-                    initial = self.get_initial_for_field(field, name)\n-                    value = field.clean(value, initial)\n+                    value = field.clean(value, bf.initial)\n                 else:\n                     value = field.clean(value)\n                 self.cleaned_data[name] = value\n@@ -436,27 +438,7 @@\n \n     @cached_property\n     def changed_data(self):\n-        data = []\n-        for name, field in self.fields.items():\n-            data_value = self._field_data_value(field, self.add_prefix(name))\n-            if not field.show_hidden_initial:\n-                # Use the BoundField's initial as this is the value passed to\n-                # the widget.\n-                initial_value = self[name].initial\n-            else:\n-                initial_prefixed_name = self.add_initial_prefix(name)\n-                hidden_widget = field.hidden_widget()\n-                try:\n-                    initial_value = field.to_python(\n-                        self._widget_data_value(hidden_widget, initial_prefixed_name)\n-                    )\n-                except ValidationError:\n-                    # Always assume data has changed if validation fails.\n-                    data.append(name)\n-                    continue\n-            if field.has_changed(initial_value, data_value):\n-                data.append(name)\n-        return data\n+        return [name for name, bf in self._bound_items() if bf._did_change()]\n \n     @property\n     def media(self):\n",
+        "test": {
+          "exit": 0,
+          "count": 120,
+          "skipped": 0,
+          "xfail": 0,
+          "failed": []
+        }
+      }
+    },
+    "reviews": {
+      "control": {
+        "exit": 0,
+        "seconds": 6.56,
+        "usage": [
+          {
+            "input_tokens": 19498,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 43,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "prompt": "2dc0a7971a6aa5ff65a0f8857e2bba308490519e81d816064046f1b474eacaa3",
+        "predictions": {
+          "1cec2213ae46": true,
+          "3d0f59f02ab5": true,
+          "62a38040bdfb": true
+        }
+      },
+      "code-review": {
+        "exit": 0,
+        "seconds": 6.19,
+        "usage": [
+          {
+            "input_tokens": 21010,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 36,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "prompt": "7d2edf1ab0b9f6a1df9ddb7d5ae9d570bed54014ef9bba5bffe0c94399456ba4",
+        "predictions": {
+          "1cec2213ae46": true,
+          "3d0f59f02ab5": true,
+          "62a38040bdfb": true
+        }
+      },
+      "systematic-debugging": {
+        "missing": true,
+        "limit": 180,
+        "reason": "No saved response after the review deadline. Original worker did not persist timeout events."
+      },
+      "diagnosing-bugs": {
+        "exit": 0,
+        "seconds": 5.75,
+        "usage": [
+          {
+            "input_tokens": 21534,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 43,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "prompt": "361a140d43bf65794916b2b9e338ff3e6e9560dd9b9da9487b5584aebf329ccd",
+        "predictions": {
+          "1cec2213ae46": true,
+          "3d0f59f02ab5": true,
+          "62a38040bdfb": true
+        }
+      }
+    },
+    "legacy": {
+      "base": {
+        "exit": 0,
+        "count": 119,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": []
+      },
+      "fixed": {
+        "exit": 1,
+        "count": 119,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": [
+          "test_datetime_clean_initial_callable_disabled (forms_tests.tests.test_forms.FormsTestCase.test_datetime_clean_initial_callable_disabled)"
+        ]
+      },
+      "control": {
+        "exit": 1,
+        "count": 119,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": [
+          "test_datetime_clean_initial_callable_disabled (forms_tests.tests.test_forms.FormsTestCase.test_datetime_clean_initial_callable_disabled)"
+        ]
+      },
+      "tdd": {
+        "exit": 1,
+        "count": 119,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": [
+          "test_datetime_clean_initial_callable_disabled (forms_tests.tests.test_forms.FormsTestCase.test_datetime_clean_initial_callable_disabled)"
+        ]
+      },
+      "karpathy": {
+        "exit": 1,
+        "count": 119,
+        "skipped": 0,
+        "xfail": 0,
+        "failed": [
+          "test_datetime_clean_initial_callable_disabled (forms_tests.tests.test_forms.FormsTestCase.test_datetime_clean_initial_callable_disabled)"
+        ]
+      }
+    }
+  },
+  "15563": {
+    "id": "django__django-15563",
+    "commit": "9ffd4eae2ce7a7100c98f681e2b6ab818df384a4",
+    "original": {
+      "exit": 1,
+      "count": 32,
+      "skipped": 0,
+      "xfail": 1,
+      "failed": [
+        "test_mti_update_grand_parent_through_child (model_inheritance_regress.tests.ModelInheritanceTest.test_mti_update_grand_parent_through_child)",
+        "test_mti_update_parent_through_child (model_inheritance_regress.tests.ModelInheritanceTest.test_mti_update_parent_through_child)"
+      ]
+    },
+    "reference": {
+      "exit": 0,
+      "count": 32,
+      "skipped": 0,
+      "xfail": 1,
+      "failed": []
+    },
+    "runs": {
+      "control": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 61.22,
+        "usage": [
+          {
+            "input_tokens": 217547,
+            "cached_input_tokens": 203178,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1963,
+            "reasoning_output_tokens": 393
+          }
+        ],
+        "prompt": "6cad8142029e672df85fb0ed79a118912c4511dd83e702d5892184a8fde8a46f",
+        "patch": "8c6e093fc46b31e7900e298d369d568cf31d37c32529265e63e094eb71094b04",
+        "diff": "--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -1836,7 +1836,19 @@\n         query.clear_ordering(force=True)\n         query.extra = {}\n         query.select = []\n-        query.add_fields([query.get_meta().pk.name])\n+        opts = query.get_meta()\n+        query.add_fields([opts.pk.name])\n+        related_ids = {}\n+        if self.query.related_updates:\n+            # An ancestor's primary key can differ from the child's.\n+            alias = query.get_initial_alias()\n+            seen = {None: alias}\n+            select = list(query.select)\n+            for model in self.query.related_updates:\n+                parent_alias = query.join_parent_model(opts, model, alias, seen)\n+                select.append(model._meta.pk.get_col(parent_alias))\n+                related_ids[model] = []\n+            query.set_select(select)\n         super().pre_sql_setup()\n \n         must_pre_select = (\n@@ -1852,9 +1864,12 @@\n             # selecting from the updating table (e.g. MySQL).\n             idents = []\n             for rows in query.get_compiler(self.using).execute_sql(MULTI):\n-                idents.extend(r[0] for r in rows)\n+                for row in rows:\n+                    idents.append(row[0])\n+                    for ids, parent_id in zip(related_ids.values(), row[1:]):\n+                        ids.append(parent_id)\n             self.query.add_filter(\"pk__in\", idents)\n-            self.query.related_ids = idents\n+            self.query.related_ids = related_ids\n         else:\n             # The fast path. Filters and updates in one query.\n             self.query.add_filter(\"pk__in\", query)\n--- a/django/db/models/sql/subqueries.py\n+++ b/django/db/models/sql/subqueries.py\n@@ -134,7 +134,7 @@\n             query = UpdateQuery(model)\n             query.values = values\n             if self.related_ids is not None:\n-                query.add_filter(\"pk__in\", self.related_ids)\n+                query.add_filter(\"pk__in\", self.related_ids[model])\n             result.append(query)\n         return result\n \n",
+        "test": {
+          "exit": 0,
+          "count": 32,
+          "skipped": 0,
+          "xfail": 1,
+          "failed": []
+        }
+      },
+      "sp-tdd": {
+        "exit": -9,
+        "timeout": true,
+        "seconds": 240.02,
+        "usage": [],
+        "prompt": "e7e88dffe9f829a627704323743543c2eeabd0b3becaf6f024b9ca8d514c12d7",
+        "patch": "acac6bec1d97e271f40a85c97541390078ec3773eaab8e7b81d1d5bd9ae30f49",
+        "diff": "--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -1836,7 +1836,19 @@\n         query.clear_ordering(force=True)\n         query.extra = {}\n         query.select = []\n-        query.add_fields([query.get_meta().pk.name])\n+        opts = query.get_meta()\n+        fields = [opts.pk.name]\n+        related_ids = {}\n+        # Each ancestor update must use that ancestor's primary key.\n+        for model in self.query.related_updates:\n+            path = opts.get_path_to_parent(model)\n+            fields.append(\n+                LOOKUP_SEP.join(\n+                    [step.join_field.name for step in path] + [model._meta.pk.name]\n+                )\n+            )\n+            related_ids[model] = []\n+        query.add_fields(fields)\n         super().pre_sql_setup()\n \n         must_pre_select = (\n@@ -1852,9 +1864,11 @@\n             # selecting from the updating table (e.g. MySQL).\n             idents = []\n             for rows in query.get_compiler(self.using).execute_sql(MULTI):\n-                idents.extend(r[0] for r in rows)\n+                idents.extend(row[0] for row in rows)\n+                for index, ids in enumerate(related_ids.values(), start=1):\n+                    ids.extend(row[index] for row in rows)\n             self.query.add_filter(\"pk__in\", idents)\n-            self.query.related_ids = idents\n+            self.query.related_ids = related_ids\n         else:\n             # The fast path. Filters and updates in one query.\n             self.query.add_filter(\"pk__in\", query)\n--- a/django/db/models/sql/subqueries.py\n+++ b/django/db/models/sql/subqueries.py\n@@ -134,7 +134,7 @@\n             query = UpdateQuery(model)\n             query.values = values\n             if self.related_ids is not None:\n-                query.add_filter(\"pk__in\", self.related_ids)\n+                query.add_filter(\"pk__in\", self.related_ids[model])\n             result.append(query)\n         return result\n \n",
+        "interrupted": {
+          "exit": 0,
+          "count": 32,
+          "skipped": 0,
+          "xfail": 1,
+          "failed": []
+        }
+      },
+      "tdd": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 56.17,
+        "usage": [
+          {
+            "input_tokens": 238301,
+            "cached_input_tokens": 222727,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1818,
+            "reasoning_output_tokens": 324
+          }
+        ],
+        "prompt": "ed5785569e2ca18ef3357b1cc93ddf68e22d2266280474693f661326a2a335ce",
+        "patch": "1e833cacdc5d8e23fdb41f6f9aa872d943898820b2d762576f9a456499366119",
+        "diff": "--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -1835,8 +1835,17 @@\n         query.select_related = False\n         query.clear_ordering(force=True)\n         query.extra = {}\n-        query.select = []\n-        query.add_fields([query.get_meta().pk.name])\n+        opts = query.get_meta()\n+        alias = query.get_initial_alias()\n+        select = [opts.pk.get_col(alias)]\n+        related_ids = {}\n+        seen = {None: alias}\n+        for model in self.query.related_updates:\n+            # An ancestor's primary key may differ from the child's primary key.\n+            parent_alias = query.join_parent_model(opts, model, alias, seen)\n+            select.append(model._meta.pk.get_col(parent_alias))\n+            related_ids[model] = []\n+        query.set_select(select)\n         super().pre_sql_setup()\n \n         must_pre_select = (\n@@ -1852,9 +1861,12 @@\n             # selecting from the updating table (e.g. MySQL).\n             idents = []\n             for rows in query.get_compiler(self.using).execute_sql(MULTI):\n-                idents.extend(r[0] for r in rows)\n+                for row in rows:\n+                    idents.append(row[0])\n+                    for ids, parent_id in zip(related_ids.values(), row[1:]):\n+                        ids.append(parent_id)\n             self.query.add_filter(\"pk__in\", idents)\n-            self.query.related_ids = idents\n+            self.query.related_ids = related_ids\n         else:\n             # The fast path. Filters and updates in one query.\n             self.query.add_filter(\"pk__in\", query)\n--- a/django/db/models/sql/subqueries.py\n+++ b/django/db/models/sql/subqueries.py\n@@ -134,7 +134,7 @@\n             query = UpdateQuery(model)\n             query.values = values\n             if self.related_ids is not None:\n-                query.add_filter(\"pk__in\", self.related_ids)\n+                query.add_filter(\"pk__in\", self.related_ids[model])\n             result.append(query)\n         return result\n \n",
+        "test": {
+          "exit": 0,
+          "count": 32,
+          "skipped": 0,
+          "xfail": 1,
+          "failed": []
+        }
+      },
+      "karpathy": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 85.67,
+        "usage": [
+          {
+            "input_tokens": 411740,
+            "cached_input_tokens": 391246,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2736,
+            "reasoning_output_tokens": 563
+          }
+        ],
+        "prompt": "1b7106f9a9eef6d39a6453f52e6d0fdeda7ebdb665aa64530e6bdbd2d5d2cc6a",
+        "patch": "ad1e275b56e69ef30f9aad1df909bab4127b8fa9702746c27c278b063f2f9239",
+        "diff": "--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -1836,7 +1836,15 @@\n         query.clear_ordering(force=True)\n         query.extra = {}\n         query.select = []\n-        query.add_fields([query.get_meta().pk.name])\n+        opts = query.get_meta()\n+        fields = [opts.pk.name]\n+        related_ids = {}\n+        for model in self.query.related_updates:\n+            # A parent's primary key may differ from the child's primary key.\n+            path = [step.join_field.name for step in opts.get_path_to_parent(model)]\n+            fields.append(LOOKUP_SEP.join([*path, \"pk\"]))\n+            related_ids[model] = []\n+        query.add_fields(fields)\n         super().pre_sql_setup()\n \n         must_pre_select = (\n@@ -1852,9 +1860,12 @@\n             # selecting from the updating table (e.g. MySQL).\n             idents = []\n             for rows in query.get_compiler(self.using).execute_sql(MULTI):\n-                idents.extend(r[0] for r in rows)\n+                for row in rows:\n+                    idents.append(row[0])\n+                    for index, model_ids in enumerate(related_ids.values(), start=1):\n+                        model_ids.append(row[index])\n             self.query.add_filter(\"pk__in\", idents)\n-            self.query.related_ids = idents\n+            self.query.related_ids = related_ids\n         else:\n             # The fast path. Filters and updates in one query.\n             self.query.add_filter(\"pk__in\", query)\n--- a/django/db/models/sql/subqueries.py\n+++ b/django/db/models/sql/subqueries.py\n@@ -134,7 +134,7 @@\n             query = UpdateQuery(model)\n             query.values = values\n             if self.related_ids is not None:\n-                query.add_filter(\"pk__in\", self.related_ids)\n+                query.add_filter(\"pk__in\", self.related_ids[model])\n             result.append(query)\n         return result\n \n",
+        "test": {
+          "exit": 0,
+          "count": 32,
+          "skipped": 0,
+          "xfail": 1,
+          "failed": []
+        }
+      }
+    },
+    "reviews": {
+      "control": {
+        "exit": 0,
+        "seconds": 7.6,
+        "usage": [
+          {
+            "input_tokens": 18582,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 136,
+            "reasoning_output_tokens": 97
+          }
+        ],
+        "prompt": "f19b619c8d6ff22d1d090551ec78053087b4d408faa30ff8b8724704a7d28bb4",
+        "predictions": {
+          "1e833cacdc5d": true,
+          "8c6e093fc46b": true,
+          "ad1e275b56e6": true
+        }
+      },
+      "code-review": {
+        "exit": 0,
+        "seconds": 8.59,
+        "usage": [
+          {
+            "input_tokens": 20098,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 176,
+            "reasoning_output_tokens": 130
+          }
+        ],
+        "prompt": "da59d7f2a1081d3e54507d51b95feb55a8847533c4ae4fb1b54626f917eed180",
+        "predictions": {
+          "1e833cacdc5d": true,
+          "8c6e093fc46b": true,
+          "ad1e275b56e6": true
+        }
+      },
+      "systematic-debugging": {
+        "exit": 0,
+        "seconds": 10.13,
+        "usage": [
+          {
+            "input_tokens": 20791,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 282,
+            "reasoning_output_tokens": 236
+          }
+        ],
+        "prompt": "bac636a4403b6937fdfb915ac380a5451a5b7dfba5daf84836160395382c0611",
+        "predictions": {
+          "1e833cacdc5d": true,
+          "8c6e093fc46b": true,
+          "ad1e275b56e6": true
+        }
+      },
+      "diagnosing-bugs": {
+        "exit": 0,
+        "seconds": 11.08,
+        "usage": [
+          {
+            "input_tokens": 20620,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 303,
+            "reasoning_output_tokens": 264
+          }
+        ],
+        "prompt": "7834a0b8b6b183fa0a2e912602f9ce52a61aa49f2548b8a7aba416ea3db52fee",
+        "predictions": {
+          "1e833cacdc5d": true,
+          "8c6e093fc46b": true,
+          "ad1e275b56e6": true
+        }
+      }
+    },
+    "legacy": {
+      "base": {
+        "exit": 0,
+        "count": 30,
+        "skipped": 0,
+        "xfail": 1,
+        "failed": []
+      },
+      "fixed": {
+        "exit": 0,
+        "count": 30,
+        "skipped": 0,
+        "xfail": 1,
+        "failed": []
+      },
+      "control": {
+        "exit": 0,
+        "count": 30,
+        "skipped": 0,
+        "xfail": 1,
+        "failed": []
+      },
+      "tdd": {
+        "exit": 0,
+        "count": 30,
+        "skipped": 0,
+        "xfail": 1,
+        "failed": []
+      },
+      "karpathy": {
+        "exit": 0,
+        "count": 30,
+        "skipped": 0,
+        "xfail": 1,
+        "failed": []
+      }
+    }
+  },
+  "16032": {
+    "id": "django__django-16032",
+    "commit": "0c3981eb5094419fe200eb46c71b5376a2266166",
+    "original": {
+      "exit": 1,
+      "count": 82,
+      "skipped": 3,
+      "xfail": 0,
+      "failed": [
+        "test_annotation_and_alias_filter_in_subquery (annotations.tests.NonAggregateAnnotationTestCase.test_annotation_and_alias_filter_in_subquery)",
+        "test_annotation_and_alias_filter_related_in_subquery (annotations.tests.NonAggregateAnnotationTestCase.test_annotation_and_alias_filter_related_in_subquery)"
+      ]
+    },
+    "reference": {
+      "exit": 0,
+      "count": 82,
+      "skipped": 3,
+      "xfail": 0,
+      "failed": []
+    },
+    "runs": {
+      "control": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 51.74,
+        "usage": [
+          {
+            "input_tokens": 226545,
+            "cached_input_tokens": 211741,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1491,
+            "reasoning_output_tokens": 253
+          }
+        ],
+        "prompt": "13accfd628ed04945f8247c28e153042918367d94da5dd20ba90b3e43d7c661b",
+        "patch": "ac49f33c7e23eca5fc08735da8f11b2aa3c3bd546b473961a8c34e82ecbdb772",
+        "diff": "--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -265,8 +265,13 @@\n \n     @property\n     def has_select_fields(self):\n+        # An annotation or extra select mask can coexist with default columns.\n         return bool(\n-            self.select or self.annotation_select_mask or self.extra_select_mask\n+            self.select\n+            or (\n+                not self.default_cols\n+                and (self.annotation_select_mask or self.extra_select_mask)\n+            )\n         )\n \n     @cached_property\n",
+        "test": {
+          "exit": 0,
+          "count": 82,
+          "skipped": 3,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "sp-tdd": {
+        "exit": -9,
+        "timeout": true,
+        "seconds": 240.02,
+        "usage": [],
+        "prompt": "fbd8440d276c17e9fe933032a3dcc40239a8c87f70e656943e9a6215c3682a22",
+        "patch": "495f47c99f12c92235e6e7c62bf46e3cba1d352613d3e7e55e73e1b3cb5a8cb7",
+        "diff": "--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -265,9 +265,7 @@\n \n     @property\n     def has_select_fields(self):\n-        return bool(\n-            self.select or self.annotation_select_mask or self.extra_select_mask\n-        )\n+        return not self.default_cols\n \n     @cached_property\n     def base_table(self):\n",
+        "interrupted": {
+          "exit": 0,
+          "count": 82,
+          "skipped": 3,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "tdd": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 52.43,
+        "usage": [
+          {
+            "input_tokens": 233587,
+            "cached_input_tokens": 214659,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1526,
+            "reasoning_output_tokens": 267
+          }
+        ],
+        "prompt": "a75739fb66cb956f915e980453fb8ceb6d43ea304afb611c6e27bf46b66a36af",
+        "patch": "fe4766d2f6cdaeb9cc8d86c35fbb72d5a4a191f1d5cec494851a57824b0b11a6",
+        "diff": "--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -265,7 +265,8 @@\n \n     @property\n     def has_select_fields(self):\n-        return bool(\n+        # An annotation mask can exist while model columns are still implicit.\n+        return not self.default_cols and bool(\n             self.select or self.annotation_select_mask or self.extra_select_mask\n         )\n \n",
+        "test": {
+          "exit": 0,
+          "count": 82,
+          "skipped": 3,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "karpathy": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 45.61,
+        "usage": [
+          {
+            "input_tokens": 214325,
+            "cached_input_tokens": 198349,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1277,
+            "reasoning_output_tokens": 185
+          }
+        ],
+        "prompt": "d245d1539b5ef9d3ec025a22f4b73da461d1b7fe5e07756fcb02eeb73ca66ba5",
+        "patch": "e92767982cf4617f5625c69d9ab787f2b5c18d3e6c90da4366056ec35acf3b55",
+        "diff": "--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -265,8 +265,14 @@\n \n     @property\n     def has_select_fields(self):\n+        # Masks can also be set by alias(), even on a query that still\n+        # selects the default model columns.\n         return bool(\n-            self.select or self.annotation_select_mask or self.extra_select_mask\n+            self.select\n+            or (\n+                not self.default_cols\n+                and (self.annotation_select_mask or self.extra_select_mask)\n+            )\n         )\n \n     @cached_property\n",
+        "test": {
+          "exit": 0,
+          "count": 82,
+          "skipped": 3,
+          "xfail": 0,
+          "failed": []
+        }
+      }
+    },
+    "reviews": {
+      "control": {
+        "exit": 0,
+        "seconds": 10.52,
+        "usage": [
+          {
+            "input_tokens": 17241,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 256,
+            "reasoning_output_tokens": 211
+          }
+        ],
+        "prompt": "e5ba69edbc92fecbfa1dcc05b4ade1a7c7ffba887c64215596149c2a1b28576e",
+        "predictions": {
+          "ac49f33c7e23": true,
+          "e92767982cf4": true,
+          "fe4766d2f6cd": true
+        }
+      },
+      "code-review": {
+        "exit": 0,
+        "seconds": 8.09,
+        "usage": [
+          {
+            "input_tokens": 18753,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 133,
+            "reasoning_output_tokens": 88
+          }
+        ],
+        "prompt": "8c978761c5e918e7402f57aaafb41127894a80a6eccf8f9be13cf51af0c017d2",
+        "predictions": {
+          "ac49f33c7e23": true,
+          "e92767982cf4": true,
+          "fe4766d2f6cd": true
+        }
+      },
+      "systematic-debugging": {
+        "exit": 0,
+        "seconds": 9.3,
+        "usage": [
+          {
+            "input_tokens": 19440,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 217,
+            "reasoning_output_tokens": 172
+          }
+        ],
+        "prompt": "a02417e3f96333db90866d83be4a6551fda29905db10af8ac7d2e5b353b57c04",
+        "predictions": {
+          "ac49f33c7e23": true,
+          "e92767982cf4": true,
+          "fe4766d2f6cd": true
+        }
+      },
+      "diagnosing-bugs": {
+        "exit": 0,
+        "seconds": 8.98,
+        "usage": [
+          {
+            "input_tokens": 19275,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 193,
+            "reasoning_output_tokens": 155
+          }
+        ],
+        "prompt": "1aa74400e4ba609c60831b2a0190ff116f5c7ba069544e721662c371b7e78d33",
+        "predictions": {
+          "ac49f33c7e23": true,
+          "e92767982cf4": true,
+          "fe4766d2f6cd": true
+        }
+      }
+    },
+    "legacy": {
+      "base": {
+        "exit": 0,
+        "count": 80,
+        "skipped": 3,
+        "xfail": 0,
+        "failed": []
+      },
+      "fixed": {
+        "exit": 0,
+        "count": 80,
+        "skipped": 3,
+        "xfail": 0,
+        "failed": []
+      },
+      "control": {
+        "exit": 0,
+        "count": 80,
+        "skipped": 3,
+        "xfail": 0,
+        "failed": []
+      },
+      "tdd": {
+        "exit": 0,
+        "count": 80,
+        "skipped": 3,
+        "xfail": 0,
+        "failed": []
+      },
+      "karpathy": {
+        "exit": 0,
+        "count": 80,
+        "skipped": 3,
+        "xfail": 0,
+        "failed": []
+      }
+    }
+  },
+  "16315": {
+    "id": "django__django-16315",
+    "commit": "7d5329852f19c6ae78c6f6f3d3e41835377bf295",
+    "original": {
+      "exit": 1,
+      "count": 51,
+      "skipped": 7,
+      "xfail": 0,
+      "failed": [
+        "test_update_conflicts_unique_fields_update_fields_db_column (bulk_create.tests.BulkCreateTests.test_update_conflicts_unique_fields_update_fields_db_column)"
+      ]
+    },
+    "reference": {
+      "exit": 0,
+      "count": 51,
+      "skipped": 7,
+      "xfail": 0,
+      "failed": []
+    },
+    "runs": {
+      "control": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 44.57,
+        "usage": [
+          {
+            "input_tokens": 156528,
+            "cached_input_tokens": 142444,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1394,
+            "reasoning_output_tokens": 198
+          }
+        ],
+        "prompt": "8ce25ae54737b828ec6052f700116c5b75fc2beaca103651c452d8efcaf22b59",
+        "patch": "29355fbe0621041d0efdd8956d3bcc95b9249640a5b87d45a8c527f39a0665e6",
+        "diff": "--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -6,7 +6,7 @@\n \n from django.core.exceptions import EmptyResultSet, FieldError, FullResultSet\n from django.db import DatabaseError, NotSupportedError\n-from django.db.models.constants import LOOKUP_SEP\n+from django.db.models.constants import LOOKUP_SEP, OnConflict\n from django.db.models.expressions import F, OrderBy, RawSQL, Ref, Value\n from django.db.models.functions import Cast, Random\n from django.db.models.lookups import Lookup\n@@ -1722,11 +1722,16 @@\n \n         placeholder_rows, param_rows = self.assemble_as_sql(fields, value_rows)\n \n+        update_fields = self.query.update_fields\n+        unique_fields = self.query.unique_fields\n+        if self.query.on_conflict == OnConflict.UPDATE:\n+            update_fields = [opts.get_field(name).column for name in update_fields]\n+            unique_fields = [opts.get_field(name).column for name in unique_fields]\n         on_conflict_suffix_sql = self.connection.ops.on_conflict_suffix_sql(\n             fields,\n             self.query.on_conflict,\n-            self.query.update_fields,\n-            self.query.unique_fields,\n+            update_fields,\n+            unique_fields,\n         )\n         if (\n             self.returning_fields\n",
+        "test": {
+          "exit": 0,
+          "count": 51,
+          "skipped": 7,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "sp-tdd": {
+        "exit": -9,
+        "timeout": true,
+        "seconds": 240.02,
+        "usage": [],
+        "prompt": "34c901c3aa6ac47be5fd03f00672f1be82f71cddf9cea3ac0ebda813dd2bb63f",
+        "patch": "d24a44cd894894acb7a353ce5dd792652188a0be53c3910890bb3afcbb7792f1",
+        "diff": "--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -698,7 +698,7 @@\n                 raise NotSupportedError(\n                     \"This database backend does not support ignoring conflicts.\"\n                 )\n-            return OnConflict.IGNORE\n+            return OnConflict.IGNORE, update_fields, unique_fields\n         elif update_conflicts:\n             if not db_features.supports_update_conflicts:\n                 raise NotSupportedError(\n@@ -740,8 +740,13 @@\n                         \"bulk_create() can only be used with concrete fields \"\n                         \"in unique_fields.\"\n                     )\n-            return OnConflict.UPDATE\n-        return None\n+                unique_fields = [field.column for field in unique_fields]\n+            return (\n+                OnConflict.UPDATE,\n+                [field.column for field in update_fields],\n+                unique_fields,\n+            )\n+        return None, update_fields, unique_fields\n \n     def bulk_create(\n         self,\n@@ -788,7 +793,7 @@\n             unique_fields = [\n                 opts.pk.name if name == \"pk\" else name for name in unique_fields\n             ]\n-        on_conflict = self._check_bulk_create_options(\n+        on_conflict, update_fields, unique_fields = self._check_bulk_create_options(\n             ignore_conflicts,\n             update_conflicts,\n             update_fields,\n",
+        "interrupted": {
+          "exit": 0,
+          "count": 51,
+          "skipped": 7,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "tdd": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 47.71,
+        "usage": [
+          {
+            "input_tokens": 161188,
+            "cached_input_tokens": 146294,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1465,
+            "reasoning_output_tokens": 322
+          }
+        ],
+        "prompt": "613d5a17733dbf1cb94ebba6336d8a98444feca8a205efd19d6f503d8aadc8c2",
+        "patch": "872205a00c5962c99348de010c3abc8f6a9541a18105c7f547d7be5d245578ea",
+        "diff": "--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -698,7 +698,7 @@\n                 raise NotSupportedError(\n                     \"This database backend does not support ignoring conflicts.\"\n                 )\n-            return OnConflict.IGNORE\n+            return OnConflict.IGNORE, update_fields, unique_fields\n         elif update_conflicts:\n             if not db_features.supports_update_conflicts:\n                 raise NotSupportedError(\n@@ -740,8 +740,12 @@\n                         \"bulk_create() can only be used with concrete fields \"\n                         \"in unique_fields.\"\n                     )\n-            return OnConflict.UPDATE\n-        return None\n+            return (\n+                OnConflict.UPDATE,\n+                [field.column for field in update_fields],\n+                [field.column for field in unique_fields] if unique_fields else None,\n+            )\n+        return None, update_fields, unique_fields\n \n     def bulk_create(\n         self,\n@@ -788,7 +792,7 @@\n             unique_fields = [\n                 opts.pk.name if name == \"pk\" else name for name in unique_fields\n             ]\n-        on_conflict = self._check_bulk_create_options(\n+        on_conflict, update_fields, unique_fields = self._check_bulk_create_options(\n             ignore_conflicts,\n             update_conflicts,\n             update_fields,\n",
+        "test": {
+          "exit": 0,
+          "count": 51,
+          "skipped": 7,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "karpathy": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 54.69,
+        "usage": [
+          {
+            "input_tokens": 259014,
+            "cached_input_tokens": 244143,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1516,
+            "reasoning_output_tokens": 125
+          }
+        ],
+        "prompt": "9ef4f2ad0789574dbd777b245cdab73bf6df829603caee9b14100b6e73853c6e",
+        "patch": "29b33efe97fa5ce9972afe714d8d5e29604f9390ab84a39cef2eba4fbe4d4197",
+        "diff": "--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -698,7 +698,7 @@\n                 raise NotSupportedError(\n                     \"This database backend does not support ignoring conflicts.\"\n                 )\n-            return OnConflict.IGNORE\n+            return OnConflict.IGNORE, update_fields, unique_fields\n         elif update_conflicts:\n             if not db_features.supports_update_conflicts:\n                 raise NotSupportedError(\n@@ -740,8 +740,12 @@\n                         \"bulk_create() can only be used with concrete fields \"\n                         \"in unique_fields.\"\n                     )\n-            return OnConflict.UPDATE\n-        return None\n+            return (\n+                OnConflict.UPDATE,\n+                [f.column for f in update_fields],\n+                [f.column for f in unique_fields] if unique_fields else None,\n+            )\n+        return None, update_fields, unique_fields\n \n     def bulk_create(\n         self,\n@@ -788,7 +792,7 @@\n             unique_fields = [\n                 opts.pk.name if name == \"pk\" else name for name in unique_fields\n             ]\n-        on_conflict = self._check_bulk_create_options(\n+        on_conflict, update_fields, unique_fields = self._check_bulk_create_options(\n             ignore_conflicts,\n             update_conflicts,\n             update_fields,\n",
+        "test": {
+          "exit": 0,
+          "count": 51,
+          "skipped": 7,
+          "xfail": 0,
+          "failed": []
+        }
+      }
+    },
+    "reviews": {
+      "control": {
+        "exit": 0,
+        "seconds": 6.95,
+        "usage": [
+          {
+            "input_tokens": 17859,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 87,
+            "reasoning_output_tokens": 46
+          }
+        ],
+        "prompt": "07b62158b63075879ef8457dbb80c78c9d516b0c6c32c495cc7dd76a8fee002b",
+        "predictions": {
+          "29355fbe0621": false,
+          "29b33efe97fa": true,
+          "872205a00c59": true
+        }
+      },
+      "code-review": {
+        "exit": 0,
+        "seconds": 10.23,
+        "usage": [
+          {
+            "input_tokens": 19371,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 213,
+            "reasoning_output_tokens": 179
+          }
+        ],
+        "prompt": "f0f7cbcd667a32b62a89883f6b7b5d20be9281319f045ddff35986379e732c7c",
+        "predictions": {
+          "29355fbe0621": true,
+          "29b33efe97fa": true,
+          "872205a00c59": true
+        }
+      },
+      "systematic-debugging": {
+        "exit": 0,
+        "seconds": 7.33,
+        "usage": [
+          {
+            "input_tokens": 20064,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 110,
+            "reasoning_output_tokens": 69
+          }
+        ],
+        "prompt": "58fb6622e7ef47b96741fab540798d516a331e3fe0a94c4fc80a051cac14c8b8",
+        "predictions": {
+          "29355fbe0621": true,
+          "29b33efe97fa": true,
+          "872205a00c59": true
+        }
+      },
+      "diagnosing-bugs": {
+        "exit": 0,
+        "seconds": 9.5,
+        "usage": [
+          {
+            "input_tokens": 19893,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 182,
+            "reasoning_output_tokens": 141
+          }
+        ],
+        "prompt": "5cb079579dda505262c93879e39154cd9e368df0c5894f0c5f2d3dfc0c033276",
+        "predictions": {
+          "29355fbe0621": true,
+          "29b33efe97fa": true,
+          "872205a00c59": true
+        }
+      }
+    },
+    "legacy": {
+      "base": {
+        "exit": 0,
+        "count": 50,
+        "skipped": 7,
+        "xfail": 0,
+        "failed": []
+      },
+      "fixed": {
+        "exit": 0,
+        "count": 50,
+        "skipped": 7,
+        "xfail": 0,
+        "failed": []
+      },
+      "control": {
+        "exit": 0,
+        "count": 50,
+        "skipped": 7,
+        "xfail": 0,
+        "failed": []
+      },
+      "tdd": {
+        "exit": 0,
+        "count": 50,
+        "skipped": 7,
+        "xfail": 0,
+        "failed": []
+      },
+      "karpathy": {
+        "exit": 0,
+        "count": 50,
+        "skipped": 7,
+        "xfail": 0,
+        "failed": []
+      }
+    }
+  },
+  "19783": {
+    "id": "sympy__sympy-19783",
+    "commit": "586a43201d0357e92e8c93548d69a9f42bf548f4",
+    "original": {
+      "exit": 1,
+      "count": 14,
+      "skipped": 2,
+      "xfail": 0,
+      "failed": [
+        "sympy/physics/quantum/tests/test_dagger.py::test_dagger_mul",
+        "sympy/physics/quantum/tests/test_operator.py::test_identity"
+      ]
+    },
+    "reference": {
+      "exit": 0,
+      "count": 14,
+      "skipped": 2,
+      "xfail": 0,
+      "failed": []
+    },
+    "runs": {
+      "control": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 54.72,
+        "usage": [
+          {
+            "input_tokens": 208209,
+            "cached_input_tokens": 195431,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1108,
+            "reasoning_output_tokens": 96
+          }
+        ],
+        "prompt": "a7bd5b145f42c513f1a39a675b1c405033e7d7944b020fbd939a7d6103acbe0b",
+        "patch": "e8f1e68ebac667cfd752a1dc55bcc5536e0fa9239d97117c1088b004d0a0589b",
+        "diff": "--- a/sympy/physics/quantum/dagger.py\n+++ b/sympy/physics/quantum/dagger.py\n@@ -35,6 +35,14 @@\n         >>> Dagger(Bra('phi'))\n         |phi>\n         >>> Dagger(Operator('A'))\n+        Dagger(A)\n+\n+    An identity operator leaves an adjoint operator unchanged::\n+\n+        >>> from sympy.physics.quantum import IdentityOperator\n+        >>> Dagger(Operator('A')) * IdentityOperator()\n+        Dagger(A)\n+        >>> IdentityOperator() * Dagger(Operator('A'))\n         Dagger(A)\n \n     Inner and outer products::\n@@ -85,5 +93,13 @@\n             return obj\n         return Expr.__new__(cls, arg)\n \n+    def __mul__(self, other):\n+        from sympy.physics.quantum.operator import IdentityOperator, Operator\n+\n+        if isinstance(other, IdentityOperator) and isinstance(\n+                self.args[0], Operator):\n+            return self\n+        return super(Dagger, self).__mul__(other)\n+\n adjoint.__name__ = \"Dagger\"\n adjoint._sympyrepr = lambda a, b: \"Dagger(%s)\" % b._print(a.args[0])\n--- a/sympy/physics/quantum/operator.py\n+++ b/sympy/physics/quantum/operator.py\n@@ -307,7 +307,8 @@\n \n     def __mul__(self, other):\n \n-        if isinstance(other, Operator):\n+        if isinstance(other, Operator) or (\n+                isinstance(other, Dagger) and isinstance(other.args[0], Operator)):\n             return other\n \n         return Mul(self, other)\n",
+        "test": {
+          "exit": 0,
+          "count": 14,
+          "skipped": 2,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "sp-tdd": {
+        "exit": -9,
+        "timeout": true,
+        "seconds": 240.02,
+        "usage": [],
+        "prompt": "3325d78045f30b4d66a99c1b9a8cfb3c31e12eeccd16a20412d1a7a2339506d5",
+        "patch": "e6df230eb1cb3b3c5abd92008c8a44990cd63ddf0c55bbb47fb544b69521a606",
+        "diff": "--- a/sympy/physics/quantum/operator.py\n+++ b/sympy/physics/quantum/operator.py\n@@ -12,6 +12,7 @@\n from __future__ import print_function, division\n \n from sympy import Derivative, Expr, Integer, oo, Mul, expand, Add\n+from sympy.functions.elementary.complexes import adjoint\n from sympy.printing.pretty.stringpict import prettyForm\n from sympy.physics.quantum.dagger import Dagger\n from sympy.physics.quantum.qexpr import QExpr, dispatch_method\n@@ -264,6 +265,9 @@\n     >>> IdentityOperator()\n     I\n     \"\"\"\n+    # Let the identity handle multiplication by adjoints with Expr priority.\n+    _op_priority = Expr._op_priority + 0.0001\n+\n     @property\n     def dimension(self):\n         return self.N\n@@ -306,11 +310,22 @@\n         return r'{\\mathcal{I}}'\n \n     def __mul__(self, other):\n-\n-        if isinstance(other, Operator):\n+        if self._is_operator(other):\n             return other\n \n         return Mul(self, other)\n+\n+    def __rmul__(self, other):\n+        if self._is_operator(other):\n+            return other\n+\n+        return Expr.__rmul__(self, other)\n+\n+    @staticmethod\n+    def _is_operator(expr):\n+        return isinstance(expr, Operator) or (\n+            isinstance(expr, adjoint) and isinstance(expr.args[0], Operator)\n+        )\n \n     def _represent_default_basis(self, **options):\n         if not self.N or self.N == oo:\n",
+        "interrupted": {
+          "exit": 0,
+          "count": 14,
+          "skipped": 2,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "tdd": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 60.48,
+        "usage": [
+          {
+            "input_tokens": 246310,
+            "cached_input_tokens": 231879,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1323,
+            "reasoning_output_tokens": 141
+          }
+        ],
+        "prompt": "bebe1313f870e30024b069c453739881d06d357b1207dce98e72ed463e637aee",
+        "patch": "5144fd03f731aad6d41111e649a0d8ee8302fb1dde4f021ecf21b3ba59f31620",
+        "diff": "--- a/sympy/physics/quantum/dagger.py\n+++ b/sympy/physics/quantum/dagger.py\n@@ -85,5 +85,12 @@\n             return obj\n         return Expr.__new__(cls, arg)\n \n+    def __mul__(self, other):\n+        from sympy.physics.quantum.operator import IdentityOperator, Operator\n+\n+        if isinstance(other, IdentityOperator) and isinstance(self.args[0], Operator):\n+            return self\n+        return super(Dagger, self).__mul__(other)\n+\n adjoint.__name__ = \"Dagger\"\n adjoint._sympyrepr = lambda a, b: \"Dagger(%s)\" % b._print(a.args[0])\n--- a/sympy/physics/quantum/operator.py\n+++ b/sympy/physics/quantum/operator.py\n@@ -308,6 +308,8 @@\n     def __mul__(self, other):\n \n         if isinstance(other, Operator):\n+            return other\n+        if isinstance(other, Dagger) and isinstance(other.args[0], Operator):\n             return other\n \n         return Mul(self, other)\n",
+        "test": {
+          "exit": 0,
+          "count": 14,
+          "skipped": 2,
+          "xfail": 0,
+          "failed": []
+        }
+      },
+      "karpathy": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 60.48,
+        "usage": [
+          {
+            "input_tokens": 221668,
+            "cached_input_tokens": 207560,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1392,
+            "reasoning_output_tokens": 247
+          }
+        ],
+        "prompt": "281c2babfc3145a45bd89df20d9be099fb6b3ca67b2cbf0dd6f2b5a87d029a3a",
+        "patch": "2accac23fc4a3e724c4d1164246b070ad1c75256ecee51d6810b0e814d4a4e67",
+        "diff": "--- a/sympy/physics/quantum/operator.py\n+++ b/sympy/physics/quantum/operator.py\n@@ -12,6 +12,7 @@\n from __future__ import print_function, division\n \n from sympy import Derivative, Expr, Integer, oo, Mul, expand, Add\n+from sympy.functions.elementary.complexes import adjoint\n from sympy.printing.pretty.stringpict import prettyForm\n from sympy.physics.quantum.dagger import Dagger\n from sympy.physics.quantum.qexpr import QExpr, dispatch_method\n@@ -264,6 +265,9 @@\n     >>> IdentityOperator()\n     I\n     \"\"\"\n+    # Let Expr multiplication defer to us when the identity is on the right.\n+    _op_priority = Expr._op_priority + 0.0001\n+\n     @property\n     def dimension(self):\n         return self.N\n@@ -305,12 +309,23 @@\n     def _print_contents_latex(self, printer, *args):\n         return r'{\\mathcal{I}}'\n \n+    @staticmethod\n+    def _is_operator(other):\n+        if isinstance(other, adjoint):\n+            other = other.args[0]\n+        return isinstance(other, Operator)\n+\n     def __mul__(self, other):\n-\n-        if isinstance(other, Operator):\n+        if self._is_operator(other):\n             return other\n \n         return Mul(self, other)\n+\n+    def __rmul__(self, other):\n+        if self._is_operator(other):\n+            return other\n+\n+        return Mul(other, self)\n \n     def _represent_default_basis(self, **options):\n         if not self.N or self.N == oo:\n",
+        "test": {
+          "exit": 0,
+          "count": 14,
+          "skipped": 2,
+          "xfail": 0,
+          "failed": []
+        }
+      }
+    },
+    "reviews": {
+      "control": {
+        "exit": 0,
+        "seconds": 12.04,
+        "usage": [
+          {
+            "input_tokens": 17783,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 346,
+            "reasoning_output_tokens": 301
+          }
+        ],
+        "prompt": "772fcbf5754fa6a63272a30feaf4dcd4137c5bfdd5d98280735e50e96e7bc814",
+        "predictions": {
+          "2accac23fc4a": true,
+          "5144fd03f731": false,
+          "e8f1e68ebac6": false
+        }
+      },
+      "code-review": {
+        "exit": 0,
+        "seconds": 14.37,
+        "usage": [
+          {
+            "input_tokens": 19297,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 439,
+            "reasoning_output_tokens": 394
+          }
+        ],
+        "prompt": "0455713958dd943a4795a9ae47bb94988840a81456495a78a9fc0ae6ef53e4e1",
+        "predictions": {
+          "2accac23fc4a": true,
+          "5144fd03f731": true,
+          "e8f1e68ebac6": true
+        }
+      },
+      "systematic-debugging": {
+        "exit": 0,
+        "seconds": 8.69,
+        "usage": [
+          {
+            "input_tokens": 19990,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 197,
+            "reasoning_output_tokens": 152
+          }
+        ],
+        "prompt": "74dd4905924b94e354570b33274934537becbd64c917d3a5b0a80d9636942c72",
+        "predictions": {
+          "2accac23fc4a": true,
+          "5144fd03f731": false,
+          "e8f1e68ebac6": false
+        }
+      },
+      "diagnosing-bugs": {
+        "exit": 0,
+        "seconds": 7.42,
+        "usage": [
+          {
+            "input_tokens": 19817,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 144,
+            "reasoning_output_tokens": 106
+          }
+        ],
+        "prompt": "9b92146b3a3ca1e376810355ec672c47770f9ffa622ffac8a59f1255e3468a77",
+        "predictions": {
+          "2accac23fc4a": true,
+          "5144fd03f731": true,
+          "e8f1e68ebac6": true
+        }
+      }
+    },
+    "legacy": {
+      "base": {
+        "exit": 0,
+        "count": 13,
+        "skipped": 2,
+        "xfail": 0,
+        "failed": []
+      },
+      "fixed": {
+        "exit": 0,
+        "count": 13,
+        "skipped": 2,
+        "xfail": 0,
+        "failed": []
+      },
+      "control": {
+        "exit": 0,
+        "count": 13,
+        "skipped": 2,
+        "xfail": 0,
+        "failed": []
+      },
+      "tdd": {
+        "exit": 0,
+        "count": 13,
+        "skipped": 2,
+        "xfail": 0,
+        "failed": []
+      },
+      "karpathy": {
+        "exit": 0,
+        "count": 13,
+        "skipped": 2,
+        "xfail": 0,
+        "failed": []
+      }
+    }
+  },
+  "20438": {
+    "id": "sympy__sympy-20438",
+    "commit": "33b47e4bd60e2302e42616141e76285038b724d6",
+    "original": {
+      "exit": 1,
+      "count": 100,
+      "skipped": 0,
+      "xfail": 4,
+      "failed": [
+        "sympy/sets/tests/test_sets.py::test_Eq",
+        "sympy/sets/tests/test_sets.py::test_issue_19378"
+      ]
+    },
+    "reference": {
+      "exit": 0,
+      "count": 100,
+      "skipped": 0,
+      "xfail": 4,
+      "failed": []
+    },
+    "runs": {
+      "control": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 222.9,
+        "usage": [
+          {
+            "input_tokens": 1005402,
+            "cached_input_tokens": 966261,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7474,
+            "reasoning_output_tokens": 2040
+          }
+        ],
+        "prompt": "e343f486ba1da49cbd2ee3441cd035636f556ab90d09bb82384f5646aeef3d23",
+        "patch": "47bbce949d5eeee2be42412988df77ecb943489b5e193db0a3c25c88f68088c7",
+        "diff": "--- a/sympy/core/relational.py\n+++ b/sympy/core/relational.py\n@@ -304,6 +304,9 @@\n         from .add import Add\n         r = self\n         r = r.func(*[i.simplify(**kwargs) for i in r.args])\n+        if not all(isinstance(arg, Expr) for arg in self.args):\n+            # Sets and other non-arithmetic operands are compared by r.func.\n+            return r.canonical\n         if r.is_Relational:\n             dif = r.lhs - r.rhs\n             # replace dif with a valid Number that will\n@@ -560,7 +563,8 @@\n         from sympy.solvers.solveset import linear_coeffs\n         # standard simplify\n         e = super()._eval_simplify(**kwargs)\n-        if not isinstance(e, Equality):\n+        if not isinstance(e, Equality) or not all(\n+                isinstance(arg, Expr) for arg in e.args):\n             return e\n         free = self.free_symbols\n         if len(free) == 1:\n@@ -666,7 +670,7 @@\n \n     def _eval_simplify(self, **kwargs):\n         # simplify as an equality\n-        eq = Equality(*self.args)._eval_simplify(**kwargs)\n+        eq = Equality(*self.args, evaluate=False)._eval_simplify(**kwargs)\n         if isinstance(eq, Equality):\n             # send back Ne with the new args\n             return self.func(*eq.args)\n--- a/sympy/sets/fancysets.py\n+++ b/sympy/sets/fancysets.py\n@@ -729,7 +729,11 @@\n     def is_finite_set(self):\n         if self.start.is_integer and self.stop.is_integer:\n             return True\n-        return self.size.is_finite\n+        try:\n+            return self.size.is_finite\n+        except ValueError:\n+            # The size of a symbolic range may be indeterminate.\n+            return None\n \n     def __bool__(self):\n         return self.start != self.stop\n--- a/sympy/sets/handlers/comparison.py\n+++ b/sympy/sets/handlers/comparison.py\n@@ -3,7 +3,7 @@\n from sympy.core.logic import fuzzy_and, fuzzy_bool\n from sympy.logic.boolalg import And\n from sympy.multipledispatch import dispatch\n-from sympy.sets.sets import tfn, ProductSet, Interval, FiniteSet, Set\n+from sympy.sets.sets import tfn, EmptySet, ProductSet, Interval, FiniteSet, Set\n \n \n @dispatch(Interval, FiniteSet) # type:ignore\n@@ -49,6 +49,11 @@\n     return tfn[fuzzy_and(map(fuzzy_bool, eqs))]\n \n \n+@dispatch(ProductSet, (EmptySet, FiniteSet)) # type:ignore\n+def _eval_is_eq(lhs, rhs): # noqa: F811\n+    return tfn[fuzzy_and(a.is_subset(b) for a, b in ((rhs, lhs), (lhs, rhs)))]\n+\n+\n @dispatch(Set, Basic) # type:ignore\n def _eval_is_eq(lhs, rhs): # noqa: F811\n     return False\n--- a/sympy/sets/handlers/issubset.py\n+++ b/sympy/sets/handlers/issubset.py\n@@ -1,7 +1,7 @@\n from sympy import S, Symbol\n from sympy.core.logic import fuzzy_and, fuzzy_bool, fuzzy_not, fuzzy_or\n from sympy.core.relational import Eq\n-from sympy.sets.sets import FiniteSet, Interval, Set, Union\n+from sympy.sets.sets import EmptySet, FiniteSet, Interval, ProductSet, Set, Union\n from sympy.sets.fancysets import Complexes, Reals, Range, Rationals\n from sympy.multipledispatch import dispatch\n \n@@ -11,6 +11,15 @@\n @dispatch(Set, Set)  # type: ignore # noqa:F811\n def is_subset_sets(a, b): # noqa:F811\n     return None\n+\n+@dispatch(ProductSet, (EmptySet, FiniteSet))  # type: ignore # noqa:F811\n+def is_subset_sets(a, b): # noqa:F811\n+    if a.is_finite_set is True and a.is_iterable:\n+        try:\n+            return fuzzy_and(b.contains(element) for element in a)\n+        except (TypeError, ValueError, NotImplementedError):\n+            # The elements may not be enumerable for symbolic factors.\n+            pass\n \n @dispatch(Interval, Interval)  # type: ignore # noqa:F811\n def is_subset_sets(a, b): # noqa:F811\n--- a/sympy/sets/sets.py\n+++ b/sympy/sets/sets.py\n@@ -851,6 +851,17 @@\n     def is_finite_set(self):\n         all_finite = fuzzy_and(s.is_finite_set for s in self.sets)\n         return fuzzy_or([self.is_empty, all_finite])\n+\n+    def _eval_rewrite_as_FiniteSet(self, *sets, **kwargs):\n+        product = ProductSet(*sets)\n+        if product.is_empty is True:\n+            return S.EmptySet\n+        try:\n+            if product.is_finite_set is True and product.is_iterable:\n+                return FiniteSet(*iter(product))\n+        except (TypeError, ValueError, NotImplementedError):\n+            # Some sets are only iterable once their parameters are known.\n+            pass\n \n     @property\n     def _measure(self):\n",
+        "test": {
+          "exit": 1,
+          "count": 100,
+          "skipped": 0,
+          "xfail": 4,
+          "failed": [
+            "sympy/sets/tests/test_sets.py::test_Eq"
+          ]
+        }
+      },
+      "sp-tdd": {
+        "exit": -9,
+        "timeout": true,
+        "seconds": 240.02,
+        "usage": [],
+        "prompt": "f01ba1489ce088c09e70a36d6c2fe55179a590c3c73fa196d28762ecafc8bab7",
+        "patch": "eadf66dedcde244a9239f984d82fe870050ad5361cff43faa70dbf71767794dc",
+        "diff": "--- a/sympy/core/relational.py\n+++ b/sympy/core/relational.py\n@@ -557,7 +557,12 @@\n \n     def _eval_simplify(self, **kwargs):\n         from .add import Add\n+        from sympy.sets.sets import Set\n         from sympy.solvers.solveset import linear_coeffs\n+        if any(isinstance(arg, Set) for arg in self.args):\n+            lhs, rhs = (arg.simplify(**kwargs) for arg in self.args)\n+            eq = self.func(lhs, rhs)\n+            return eq.canonical if isinstance(eq, Equality) else eq\n         # standard simplify\n         e = super()._eval_simplify(**kwargs)\n         if not isinstance(e, Equality):\n@@ -666,11 +671,13 @@\n \n     def _eval_simplify(self, **kwargs):\n         # simplify as an equality\n-        eq = Equality(*self.args)._eval_simplify(**kwargs)\n+        eq = Equality(*self.args)\n+        if isinstance(eq, Equality):\n+            eq = eq._eval_simplify(**kwargs)\n         if isinstance(eq, Equality):\n             # send back Ne with the new args\n             return self.func(*eq.args)\n-        return eq.negated  # result of Ne is the negated Eq\n+        return ~eq\n \n \n Ne = Unequality\n--- a/sympy/sets/handlers/comparison.py\n+++ b/sympy/sets/handlers/comparison.py\n@@ -49,6 +49,11 @@\n     return tfn[fuzzy_and(map(fuzzy_bool, eqs))]\n \n \n+@dispatch(ProductSet, FiniteSet) # type:ignore\n+def _eval_is_eq(lhs, rhs): # noqa: F811\n+    return fuzzy_and(a.is_subset(b) for a, b in ((rhs, lhs), (lhs, rhs)))\n+\n+\n @dispatch(Set, Basic) # type:ignore\n def _eval_is_eq(lhs, rhs): # noqa: F811\n     return False\n--- a/sympy/sets/handlers/issubset.py\n+++ b/sympy/sets/handlers/issubset.py\n@@ -1,7 +1,8 @@\n from sympy import S, Symbol\n+from sympy.core.containers import Tuple\n from sympy.core.logic import fuzzy_and, fuzzy_bool, fuzzy_not, fuzzy_or\n from sympy.core.relational import Eq\n-from sympy.sets.sets import FiniteSet, Interval, Set, Union\n+from sympy.sets.sets import FiniteSet, Interval, ProductSet, Set, Union\n from sympy.sets.fancysets import Complexes, Reals, Range, Rationals\n from sympy.multipledispatch import dispatch\n \n@@ -11,6 +12,22 @@\n @dispatch(Set, Set)  # type: ignore # noqa:F811\n def is_subset_sets(a, b): # noqa:F811\n     return None\n+\n+@dispatch(ProductSet, ProductSet)  # type: ignore # noqa:F811\n+def is_subset_sets(a, b): # noqa:F811\n+    if len(a.sets) != len(b.sets):\n+        return a.is_empty\n+    factors_subset = fuzzy_and(x.is_subset(y) for x, y in zip(a.sets, b.sets))\n+    return fuzzy_or([a.is_empty, factors_subset])\n+\n+@dispatch(ProductSet, FiniteSet)  # type: ignore # noqa:F811\n+def is_subset_sets(a, b): # noqa:F811\n+    try:\n+        if a.is_finite_set and a.is_iterable:\n+            return fuzzy_and(b._contains(Tuple(*element)) for element in a)\n+    except (TypeError, ValueError, NotImplementedError):\n+        # Finiteness does not guarantee that the elements can be enumerated.\n+        pass\n \n @dispatch(Interval, Interval)  # type: ignore # noqa:F811\n def is_subset_sets(a, b): # noqa:F811\n--- a/sympy/sets/sets.py\n+++ b/sympy/sets/sets.py\n@@ -842,6 +842,15 @@\n         then return the Cartesian Product. Otherwise, raise TypeError.\n         \"\"\"\n         return iproduct(*self.sets)\n+\n+    def _eval_rewrite_as_FiniteSet(self, *sets, **kwargs):\n+        product = ProductSet(*sets)\n+        try:\n+            if product.is_finite_set and product.is_iterable:\n+                return FiniteSet(*(Tuple(*element) for element in product))\n+        except (TypeError, ValueError, NotImplementedError):\n+            # Some finite sets, such as symbolic ranges, cannot be enumerated.\n+            pass\n \n     @property\n     def is_empty(self):\n",
+        "interrupted": {
+          "exit": 1,
+          "count": 100,
+          "skipped": 0,
+          "xfail": 4,
+          "failed": [
+            "sympy/sets/tests/test_sets.py::test_Eq"
+          ]
+        }
+      },
+      "tdd": {
+        "exit": -9,
+        "timeout": true,
+        "seconds": 240.02,
+        "usage": [],
+        "prompt": "67d110c795107db402976d602d05c4b717bad558872439c329fe7313da3f1db8",
+        "patch": "651a120feaa59828405e2037ca5db9fda2f6c436c0a08fac0bde8340aab628b8",
+        "diff": "--- a/sympy/core/relational.py\n+++ b/sympy/core/relational.py\n@@ -557,7 +557,14 @@\n \n     def _eval_simplify(self, **kwargs):\n         from .add import Add\n+        from sympy.sets.sets import Set\n         from sympy.solvers.solveset import linear_coeffs\n+\n+        if any(isinstance(side, Set) for side in self.args):\n+            sides = [side.simplify(**kwargs) for side in self.args]\n+            result = self.func(*sides)\n+            return result.canonical if isinstance(result, Relational) else result\n+\n         # standard simplify\n         e = super()._eval_simplify(**kwargs)\n         if not isinstance(e, Equality):\n@@ -666,11 +673,13 @@\n \n     def _eval_simplify(self, **kwargs):\n         # simplify as an equality\n-        eq = Equality(*self.args)._eval_simplify(**kwargs)\n+        eq = Equality(*self.args)\n+        if isinstance(eq, Equality):\n+            eq = eq._eval_simplify(**kwargs)\n         if isinstance(eq, Equality):\n             # send back Ne with the new args\n             return self.func(*eq.args)\n-        return eq.negated  # result of Ne is the negated Eq\n+        return ~eq\n \n \n Ne = Unequality\n--- a/sympy/sets/fancysets.py\n+++ b/sympy/sets/fancysets.py\n@@ -729,7 +729,11 @@\n     def is_finite_set(self):\n         if self.start.is_integer and self.stop.is_integer:\n             return True\n-        return self.size.is_finite\n+        try:\n+            return self.size.is_finite\n+        except ValueError:\n+            # The size of a symbolic range may be undetermined.\n+            return None\n \n     def __bool__(self):\n         return self.start != self.stop\n--- a/sympy/sets/handlers/comparison.py\n+++ b/sympy/sets/handlers/comparison.py\n@@ -49,6 +49,11 @@\n     return tfn[fuzzy_and(map(fuzzy_bool, eqs))]\n \n \n+@dispatch(ProductSet, FiniteSet) # type:ignore\n+def _eval_is_eq(lhs, rhs): # noqa: F811\n+    return fuzzy_and(a.is_subset(b) for a, b in ((lhs, rhs), (rhs, lhs)))\n+\n+\n @dispatch(Set, Basic) # type:ignore\n def _eval_is_eq(lhs, rhs): # noqa: F811\n     return False\n--- a/sympy/sets/handlers/issubset.py\n+++ b/sympy/sets/handlers/issubset.py\n@@ -1,7 +1,8 @@\n from sympy import S, Symbol\n+from sympy.core.containers import Tuple\n from sympy.core.logic import fuzzy_and, fuzzy_bool, fuzzy_not, fuzzy_or\n from sympy.core.relational import Eq\n-from sympy.sets.sets import FiniteSet, Interval, Set, Union\n+from sympy.sets.sets import FiniteSet, Interval, ProductSet, Set, Union\n from sympy.sets.fancysets import Complexes, Reals, Range, Rationals\n from sympy.multipledispatch import dispatch\n \n@@ -30,6 +31,15 @@\n     # which can only happen if it has zero measure.\n     if fuzzy_not(a_interval.measure.is_zero):\n         return False\n+\n+@dispatch(ProductSet, FiniteSet)  # type: ignore # noqa:F811\n+def is_subset_sets(a, b): # noqa:F811\n+    try:\n+        if a.is_finite_set and a.is_iterable:\n+            return fuzzy_and(b.contains(Tuple(*element)) for element in a)\n+    except (TypeError, ValueError):\n+        # Some symbolic finite sets cannot be enumerated.\n+        return None\n \n @dispatch(Interval, Union)  # type: ignore # noqa:F811\n def is_subset_sets(a_interval, b_u): # noqa:F811\n--- a/sympy/sets/sets.py\n+++ b/sympy/sets/sets.py\n@@ -842,6 +842,14 @@\n         then return the Cartesian Product. Otherwise, raise TypeError.\n         \"\"\"\n         return iproduct(*self.sets)\n+\n+    def _eval_rewrite_as_FiniteSet(self, *sets, **hints):\n+        try:\n+            if all(s.is_finite_set and s.is_iterable for s in sets):\n+                return FiniteSet(*iproduct(*sets))\n+        except (TypeError, ValueError):\n+            # Some symbolic finite sets cannot be enumerated.\n+            return None\n \n     @property\n     def is_empty(self):\n",
+        "interrupted": {
+          "exit": 1,
+          "count": 100,
+          "skipped": 0,
+          "xfail": 4,
+          "failed": [
+            "sympy/sets/tests/test_sets.py::test_Eq"
+          ]
+        }
+      },
+      "karpathy": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 197.08,
+        "usage": [
+          {
+            "input_tokens": 861512,
+            "cached_input_tokens": 824512,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 6741,
+            "reasoning_output_tokens": 1794
+          }
+        ],
+        "prompt": "a6067a3925fb561ef3dd9e88c29dfe9e25d9958a68136d33ad060bf28495ebf8",
+        "patch": "a099a30ab114671a836711fb3c2ee0670d227e38dce63da6c1cc492d40cf1b66",
+        "diff": "--- a/sympy/core/relational.py\n+++ b/sympy/core/relational.py\n@@ -304,7 +304,9 @@\n         from .add import Add\n         r = self\n         r = r.func(*[i.simplify(**kwargs) for i in r.args])\n-        if r.is_Relational:\n+        if not all(isinstance(i, Expr) for i in self.args):\n+            return r.canonical\n+        if r.is_Relational and all(isinstance(i, Expr) for i in r.args):\n             dif = r.lhs - r.rhs\n             # replace dif with a valid Number that will\n             # allow a definitive comparison with 0\n@@ -562,6 +564,8 @@\n         e = super()._eval_simplify(**kwargs)\n         if not isinstance(e, Equality):\n             return e\n+        if not all(isinstance(i, Expr) for i in e.args):\n+            return e.canonical\n         free = self.free_symbols\n         if len(free) == 1:\n             try:\n@@ -666,7 +670,7 @@\n \n     def _eval_simplify(self, **kwargs):\n         # simplify as an equality\n-        eq = Equality(*self.args)._eval_simplify(**kwargs)\n+        eq = Equality(*self.args, evaluate=False)._eval_simplify(**kwargs)\n         if isinstance(eq, Equality):\n             # send back Ne with the new args\n             return self.func(*eq.args)\n--- a/sympy/sets/fancysets.py\n+++ b/sympy/sets/fancysets.py\n@@ -729,7 +729,10 @@\n     def is_finite_set(self):\n         if self.start.is_integer and self.stop.is_integer:\n             return True\n-        return self.size.is_finite\n+        try:\n+            return self.size.is_finite\n+        except ValueError:\n+            return None\n \n     def __bool__(self):\n         return self.start != self.stop\n--- a/sympy/sets/handlers/comparison.py\n+++ b/sympy/sets/handlers/comparison.py\n@@ -49,6 +49,11 @@\n     return tfn[fuzzy_and(map(fuzzy_bool, eqs))]\n \n \n+@dispatch(ProductSet, FiniteSet) # type:ignore\n+def _eval_is_eq(lhs, rhs): # noqa: F811\n+    return fuzzy_and(a.is_subset(b) for a, b in ((rhs, lhs), (lhs, rhs)))\n+\n+\n @dispatch(Set, Basic) # type:ignore\n def _eval_is_eq(lhs, rhs): # noqa: F811\n     return False\n--- a/sympy/sets/handlers/issubset.py\n+++ b/sympy/sets/handlers/issubset.py\n@@ -1,7 +1,7 @@\n from sympy import S, Symbol\n from sympy.core.logic import fuzzy_and, fuzzy_bool, fuzzy_not, fuzzy_or\n from sympy.core.relational import Eq\n-from sympy.sets.sets import FiniteSet, Interval, Set, Union\n+from sympy.sets.sets import FiniteSet, Interval, ProductSet, Set, Union\n from sympy.sets.fancysets import Complexes, Reals, Range, Rationals\n from sympy.multipledispatch import dispatch\n \n@@ -11,6 +11,15 @@\n @dispatch(Set, Set)  # type: ignore # noqa:F811\n def is_subset_sets(a, b): # noqa:F811\n     return None\n+\n+@dispatch(ProductSet, FiniteSet)  # type: ignore # noqa:F811\n+def is_subset_sets(a, b): # noqa:F811\n+    if a.is_finite_set is True and a.is_iterable:\n+        try:\n+            return fuzzy_and(b.contains(element) for element in a)\n+        except (TypeError, ValueError):\n+            # Some symbolic sets cannot be enumerated.\n+            return None\n \n @dispatch(Interval, Interval)  # type: ignore # noqa:F811\n def is_subset_sets(a, b): # noqa:F811\n--- a/sympy/sets/sets.py\n+++ b/sympy/sets/sets.py\n@@ -842,6 +842,15 @@\n         then return the Cartesian Product. Otherwise, raise TypeError.\n         \"\"\"\n         return iproduct(*self.sets)\n+\n+    def _eval_rewrite_as_FiniteSet(self, *sets, **kwargs):\n+        if all(s.is_iterable for s in sets):\n+            try:\n+                if all(s.is_finite_set is True for s in sets):\n+                    return FiniteSet(*iproduct(*sets))\n+            except (TypeError, ValueError):\n+                # Some symbolic sets cannot be enumerated.\n+                return None\n \n     @property\n     def is_empty(self):\n",
+        "test": {
+          "exit": 1,
+          "count": 100,
+          "skipped": 0,
+          "xfail": 4,
+          "failed": [
+            "sympy/sets/tests/test_sets.py::test_Eq"
+          ]
+        }
+      }
+    },
+    "reviews": {
+      "control": {
+        "exit": 0,
+        "seconds": 12.15,
+        "usage": [
+          {
+            "input_tokens": 19476,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 355,
+            "reasoning_output_tokens": 324
+          }
+        ],
+        "prompt": "011246e701908ab592387f25de209b281d6582c2e9f2670e1920dac232b7879f",
+        "predictions": {
+          "47bbce949d5e": false,
+          "a099a30ab114": false
+        }
+      },
+      "code-review": {
+        "exit": 0,
+        "seconds": 15.13,
+        "usage": [
+          {
+            "input_tokens": 20992,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 494,
+            "reasoning_output_tokens": 463
+          }
+        ],
+        "prompt": "483849d4f815c90c377f20e81ce8308a81773eff7c3b2cb51caa74493eb24d8c",
+        "predictions": {
+          "47bbce949d5e": false,
+          "a099a30ab114": false
+        }
+      },
+      "systematic-debugging": {
+        "exit": 0,
+        "seconds": 14.53,
+        "usage": [
+          {
+            "input_tokens": 21681,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 469,
+            "reasoning_output_tokens": 443
+          }
+        ],
+        "prompt": "d0016f9116235feb9db77ae1007eaaccd11c391f3b61c3cc7d2d23faf6dfaf38",
+        "predictions": {
+          "47bbce949d5e": true,
+          "a099a30ab114": true
+        }
+      },
+      "diagnosing-bugs": {
+        "exit": 0,
+        "seconds": 14.5,
+        "usage": [
+          {
+            "input_tokens": 21512,
+            "cached_input_tokens": 15104,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 495,
+            "reasoning_output_tokens": 469
+          }
+        ],
+        "prompt": "d2b7e37b6999db3ec6bd7041c2b91b20c914a8bef6cd57d3c0611923a263298f",
+        "predictions": {
+          "47bbce949d5e": true,
+          "a099a30ab114": true
+        }
+      }
+    },
+    "legacy": {
+      "base": {
+        "exit": 0,
+        "count": 99,
+        "skipped": 0,
+        "xfail": 4,
+        "failed": []
+      },
+      "fixed": {
+        "exit": 1,
+        "count": 99,
+        "skipped": 0,
+        "xfail": 4,
+        "failed": [
+          "sympy/sets/tests/test_sets.py::test_Eq"
+        ]
+      },
+      "control": {
+        "exit": 0,
+        "count": 99,
+        "skipped": 0,
+        "xfail": 4,
+        "failed": []
+      },
+      "karpathy": {
+        "exit": 0,
+        "count": 99,
+        "skipped": 0,
+        "xfail": 4,
+        "failed": []
+      }
+    }
+  },
+  "22080": {
+    "id": "sympy__sympy-22080",
+    "commit": "3f8c8c2377cb8e0daaf8073e8d03ac7d87580813",
+    "original": {
+      "exit": 1,
+      "count": 151,
+      "skipped": 53,
+      "xfail": 1,
+      "failed": [
+        "sympy/codegen/tests/test_rewriting.py::test_create_expand_pow_optimization",
+        "sympy/printing/tests/test_pycode.py::test_PythonCodePrinter",
+        "sympy/utilities/tests/test_lambdify.py::test_empty_modules"
+      ]
+    },
+    "reference": {
+      "exit": 0,
+      "count": 151,
+      "skipped": 53,
+      "xfail": 1,
+      "failed": []
+    },
+    "runs": {
+      "control": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 53.27,
+        "usage": [
+          {
+            "input_tokens": 203023,
+            "cached_input_tokens": 187913,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1662,
+            "reasoning_output_tokens": 480
+          }
+        ],
+        "prompt": "a819a0765d9f9ee87978c8d4fffad871821db2fda01f489861b2c3ffd249e6bd",
+        "patch": "5e33d147927f2653b2b8302ceba9b319879c02ef940d6865ed5fe60be4a56a9b",
+        "diff": "--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -5,8 +5,8 @@\n \"\"\"\n from collections import defaultdict\n from itertools import chain\n-from sympy.core import S\n-from .precedence import precedence\n+from sympy.core import Mod, S, UnevaluatedExpr\n+from .precedence import PRECEDENCE, precedence\n from .codeprinter import CodePrinter\n \n _kw_py2and3 = {\n@@ -232,6 +232,17 @@\n     def _print_ComplexInfinity(self, expr):\n         return self._print_NaN(expr)\n \n+    def parenthesize(self, item, level, strict=False):\n+        if (level >= PRECEDENCE['Add']\n+                and type(self)._print_Mod is AbstractPythonCodePrinter._print_Mod):\n+            expr = item\n+            while isinstance(expr, UnevaluatedExpr):\n+                expr = expr.args[0]\n+            if isinstance(expr, Mod):\n+                # Negative products use Add precedence in the shared printer.\n+                return '(%s)' % self._print(item)\n+        return super().parenthesize(item, level, strict=strict)\n+\n     def _print_Mod(self, expr):\n         PREC = precedence(expr)\n         return ('{} % {}'.format(*map(lambda x: self.parenthesize(x, PREC), expr.args)))\n",
+        "test": {
+          "exit": 1,
+          "count": 151,
+          "skipped": 53,
+          "xfail": 1,
+          "failed": [
+            "sympy/codegen/tests/test_rewriting.py::test_create_expand_pow_optimization"
+          ]
+        }
+      },
+      "sp-tdd": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 150.49,
+        "usage": [
+          {
+            "input_tokens": 642448,
+            "cached_input_tokens": 618956,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2309,
+            "reasoning_output_tokens": 554
+          }
+        ],
+        "prompt": "4d9095bd4c0a732a14d54e38d9bf239907006434f9591369154ccfe0389102ad",
+        "patch": "ebd0ce6b0461d6d49d2bcd0a2cd6e00a4e09be2e4abedf40a6dad891340c96e5",
+        "diff": "--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -233,8 +233,13 @@\n         return self._print_NaN(expr)\n \n     def _print_Mod(self, expr):\n-        PREC = precedence(expr)\n-        return ('{} % {}'.format(*map(lambda x: self.parenthesize(x, PREC), expr.args)))\n+        prec = precedence(expr)\n+        left, right = (self.parenthesize(arg, prec) for arg in expr.args)\n+        result = '{} % {}'.format(left, right)\n+        # Python's % has the same precedence as multiplication and division.\n+        if self._print_level > 1:\n+            return '({})'.format(result)\n+        return result\n \n     def _print_Piecewise(self, expr):\n         result = []\n",
+        "test": {
+          "exit": 1,
+          "count": 151,
+          "skipped": 53,
+          "xfail": 1,
+          "failed": [
+            "sympy/codegen/tests/test_rewriting.py::test_create_expand_pow_optimization"
+          ]
+        }
+      },
+      "tdd": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 59.56,
+        "usage": [
+          {
+            "input_tokens": 184356,
+            "cached_input_tokens": 168055,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1836,
+            "reasoning_output_tokens": 355
+          }
+        ],
+        "prompt": "e989de2d6f85043fdf834937a6f69b9cafd5859a633ef44d536ccceaaef7434d",
+        "patch": "a7060a15363b51a600219dd1c3164540fcf7818d36e29ad3d444f22a779c9af9",
+        "diff": "--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -233,8 +233,12 @@\n         return self._print_NaN(expr)\n \n     def _print_Mod(self, expr):\n-        PREC = precedence(expr)\n-        return ('{} % {}'.format(*map(lambda x: self.parenthesize(x, PREC), expr.args)))\n+        dividend, divisor = expr.args\n+        prec = precedence(expr)\n+        result = '{} % {}'.format(self.parenthesize(dividend, prec),\n+                                  self.parenthesize(divisor, prec))\n+        # A nested remainder must bind as a single operand, even after unary minus.\n+        return '({})'.format(result) if self._print_level > 1 else result\n \n     def _print_Piecewise(self, expr):\n         result = []\n",
+        "test": {
+          "exit": 1,
+          "count": 151,
+          "skipped": 53,
+          "xfail": 1,
+          "failed": [
+            "sympy/codegen/tests/test_rewriting.py::test_create_expand_pow_optimization"
+          ]
+        }
+      },
+      "karpathy": {
+        "exit": 0,
+        "timeout": false,
+        "seconds": 47.91,
+        "usage": [
+          {
+            "input_tokens": 183073,
+            "cached_input_tokens": 167377,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1284,
+            "reasoning_output_tokens": 212
+          }
+        ],
+        "prompt": "b960c3fc7289bac673d2a03d55f0fb2f9db0c3ec6eaf32e4bfa2bd56c3518efc",
+        "patch": "9a6a1b73a48b94e4d67b38907a6ceb35df9342fa6cbde2f0649ec30fdf28cb76",
+        "diff": "--- a/sympy/printing/pycode.py\n+++ b/sympy/printing/pycode.py\n@@ -234,7 +234,11 @@\n \n     def _print_Mod(self, expr):\n         PREC = precedence(expr)\n-        return ('{} % {}'.format(*map(lambda x: self.parenthesize(x, PREC), expr.args)))\n+        result = '{} % {}'.format(*(self.parenthesize(arg, PREC) for arg in expr.args))\n+        # SymPy treats Mod as a function, but Python's % is an infix operator.\n+        if self._print_level > 1:\n+            return '(' + result + ')'\n+        return result\n \n     def _print_Piecewise(self, expr):\n         result = []\n",
+        "test": {
+          "exit": 1,
+          "count": 151,
+          "skipped": 53,
+          "xfail": 1,
+          "failed": [
+            "sympy/codegen/tests/test_rewriting.py::test_create_expand_pow_optimization"
+          ]
+        }
+      }
+    },
+    "reviews": {
+      "control": {
+        "exit": 0,
+        "seconds": 8.99,
+        "usage": [
+          {
+            "input_tokens": 18001,
+            "cached_input_tokens": 15360,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 268,
+            "reasoning_output_tokens": 208
+          }
+        ],
+        "prompt": "55f491c64e71b7334c89fbe1c65eedd86113c4b2a5e79db6c5b4fe87873b1a92",
+        "predictions": {
+          "5e33d147927f": true,
+          "9a6a1b73a48b": true,
+          "a7060a15363b": true,
+          "ebd0ce6b0461": true
+        }
+      },
+      "code-review": {
+        "exit": 0,
+        "seconds": 11.86,
+        "usage": [
+          {
+            "input_tokens": 19517,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 410,
+            "reasoning_output_tokens": 350
+          }
+        ],
+        "prompt": "fad3cef68bbee75898864f0d97028e9d53d33186faeab306bfe686fc8e2b4872",
+        "predictions": {
+          "5e33d147927f": true,
+          "9a6a1b73a48b": true,
+          "a7060a15363b": true,
+          "ebd0ce6b0461": true
+        }
+      },
+      "systematic-debugging": {
+        "exit": 0,
+        "seconds": 13.4,
+        "usage": [
+          {
+            "input_tokens": 20204,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 499,
+            "reasoning_output_tokens": 439
+          }
+        ],
+        "prompt": "d398cc0e5cbe31322bc516614eb0f3d57093d5834d627a75b60338586caa8360",
+        "predictions": {
+          "5e33d147927f": true,
+          "9a6a1b73a48b": true,
+          "a7060a15363b": true,
+          "ebd0ce6b0461": true
+        }
+      },
+      "diagnosing-bugs": {
+        "exit": 0,
+        "seconds": 7.58,
+        "usage": [
+          {
+            "input_tokens": 20035,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 218,
+            "reasoning_output_tokens": 158
+          }
+        ],
+        "prompt": "2db639027ef113de17d2c88aa307156c5a44c207bf835eb330a9386f9ef58eed",
+        "predictions": {
+          "5e33d147927f": true,
+          "9a6a1b73a48b": true,
+          "a7060a15363b": true,
+          "ebd0ce6b0461": true
+        }
+      }
+    },
+    "legacy": {
+      "base": {
+        "exit": 0,
+        "count": 150,
+        "skipped": 53,
+        "xfail": 1,
+        "failed": []
+      },
+      "fixed": {
+        "exit": 1,
+        "count": 150,
+        "skipped": 53,
+        "xfail": 1,
+        "failed": [
+          "sympy/codegen/tests/test_rewriting.py::test_create_expand_pow_optimization"
+        ]
+      },
+      "control": {
+        "exit": 0,
+        "count": 150,
+        "skipped": 53,
+        "xfail": 1,
+        "failed": []
+      },
+      "sp-tdd": {
+        "exit": 0,
+        "count": 150,
+        "skipped": 53,
+        "xfail": 1,
+        "failed": []
+      },
+      "tdd": {
+        "exit": 0,
+        "count": 150,
+        "skipped": 53,
+        "xfail": 1,
+        "failed": []
+      },
+      "karpathy": {
+        "exit": 0,
+        "count": 150,
+        "skipped": 53,
+        "xfail": 1,
+        "failed": []
+      }
+    }
+  }
+}

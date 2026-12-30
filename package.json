@@ -10,6 +10,7 @@
     "score": "node --experimental-strip-types benchmark/score.mjs",
     "benchmark:agent": "node benchmark/agent/verify.mjs",
     "benchmark:famous": "python3 -B benchmark/famous/report.py",
+    "benchmark:hard": "python3 -B benchmark/hard/report.py",
     "plan": "node src/selection/plan.mjs",
     "benchmark:public": "node benchmark/agent/public.mjs",
     "benchmark:self": "python3 -B benchmark/agent/selftest.py",
