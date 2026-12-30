@@ -98,6 +98,10 @@ npm run benchmark:github
 
 [실험 절차와 오판 분석](docs/github-study.md) · [첫 실행](benchmark/github/results.json) · [재실험](benchmark/github/replication.json) · [연구 근거와 도구 비교](docs/evaluation-research.md)
 
+## macOS에서 실행 범위 제한하기
+
+`npm run benchmark:github -- --macos-offline`으로 공개 JavaScript 제출물을 재채점할 수 있습니다. 원본을 내려받는 Git은 네트워크를 사용합니다. 제출물 채점 프로세스의 네트워크 연결과 작업 폴더 쓰기는 차단합니다. 네트워크가 필요 없는 Node 편집기를 비교할 때는 `npm run compare:offline`을 사용하세요. [적용 범위와 검증 결과](docs/offline.md)를 먼저 확인하세요.
+
 ## 내 하네스 비교하기
 
 1. [실험 설정](examples/codex-ab.json)의 두 실행 명령에 같은 모델과 추론 설정을 지정합니다. 기본 예제는 로컬 Codex 설정을 사용합니다. 비교할 지침만 `instructions`에 각각 작성합니다.

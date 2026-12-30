@@ -1,6 +1,7 @@
 import { realpath } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { promisify, isDeepStrictEqual } from "node:util";
+import { offlineNode } from "./offline.mjs";
 const run = promisify(execFile);
 // Only the probe and the candidate module enter this process. The oracle stays in the parent.
 export async function observe(dir, probe) {
@@ -14,25 +15,26 @@ export async function observe(dir, probe) {
   emit(stringify(v===undefined?{status:"undefined"}:{status:"value",value:v}));
  }catch(e){emit(stringify({status:"throw",name:e?.name??"Error"}))}
  `;
+  const args = [
+    "--permission",
+    "--allow-fs-read=" + dir,
+    "--max-old-space-size=96",
+    "--input-type=module",
+    "-e",
+    code,
+  ];
+  const [program, ...argv] =
+    process.platform === "darwin"
+      ? offlineNode(dir, args)
+      : [process.execPath, ...args];
   try {
-    const { stdout } = await run(
-      process.execPath,
-      [
-        "--permission",
-        "--allow-fs-read=" + dir,
-        "--max-old-space-size=96",
-        "--input-type=module",
-        "-e",
-        code,
-      ],
-      {
-        cwd: dir,
-        env: { TZ: "UTC", LANG: "en_US.UTF-8" },
-        timeout: 3000,
-        killSignal: "SIGKILL",
-        maxBuffer: 131072,
-      },
-    );
+    const { stdout } = await run(program, argv, {
+      cwd: dir,
+      env: { TZ: "UTC", LANG: "en_US.UTF-8" },
+      timeout: 3000,
+      killSignal: "SIGKILL",
+      maxBuffer: 131072,
+    });
     const value = JSON.parse(stdout);
     if (
       value?.status === "undefined" ||

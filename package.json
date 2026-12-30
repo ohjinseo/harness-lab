@@ -25,7 +25,8 @@
     "target": "python3 -B experiment/target.py",
     "benchmark:transfer": "python3 -B benchmark/transfer/download.py && uv run --no-project --python 3.13 --with scipy==1.18.1 python -B benchmark/transfer/check.py && uv run --no-project --python 3.13 --with scipy==1.18.1 python -B benchmark/transfer/evaluate.py",
     "skills": "python3 -B experiment/skills.py",
-    "benchmark:skills": "python3 -B benchmark/skills/check.py && uv run --no-project --python 3.13 --with-requirements benchmark/scale/requirements.txt python -B benchmark/skills/audit.py"
+    "benchmark:skills": "python3 -B benchmark/skills/check.py && uv run --no-project --python 3.13 --with-requirements benchmark/scale/requirements.txt python -B benchmark/skills/audit.py",
+    "compare:offline": "node --experimental-strip-types experiment/run.mjs --macos-offline"
   },
   "type": "module",
   "dependencies": {

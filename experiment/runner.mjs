@@ -1,6 +1,6 @@
 import { execute } from "./process.mjs";
 export { usage } from "./process.mjs";
-import { validProject, withProjects } from "./github.mjs";
+import { validProject, withProjects, validateOfflineTasks } from "./github.mjs";
 import { createHash } from "node:crypto";
 import { mkdtemp, writeFile, readFile, rm, lstat } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -14,6 +14,20 @@ const hash = (value) =>
 const nonempty = (x) => typeof x === "string" && x.trim();
 export function validate(config, tasks) {
   const { arms, repeats, timeoutMs } = config;
+  if (config.isolation !== undefined && config.isolation !== "macos-offline")
+    throw Error("Unknown isolation policy");
+  if (config.isolation === "macos-offline") {
+    validateOfflineTasks(tasks);
+    if (
+      arms.some(
+        (a) =>
+          !["node", process.execPath].includes(a.command[0]) ||
+          a.command.length !== 3 ||
+          a.command[1] !== "-e",
+      )
+    )
+      throw Error("macos-offline accepts only node -e scripts");
+  }
   if (
     !Array.isArray(arms) ||
     arms.length !== 2 ||
@@ -79,7 +93,7 @@ export async function grade(source, tests) {
     }
   });
 }
-async function attempt(arm, task, timeout) {
+async function attempt(arm, task, timeout, isolation) {
   const cwd = await mkdtemp(join(tmpdir(), "hlab-"));
   try {
     await writeFile(join(cwd, "AGENTS.md"), arm.instructions);
@@ -89,7 +103,7 @@ async function attempt(arm, task, timeout) {
       task.prompt +
       "\nRead AGENTS.md. Edit solution.js to define synchronous solve(input). Use plain JS without imports. Return a JSON value.\n";
     const start = performance.now();
-    const result = await execute(arm.command, cwd, prompt, timeout);
+    const result = await execute(arm.command, cwd, prompt, timeout, isolation);
     const ms = Math.round(performance.now() - start);
     let source;
     if (!result.error) {
@@ -115,7 +129,7 @@ async function attempt(arm, task, timeout) {
 }
 export async function compare(config, tasks) {
   validate(config, tasks);
-  return withProjects(tasks, async (projects) => {
+  const run = async (projects) => {
     const { arms, repeats, timeoutMs } = config;
     const report = {
       schema: "harness-lab/1",
@@ -127,6 +141,7 @@ export async function compare(config, tasks) {
       repeats,
       timeoutMs,
       node: process.version,
+      isolation: config.isolation ?? "trusted-local",
       projects: Object.fromEntries(
         [...projects].map(([id, p]) => [id, p.reference]),
       ),
@@ -146,10 +161,16 @@ export async function compare(config, tasks) {
             ? await projects
                 .get(t.id)
                 .attempt(arms[key === "a" ? 0 : 1], timeoutMs)
-            : await attempt(arms[key === "a" ? 0 : 1], t, timeoutMs);
+            : await attempt(
+                arms[key === "a" ? 0 : 1],
+                t,
+                timeoutMs,
+                config.isolation,
+              );
         report.trials.push(trial);
       }
     }
     return { ...report, summary: summarize(report) };
-  });
+  };
+  return withProjects(tasks, run, config.isolation);
 }

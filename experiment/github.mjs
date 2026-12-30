@@ -14,7 +14,7 @@ import {
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
-import { observeAll, calibrate, score } from "./probe.mjs";
+import { observe, observeAll, calibrate, score } from "./probe.mjs";
 import { tap, installTap } from "./tap.mjs";
 import { execute } from "./process.mjs";
 
@@ -73,13 +73,21 @@ async function temporary(fn) {
     await rm(dir, { recursive: true, force: true });
   }
 }
-export async function fetchRevision(dir, repo, commit) {
+export async function fetchRevision(dir, repo, commit, restricted = false) {
   await mkdir(dir, { recursive: true });
   const run = (...args) =>
-    git("git", args, {
+    git(restricted ? "/usr/bin/git" : "git", args, {
       cwd: dir,
       timeout: 120000,
-      env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
+      env: restricted
+        ? {
+            PATH: "/usr/bin:/bin",
+            GIT_CONFIG_GLOBAL: "/dev/null",
+            GIT_CONFIG_NOSYSTEM: "1",
+            GIT_TERMINAL_PROMPT: "0",
+            GIT_ALLOW_PROTOCOL: "https",
+          }
+        : { ...process.env, GIT_TERMINAL_PROMPT: "0" },
     });
   await run("init", "-q");
   await run(
@@ -250,7 +258,7 @@ export async function prepare(root, t, fetcher = fetchRevision) {
       checks: score(values, target),
     };
   }
-  async function attempt(arm, timeout) {
+  async function attempt(arm, timeout, isolation) {
     return temporary(async (dir) => {
       await cp(base, dir, { recursive: true, verbatimSymlinks: true });
       if (!t.runner && frozen.length) await installTap(dir);
@@ -270,6 +278,7 @@ export async function prepare(root, t, fetcher = fetchRevision) {
           t.files.join(", ") +
           ".\n",
         timeout,
+        isolation,
       );
       const ms = Math.round(performance.now() - start);
       const failure = (error) => ({
@@ -297,7 +306,41 @@ export async function prepare(root, t, fetcher = fetchRevision) {
   }
   return { reference, attempt, evaluate, replayPatch };
 }
-export async function withProjects(tasks, fn) {
+export function validateOfflineTasks(tasks) {
+  if (process.platform !== "darwin")
+    throw Error("macos-offline requires macOS");
+  if (tasks.some((t) => t.setup || t.runner || t.tests?.some((c) => c.tap)))
+    throw Error("macos-offline rejects setup, native and TAP commands");
+}
+async function checkOffline() {
+  await temporary(async (dir) => {
+    const result = await execute(
+      [
+        "node",
+        "-e",
+        "require('node:fs').writeFileSync('index.js','module.exports=17')",
+      ],
+      dir,
+      "",
+      5000,
+      "macos-offline",
+    );
+    if (result.error || (await observe(dir, "m.default")).value !== 17)
+      throw Error(
+        "macos-offline preflight failed. Check sandbox-exec and Node compatibility.",
+      );
+  });
+}
+export async function withProjects(tasks, fn, isolation) {
+  if (isolation !== undefined && isolation !== "macos-offline")
+    throw Error("Unknown isolation policy");
+  if (isolation) {
+    validateOfflineTasks(tasks);
+    await checkOffline();
+  }
+  const fetcher = isolation
+    ? (dir, repo, commit) => fetchRevision(dir, repo, commit, true)
+    : fetchRevision;
   return temporary(async (root) => {
     const projects = new Map();
     for (const [i, t] of tasks.entries()) {
@@ -305,7 +348,15 @@ export async function withProjects(tasks, fn) {
       console.error(
         "검사 기준 확인 중 · " + t.repo + " @ " + t.base.slice(0, 8),
       );
-      projects.set(t.id, await prepare(join(root, String(i)), t));
+      const project = await prepare(join(root, String(i)), t, fetcher);
+      if (isolation) {
+        const attempt = project.attempt;
+        project.attempt = (arm, timeout) => attempt(arm, timeout, isolation);
+        project.replayPatch = async () => {
+          throw Error("macos-offline rejects external patch commands");
+        };
+      }
+      projects.set(t.id, project);
     }
     return fn(projects);
   });

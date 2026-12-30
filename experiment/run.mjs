@@ -1,8 +1,17 @@
 import { readFile, writeFile, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { compare } from "./runner.mjs";
-const [configPath, suitePath, dest] = process.argv.slice(2);
-if (!configPath || !suitePath || !dest)
+const args = process.argv.slice(2);
+const restricted = args[0] === "--macos-offline";
+if (restricted) args.shift();
+const [configPath, suitePath, dest] = args;
+if (
+  args.length !== 3 ||
+  !configPath ||
+  !suitePath ||
+  !dest ||
+  args.some((x) => x.startsWith("--"))
+)
   throw Error("npm run compare -- config.json tasks.json report.json");
 try {
   await access(dest);
@@ -12,13 +21,31 @@ try {
 }
 const load = async (path) => JSON.parse(await readFile(path, "utf8"));
 const config = await load(configPath);
+if (restricted) {
+  if (config.isolation !== undefined && config.isolation !== "macos-offline")
+    throw Error("Conflicting isolation policy");
+  config.isolation = "macos-offline";
+}
 const usesFixture = config.arms.some((a) => a.command.includes("{fixture}"));
-for (const a of config.arms)
+for (const a of config.arms) {
+  if (
+    config.isolation === "macos-offline" &&
+    a.command.length === 2 &&
+    a.command[0] === "node" &&
+    a.command[1] === "{fixture}"
+  ) {
+    const src = await readFile(
+      new URL("./fixture.mjs", import.meta.url),
+      "utf8",
+    );
+    a.command = ["node", "-e", src];
+  }
   a.command = a.command.map((s) =>
     s === "{fixture}"
       ? fileURLToPath(new URL("./fixture.mjs", import.meta.url))
       : s,
   );
+}
 const report = await compare(config, await load(suitePath));
 if (usesFixture) report.mode = "fixture";
 await writeFile(dest, JSON.stringify(report, null, 2) + "\n", {

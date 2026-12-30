@@ -5,6 +5,11 @@ import { summarize } from "../src/experiment.ts";
 import { withProjects } from "./github.mjs";
 import { validate } from "./runner.mjs";
 import assert from "node:assert/strict";
+if (
+  process.argv.length > 3 ||
+  (process.argv.length === 3 && process.argv[2] !== "--macos-offline")
+)
+  throw Error("Expected only --macos-offline");
 const tasks = JSON.parse(await readFile("examples/github.json"));
 const labels = ["Default", "Boundary review"];
 validate(
@@ -32,7 +37,7 @@ const build = () => ({
   trials: [],
 });
 const reports = [build(), build()];
-await withProjects(tasks, async (projects) => {
+const replay = async (projects) => {
   for (const t of tasks) {
     const project = projects.get(t.id);
     for (const [index, report] of reports.entries()) {
@@ -58,7 +63,12 @@ await withProjects(tasks, async (projects) => {
       report.trials.push(trial);
     }
   }
-});
+};
+await withProjects(
+  tasks,
+  replay,
+  process.argv.includes("--macos-offline") ? "macos-offline" : undefined,
+);
 for (const [index, report] of reports.entries()) {
   report.fingerprint = hash([
     report.suiteHash,

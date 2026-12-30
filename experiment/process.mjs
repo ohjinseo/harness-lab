@@ -1,3 +1,5 @@
+import { offlineNode } from "./offline.mjs";
+import { realpathSync } from "node:fs";
 import { spawn } from "node:child_process";
 export function usage(output) {
   let tokens = null;
@@ -18,10 +20,36 @@ export function usage(output) {
   }
   return tokens;
 }
-export function execute(command, cwd, prompt, timeout) {
+export function execute(command, cwd, prompt, timeout, isolation) {
+  if (isolation !== undefined && isolation !== "macos-offline")
+    throw Error("Unknown isolation policy");
+  const offline = isolation === "macos-offline";
+  if (offline) {
+    if (
+      !["node", process.execPath].includes(command[0]) ||
+      command.length !== 3 ||
+      command[1] !== "-e"
+    )
+      throw Error("macos-offline accepts only node -e scripts");
+    const root = realpathSync(cwd);
+    command = offlineNode(
+      root,
+      [
+        "--permission",
+        "--allow-fs-read=" + root,
+        "--allow-fs-write=" + root,
+        "--max-old-space-size=128",
+        "-e",
+        command[2],
+      ],
+      true,
+    );
+  }
   return new Promise((resolve) => {
     const [program, ...args] = command;
-    const env = { ...process.env, PWD: cwd };
+    const env = offline
+      ? { TZ: "UTC", LANG: "en_US.UTF-8", PWD: realpathSync(cwd) }
+      : { ...process.env, PWD: cwd };
     for (const key of Object.keys(env))
       if (/^npm_/i.test(key) || ["INIT_CWD", "OLDPWD"].includes(key))
         delete env[key];
