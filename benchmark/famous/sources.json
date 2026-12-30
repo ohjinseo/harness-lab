@@ -1,0 +1,130 @@
+{
+  "sp-tdd.md": {
+    "raw": "obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md",
+    "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d"
+  },
+  "tdd.md": {
+    "raw": "mattpocock/skills/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd/SKILL.md",
+    "sha256": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de"
+  },
+  "karpathy.md": {
+    "raw": "forrestchang/andrej-karpathy-skills/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines/SKILL.md",
+    "sha256": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7"
+  },
+  "grill-me.md": {
+    "raw": "mattpocock/skills/383b6a06d59c4ce0ffcb14112bfd91265a86cf91/skills/grill-me/SKILL.md",
+    "sha256": "74147eb6010a65957efef2b9e0f0b3ff935c1def7fc117697151b1d0f3610556"
+  },
+  "deep-interview.md": {
+    "local": "deep-interview",
+    "sha256": "49d02f71bcdb09eb3247ed56500f55d79e9df07603a104ab5a2014f7bff9233a"
+  },
+  "brainstorming.md": {
+    "raw": "obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming/SKILL.md",
+    "sha256": "76fc1645fc9f1d0945e523808d7cbcc4df5edc03dfa6b634f52bc20d7f7733d3"
+  },
+  "code-review.md": {
+    "raw": "mattpocock/skills/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/code-review/SKILL.md",
+    "sha256": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81"
+  },
+  "systematic-debugging.md": {
+    "raw": "obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md",
+    "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8"
+  },
+  "diagnosing-bugs.md": {
+    "raw": "mattpocock/skills/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md",
+    "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d"
+  },
+  "impeccable.md": {
+    "local": "impeccable",
+    "sha256": "097481471d48ad6576686fdc9e59001777a6979cdf833d0a76a6be3bc709786e"
+  },
+  "ui-ux-pro-max.md": {
+    "local": "ui-ux-pro-max",
+    "sha256": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df"
+  },
+  "frontend-design.md": {
+    "raw": "anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md",
+    "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+  },
+  "ms-base-index.js": {
+    "raw": "vercel/ms/fe0bae301a6c41f68a01595658a4f4f0dcba0e84/index.js",
+    "sha256": "7c9083207b648e648c4d076e7bd7d85af73daae58738199eb8c20a465dfdcd19"
+  },
+  "ms-base-package.json": {
+    "raw": "vercel/ms/fe0bae301a6c41f68a01595658a4f4f0dcba0e84/package.json",
+    "sha256": "16b6fd77de2da61c3391a1f4cbda7e01c3dc1a64da18b7ff0a6014effa427f9f"
+  },
+  "ms-fixed-index.js": {
+    "raw": "vercel/ms/2669f23e99be0bb6b65d365151884de52434301c/index.js",
+    "sha256": "c7f636a83e981d670b06bc11dfd28d1524cea95473571f2ea2b4d2083717413b"
+  },
+  "ms-fixed-package.json": {
+    "raw": "vercel/ms/2669f23e99be0bb6b65d365151884de52434301c/package.json",
+    "sha256": "16b6fd77de2da61c3391a1f4cbda7e01c3dc1a64da18b7ff0a6014effa427f9f"
+  },
+  "decamelize-base-index.js": {
+    "raw": "sindresorhus/decamelize/365e2e909c93c8a5e7c9398523290ba0b35a3a93/index.js",
+    "sha256": "9438d7f26487966dd3bcff2552bba1c12f1a09edcd0e660168adcd8875e22538"
+  },
+  "decamelize-base-package.json": {
+    "raw": "sindresorhus/decamelize/365e2e909c93c8a5e7c9398523290ba0b35a3a93/package.json",
+    "sha256": "f76097b6517825eb98bf345a46dee6f6cc7e70101a39680d12666a699264f4e6"
+  },
+  "decamelize-fixed-index.js": {
+    "raw": "sindresorhus/decamelize/d8f982ac85d1313ce1b350e1f6c6d3a138f5d9ac/index.js",
+    "sha256": "41e813a4674690420f1b22af9b72ae43442e3dbcb27994d91a3a75be0d975319"
+  },
+  "decamelize-fixed-package.json": {
+    "raw": "sindresorhus/decamelize/d8f982ac85d1313ce1b350e1f6c6d3a138f5d9ac/package.json",
+    "sha256": "f76097b6517825eb98bf345a46dee6f6cc7e70101a39680d12666a699264f4e6"
+  },
+  "indent-string-base-index.js": {
+    "raw": "sindresorhus/indent-string/5a32e48a3e9ec58866abb61767bd7dd39a42e8e8/index.js",
+    "sha256": "a484c7011bb626ba6d9de5ae43e2fd381f2e526b5125628ffa510fbc6c6e7ac9"
+  },
+  "indent-string-base-package.json": {
+    "raw": "sindresorhus/indent-string/5a32e48a3e9ec58866abb61767bd7dd39a42e8e8/package.json",
+    "sha256": "631fe9ca46a721d5e8a51302826199f91ec27aea4a7683cc9eeac2b0a99958bb"
+  },
+  "indent-string-fixed-index.js": {
+    "raw": "sindresorhus/indent-string/55fb1b1da3a8f5d2cabf5de01f75a3e8f983fcb3/index.js",
+    "sha256": "68bfcdc2ff0a5741df3094064b726f5e35cf3cb55fc6b46500131501bc89d24e"
+  },
+  "indent-string-fixed-package.json": {
+    "raw": "sindresorhus/indent-string/55fb1b1da3a8f5d2cabf5de01f75a3e8f983fcb3/package.json",
+    "sha256": "631fe9ca46a721d5e8a51302826199f91ec27aea4a7683cc9eeac2b0a99958bb"
+  },
+  "pretty-bytes-base-index.js": {
+    "raw": "sindresorhus/pretty-bytes/fd7eb38e1051b3da24a83ff3bde48ba15bcbbdf9/index.js",
+    "sha256": "3a53b5a17500c751a9a9f8c44ad758aa4518eee79f506ad50fd517b770a6ba51"
+  },
+  "pretty-bytes-base-package.json": {
+    "raw": "sindresorhus/pretty-bytes/fd7eb38e1051b3da24a83ff3bde48ba15bcbbdf9/package.json",
+    "sha256": "949093c5fb5202c27b740ea9e189fc135d3a4c7fa54522bfcf7334e485d92d5e"
+  },
+  "pretty-bytes-fixed-index.js": {
+    "raw": "sindresorhus/pretty-bytes/059c979e92cd24fa5836ef8eb8a07006700ab53a/index.js",
+    "sha256": "5373a195e61aa867aab26b344f947de69302336492c607467135432761656c11"
+  },
+  "pretty-bytes-fixed-package.json": {
+    "raw": "sindresorhus/pretty-bytes/059c979e92cd24fa5836ef8eb8a07006700ab53a/package.json",
+    "sha256": "949093c5fb5202c27b740ea9e189fc135d3a4c7fa54522bfcf7334e485d92d5e"
+  },
+  "todo.html": {
+    "raw": "tastejs/todomvc/2cda67b20c555f76a67dc596f06d1721f2dd4816/examples/vanillajs/index.html",
+    "sha256": "ab1b9ae3f795f918de1e2ae277f641e126a787b13b30e6460a60df666ec7821e"
+  },
+  "store.js": {
+    "raw": "tastejs/todomvc/2cda67b20c555f76a67dc596f06d1721f2dd4816/examples/vanillajs/js/store.js",
+    "sha256": "c939014c5ef3b5ce7c1c3f4046c06c63f52235204d0be8038d3a59edddf948c3"
+  },
+  "template.js": {
+    "raw": "tastejs/todomvc/2cda67b20c555f76a67dc596f06d1721f2dd4816/examples/vanillajs/js/template.js",
+    "sha256": "d1b876a1a1766829ab76e68384fc25dbeb70b09114c484052cc4b89f3fcef2b8"
+  },
+  "control.js": {
+    "raw": "sindresorhus/array-move/3f5df00044b7a2e1efd53800e9c8b545eaa38084/index.js",
+    "sha256": "69159ea98f4515f9d15bce787fb7a3fb2ac0c608ba5e8c1e7de56e45d5b6b3a8"
+  }
+}
