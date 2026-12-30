@@ -1,3 +1,4 @@
+import { FixedBudget, solved } from "./budget.mjs";
 import { execute } from "./process.mjs";
 export { usage } from "./process.mjs";
 import { validProject, withProjects, validateOfflineTasks } from "./github.mjs";
@@ -128,11 +129,25 @@ async function attempt(arm, task, timeout, isolation) {
   }
 }
 export async function compare(config, tasks) {
+  return runPair(config, tasks, false);
+}
+export async function rankOnly(config, tasks) {
+  return runPair(config, tasks, true);
+}
+async function runPair(config, tasks, ranking) {
   validate(config, tasks);
   const run = async (projects) => {
     const { arms, repeats, timeoutMs } = config;
+    const budget = ranking ? new FixedBudget(tasks.length * repeats) : null;
+    if (
+      ranking &&
+      Array.from(projects.values()).some(
+        (p) => p.reference.contract?.referenceFailures?.length,
+      )
+    )
+      throw Error("Resolve reference contract discrepancies before ranking");
     const report = {
-      schema: "harness-lab/1",
+      schema: ranking ? "harness-lab/rank-1" : "harness-lab/1",
       taskCount: tasks.length,
       labels: arms.map((a) => a.name),
       fingerprint: hash({ config, tasks }),
@@ -168,6 +183,8 @@ export async function compare(config, tasks) {
                 config.isolation,
               );
         report.trials.push(trial);
+        if (budget?.push(solved(trial.a), solved(trial.b)))
+          return { ...report, ranking: budget.result() };
       }
     }
     return { ...report, summary: summarize(report) };

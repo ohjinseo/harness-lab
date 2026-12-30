@@ -1,0 +1,80 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { FixedBudget, solved } from "../experiment/budget.mjs";
+import { rankOnly } from "../experiment/runner.mjs";
+import { readPanel } from "../experiment/repeated.mjs";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+test("all binary streams through eight pairs retain exactly the final rank at the first certain prefix", () => {
+  for (let n = 1; n <= 8; n++)
+    for (let bits = 0; bits < 4 ** n; bits++) {
+      const counter = new FixedBudget(n);
+      let sum = 0,
+        done = false;
+      for (let i = 0; i < n; i++) {
+        const a = (bits >> (2 * i)) & 1,
+          b = (bits >> (2 * i + 1)) & 1;
+        sum += b - a;
+        if (!done) {
+          done = counter.push(a, b);
+          const remaining = n - i - 1;
+          assert.equal(
+            done,
+            Math.sign(sum - remaining) === Math.sign(sum + remaining),
+          );
+        }
+      }
+      const r = counter.result();
+      assert.equal(r.rank, sum === 0 ? "tie" : sum > 0 ? "b" : "a");
+      const [lo, hi] = r.finalDeltaBoundsPP;
+      assert.ok(lo <= (100 * sum) / n && (100 * sum) / n <= hi);
+    }
+});
+test("a possible tie requires another pair and incomplete observations cannot produce a rank", () => {
+  for (const n of [0, -1, 1.5, NaN, Infinity])
+    assert.throws(() => new FixedBudget(n));
+  const c = new FixedBudget(2);
+  assert.throws(() => c.push(0, null));
+  assert.equal(c.push(0, 1), false);
+  assert.throws(() => c.result());
+  assert.equal(c.push(1, 0), true);
+  assert.equal(c.result().rank, "tie");
+  assert.throws(() => c.push(1, 1));
+  const ok = { error: null, checks: ["PASS"] };
+  for (const bad of [
+    { error: "timeout" },
+    { checks: [] },
+    { checks: ["ERROR"] },
+    { contractFailures: ["x"] },
+  ])
+    assert.throws(() => solved({ ...ok, ...bad }));
+});
+test("rank-only really skips launches and cannot enter repeated-run inference", async (ctx) => {
+  const dir = await mkdtemp(join(tmpdir(), "hl-rank-"));
+  ctx.after(() => rm(dir, { recursive: true, force: true }));
+  const log = join(dir, "calls");
+  const arms = ["baseline", "candidate"].map((name, i) => ({
+    name,
+    instructions: name,
+    command: [
+      process.execPath,
+      "-e",
+      `const fs=require('fs');fs.appendFileSync(${JSON.stringify(log)},"x");fs.writeFileSync("solution.js","function solve(){return ${i}}")`,
+    ],
+  }));
+  const task = {
+    id: "t",
+    starter: "function solve(){}",
+    tests: [{ name: "one", input: 0, expected: 1 }],
+    prompt: "Return one.",
+  };
+  const r = await rankOnly({ arms, repeats: 5, timeoutMs: 4000 }, [task]);
+  assert.equal((await readFile(log, "utf8")).length, 6);
+  assert.equal(r.schema, "harness-lab/rank-1");
+  assert.equal(r.trials.length, 3);
+  assert.equal(r.ranking.skippedPairs, 2);
+  assert.equal(r.ranking.rank, "b");
+  assert.equal(r.summary, undefined);
+  assert.throws(() => readPanel(JSON.stringify(r)));
+});

@@ -1,7 +1,9 @@
 import { readFile, writeFile, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { compare } from "./runner.mjs";
+import { compare, rankOnly } from "./runner.mjs";
 const args = process.argv.slice(2);
+const ranking = args[0] === "--rank-only";
+if (ranking) args.shift();
 const restricted = args[0] === "--macos-offline";
 if (restricted) args.shift();
 const [configPath, suitePath, dest] = args;
@@ -46,44 +48,67 @@ for (const a of config.arms) {
       : s,
   );
 }
-const report = await compare(config, await load(suitePath));
+const report = await (ranking ? rankOnly : compare)(
+  config,
+  await load(suitePath),
+);
 if (usesFixture) report.mode = "fixture";
 await writeFile(dest, JSON.stringify(report, null, 2) + "\n", {
   flag: "wx",
   mode: 0o600,
 });
-const { a, b, total, deltaPP, wins, losses, ties, p } = report.summary;
-for (const [i, s] of [a, b].entries())
+if (ranking) {
+  const {
+    rank,
+    plannedPairs,
+    observedPairs,
+    skippedPairs,
+    finalDeltaBoundsPP,
+  } = report.ranking;
   console.log(
-    report.labels[i],
-    `${report.summary.contract ? "평가 통과" : "해결"} ${s.solved}/${total} · 실행 오류 ${s.errors} · ${s.ms}ms · 토큰 ${s.tokens ?? "미측정"}`,
+    "예정 예산 내 해결 수 순위",
+    rank === "tie" ? "동률" : report.labels[rank === "a" ? 0 : 1],
   );
-console.log(
-  `B − A ${deltaPP.toFixed(1)}%p · B 기준 ${wins}승 ${losses}패 ${ties}무 · ${p === null ? "실행 오류로 판정 보류" : "양측 부호 검정 p=" + p.toPrecision(3)}`,
-);
-console.log(report.summary.verdict);
-if (p === null) process.exitCode = 2;
+  console.log(
+    `실행 ${observedPairs}/${plannedPairs}쌍 · 생략 ${2 * skippedPairs}회 · 최종 차이 범위 ${finalDeltaBoundsPP.map((x) => x.toFixed(2)).join(" ~ ")}%p`,
+  );
+  console.log(
+    "남은 실행도 성공 또는 실패로 채점할 수 있다고 가정합니다. 통계 검정과 회귀 검토는 전체 비교가 필요합니다.",
+  );
+} else {
+  const { a, b, total, deltaPP, wins, losses, ties, p } = report.summary;
+  for (const [i, s] of [a, b].entries())
+    console.log(
+      report.labels[i],
+      `${report.summary.contract ? "평가 통과" : "해결"} ${s.solved}/${total} · 실행 오류 ${s.errors} · ${s.ms}ms · 토큰 ${s.tokens ?? "미측정"}`,
+    );
+  console.log(
+    `B − A ${deltaPP.toFixed(1)}%p · B 기준 ${wins}승 ${losses}패 ${ties}무 · ${p === null ? "실행 오류로 판정 보류" : "양측 부호 검정 p=" + p.toPrecision(3)}`,
+  );
+  console.log(report.summary.verdict);
+  if (p === null) process.exitCode = 2;
 
-console.log(
-  report.summary.decision,
-  "· 신규 해결",
-  report.summary.gained.length,
-  "· 해결 상실",
-  report.summary.lost.length,
-  "· 신규 실패 검사",
-  report.summary.regressions.length,
-);
-for (const item of report.summary.regressions)
-  console.log("  ", item.task, "#" + item.repeat, item.check);
+  console.log(
+    report.summary.decision,
+    "· 신규 해결",
+    report.summary.gained.length,
+    "· 해결 상실",
+    report.summary.lost.length,
+    "· 신규 실패 검사",
+    report.summary.regressions.length,
+  );
+  for (const item of report.summary.regressions)
+    console.log("  ", item.task, "#" + item.repeat, item.check);
 
-for (const item of report.summary.brokenBaseline)
-  console.log("원본 동작 실패", item.task, "#" + item.repeat, item.check);
-if (report.summary.contract)
-  console.log("독립 검사 불일치", report.summary.contract);
+  for (const item of report.summary.brokenBaseline)
+    console.log("원본 동작 실패", item.task, "#" + item.repeat, item.check);
+  if (report.summary.contract)
+    console.log("독립 검사 불일치", report.summary.contract);
 
-if (report.summary.groups)
-  console.log("독립 그룹별 순증감", report.summary.groups);
-for (const [task, project] of Object.entries(report.projects)) {
-  for (const name of project.contract?.referenceFailures ?? [])
-    console.log("기준 구현과 독립 검사 불일치", task, name);
+  if (report.summary.groups)
+    console.log("독립 그룹별 순증감", report.summary.groups);
+  for (const [task, project] of Object.entries(report.projects)) {
+    for (const name of project.contract?.referenceFailures ?? [])
+      console.log("기준 구현과 독립 검사 불일치", task, name);
+  }
 }

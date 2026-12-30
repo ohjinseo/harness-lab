@@ -1,0 +1,218 @@
+{
+  "revision": "572b2614be2c0cb2527e14f5b1e4026f1072e6c1",
+  "normalization": "92a7ae8f8f6dddcdb3357eb1df9e3f5fd7118e9c93b5df78a198eaf6694d5530",
+  "submissions": 75,
+  "individual": {
+    "Crux__Claude-Opus-4.6": {
+      "recovered": 445,
+      "missing": 0,
+      "reason": "no_stats"
+    },
+    "WozCode__Claude-Opus-4.6": {
+      "recovered": 445,
+      "missing": 0,
+      "reason": "no_job_result"
+    }
+  },
+  "otherLabels": {
+    "0error-Ledger__Claude-Opus-4.7": [
+      "terminal-bench/terminal-bench-2-1"
+    ],
+    "Crux__Claude-Opus-4.6": [],
+    "Dirac__Gemini-3-Flash-Preview": [
+      "terminal-bench-terminal-bench-2"
+    ],
+    "LemonCode__GPT-5.3-Codex": [
+      "terminal-bench-2.0"
+    ],
+    "LemonHarness_GPT-5.3-CodeX": [
+      "terminal-bench-2.0"
+    ],
+    "Terminus2__GLM-5": [
+      "terminal-bench-2"
+    ],
+    "Wecode__GPT-5.5": [
+      "wecode-tb2-4-30-5"
+    ],
+    "WozCode__Claude-Opus-4.6": [],
+    "logos-latest__claude-opus-4.7": [
+      "terminal-bench-terminal-bench-2"
+    ],
+    "logos-ts__claude-opus-4.7": [
+      "terminal-bench-terminal-bench-2"
+    ],
+    "logos__claude-opus-4.6": [
+      "terminal-bench-terminal-bench-2"
+    ]
+  },
+  "uniqueTrials": 32780,
+  "exceptionOnly": 938,
+  "all": {
+    "sameModelName": {
+      "pairs": 127,
+      "requests": 90304,
+      "saved": 5970,
+      "savedFraction": 0.06611002834868887,
+      "medianSaved": 0.05056179775280899,
+      "identical": 127,
+      "decided": 126,
+      "nextNonTies": 125,
+      "nextAccuracy": 0.844
+    },
+    "uniformBudget": {
+      "all": {
+        "pairs": 2485,
+        "requests": 1766680,
+        "saved": 285174,
+        "savedFraction": 0.16141802703375824,
+        "medianSaved": 0.16193181818181818,
+        "identical": 2436,
+        "decided": 2469,
+        "nextNonTies": 2444,
+        "nextAccuracy": 0.9320785597381342
+      },
+      "withinTwoPP": {
+        "pairs": 182,
+        "requests": 129336,
+        "saved": 20874,
+        "savedFraction": 0.16139357951382446,
+        "medianSaved": 0.16193181818181818,
+        "identical": 135,
+        "decided": 166,
+        "nextNonTies": 173,
+        "nextAccuracy": 0.4797687861271676
+      },
+      "opposite": 25
+    },
+    "all": {
+      "pairs": 2485,
+      "requests": 1766680,
+      "saved": 285174,
+      "savedFraction": 0.16141802703375824,
+      "medianSaved": 0.14606741573033707,
+      "identical": 2485,
+      "decided": 2473,
+      "nextNonTies": 2444,
+      "nextAccuracy": 0.9339198036006546
+    },
+    "withinTwoPP": {
+      "pairs": 182,
+      "requests": 129336,
+      "saved": 1048,
+      "savedFraction": 0.008102925712871899,
+      "medianSaved": 0.008426966292134831,
+      "identical": 182,
+      "decided": 170,
+      "nextNonTies": 173,
+      "nextAccuracy": 0.49421965317919075
+    },
+    "participating": 71,
+    "digest": "cca75f20ef9138add5079d0acad72bbee8c9325e6fca3028d263c3ced977cee3",
+    "sameLabel": {
+      "pairs": 1770,
+      "requests": 1260240,
+      "saved": 209126,
+      "savedFraction": 0.1659414079857805,
+      "medianSaved": 0.14887640449438203,
+      "identical": 1770,
+      "decided": 1762,
+      "nextNonTies": 1744,
+      "nextAccuracy": 0.9331995412844036
+    },
+    "singleJobSameLabel": {
+      "pairs": 666,
+      "requests": 474192,
+      "saved": 87730,
+      "savedFraction": 0.1850094476498971,
+      "medianSaved": 0.1797752808988764,
+      "identical": 666,
+      "decided": 666,
+      "nextNonTies": 660,
+      "nextAccuracy": 0.9378787878787879
+    }
+  },
+  "scoresOnly": {
+    "sameModelName": {
+      "pairs": 125,
+      "requests": 80240,
+      "saved": 4492,
+      "savedFraction": 0.05598205383848455,
+      "medianSaved": 0.04597701149425287,
+      "identical": 125,
+      "decided": 124,
+      "nextNonTies": 119,
+      "nextAccuracy": 0.819327731092437
+    },
+    "uniformBudget": {
+      "all": {
+        "pairs": 2344,
+        "requests": 1510696,
+        "saved": 232796,
+        "savedFraction": 0.15409850823726282,
+        "medianSaved": 0.15406976744186046,
+        "identical": 2297,
+        "decided": 2326,
+        "nextNonTies": 2292,
+        "nextAccuracy": 0.9325916230366492
+      },
+      "withinTwoPP": {
+        "pairs": 164,
+        "requests": 105352,
+        "saved": 16242,
+        "savedFraction": 0.15416888146404434,
+        "medianSaved": 0.15408967824147818,
+        "identical": 119,
+        "decided": 147,
+        "nextNonTies": 151,
+        "nextAccuracy": 0.5529801324503312
+      },
+      "opposite": 21
+    },
+    "all": {
+      "pairs": 2344,
+      "requests": 1510696,
+      "saved": 232796,
+      "savedFraction": 0.15409850823726282,
+      "medianSaved": 0.13472342264477094,
+      "identical": 2344,
+      "decided": 2332,
+      "nextNonTies": 2292,
+      "nextAccuracy": 0.9323734729493892
+    },
+    "withinTwoPP": {
+      "pairs": 164,
+      "requests": 105352,
+      "saved": 734,
+      "savedFraction": 0.006967119750930215,
+      "medianSaved": 0.005952380952380952,
+      "identical": 164,
+      "decided": 152,
+      "nextNonTies": 151,
+      "nextAccuracy": 0.543046357615894
+    },
+    "participating": 69,
+    "digest": "77a9b3100bdf77b4c454afc95e7016ad5f27d69217d6f3fff44aaaf1f9cbe91e",
+    "sameLabel": {
+      "pairs": 1710,
+      "requests": 1105912,
+      "saved": 177390,
+      "savedFraction": 0.1604015509371451,
+      "medianSaved": 0.14110105580693816,
+      "identical": 1710,
+      "decided": 1701,
+      "nextNonTies": 1675,
+      "nextAccuracy": 0.9370149253731344
+    },
+    "singleJobSameLabel": {
+      "pairs": 630,
+      "requests": 398384,
+      "saved": 73232,
+      "savedFraction": 0.18382264347965782,
+      "medianSaved": 0.17530601582325722,
+      "identical": 630,
+      "decided": 628,
+      "nextNonTies": 623,
+      "nextAccuracy": 0.9454253611556982
+    }
+  }
+}
