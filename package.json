@@ -23,7 +23,9 @@
     "analyze": "node experiment/analyze.mjs",
     "benchmark:scale": "uv run --no-project --python 3.13 --with-requirements benchmark/scale/requirements.txt python -B benchmark/scale/reference.py agentstats scipy numpy && node benchmark/scale/validate.mjs && node benchmark/scale/projects.mjs && node benchmark/scale/splits.mjs",
     "target": "python3 -B experiment/target.py",
-    "benchmark:transfer": "python3 -B benchmark/transfer/download.py && uv run --no-project --python 3.13 --with scipy==1.18.1 python -B benchmark/transfer/check.py && uv run --no-project --python 3.13 --with scipy==1.18.1 python -B benchmark/transfer/evaluate.py"
+    "benchmark:transfer": "python3 -B benchmark/transfer/download.py && uv run --no-project --python 3.13 --with scipy==1.18.1 python -B benchmark/transfer/check.py && uv run --no-project --python 3.13 --with scipy==1.18.1 python -B benchmark/transfer/evaluate.py",
+    "skills": "python3 -B experiment/skills.py",
+    "benchmark:skills": "python3 -B benchmark/skills/check.py && uv run --no-project --python 3.13 --with-requirements benchmark/scale/requirements.txt python -B benchmark/skills/audit.py"
   },
   "type": "module",
   "dependencies": {
