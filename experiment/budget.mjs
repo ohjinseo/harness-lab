@@ -78,3 +78,20 @@ export function observedUsage(trials) {
     b = trials.map((t) => t.b);
   return { a: totals(a), b: totals(b), total: totals([...a, ...b]) };
 }
+
+// Use only the first complete round. Keep the original index so switching
+// task order never changes which arm goes first for a given task/repeat.
+export function tokenOrder(firstRound) {
+  const indices = firstRound.map((_, i) => i);
+  const costs = firstRound.map(({ a, b }) => {
+    const valid = (x) => Number.isSafeInteger(x) && x >= 0;
+    if (!valid(a.tokens) || !valid(b.tokens) || !valid(a.tokens + b.tokens))
+      return null;
+    return a.tokens + b.tokens;
+  });
+  if (costs.includes(null)) return { indices, policy: "input-missing-usage" };
+  return {
+    indices: indices.sort((a, b) => costs[a] - costs[b]),
+    policy: "first-round-tokens",
+  };
+}

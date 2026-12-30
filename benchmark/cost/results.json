@@ -1,4 +1,11 @@
 {
+  "includingMissing": {
+    "tasks": 54,
+    "calls": 540,
+    "missingTokens": 29,
+    "seeds": 200,
+    "fallback": 200
+  },
   "coverage": {
     "Crux__Claude-Opus-4.6": {
       "all": 445,
@@ -18,6 +25,66 @@
     }
   },
   "terminal": {
+    "firstRoundTokens": {
+      "tasks": 39,
+      "rank": "a",
+      "seeds": 200,
+      "totals": {
+        "tokens": 614417819,
+        "ms": 212169790,
+        "calls": 390
+      },
+      "savedPercent": {
+        "tokens": {
+          "min": 6.947784501022097,
+          "median": 11.335644140880621,
+          "max": 18.071787725935078
+        },
+        "ms": {
+          "min": 5.292520674126132,
+          "median": 9.022414783933188,
+          "max": 12.905698308887425
+        },
+        "calls": {
+          "min": 5.128205128205129,
+          "median": 6.666666666666667,
+          "max": 8.717948717948717
+        }
+      },
+      "digest": "6ecc075ff656b177230f4d4caab4e7a5e9bb79e70cdbe106e00180ff083fed5a"
+    },
+    "paired": {
+      "tokens": {
+        "better": 192,
+        "worse": 8,
+        "equal": 0,
+        "deltaPP": {
+          "min": -2.6403819190016034,
+          "median": 4.268522931624156,
+          "max": 12.09179546923264
+        }
+      },
+      "ms": {
+        "better": 143,
+        "worse": 57,
+        "equal": 0,
+        "deltaPP": {
+          "min": -5.3848429599708805,
+          "median": 1.929010015987667,
+          "max": 9.397220499676227
+        }
+      },
+      "calls": {
+        "better": 59,
+        "worse": 98,
+        "equal": 43,
+        "deltaPP": {
+          "min": -2.564102564102563,
+          "median": 0.0,
+          "max": 2.05128205128205
+        }
+      }
+    },
     "tasks": 39,
     "rank": "a",
     "seeds": 200,
@@ -47,6 +114,66 @@
   },
   "skills": {
     "opus-4.8": {
+      "firstRoundTokens": {
+        "tasks": 1,
+        "rank": "tie",
+        "seeds": 200,
+        "totals": {
+          "tokens": 9918149,
+          "ms": 26614500,
+          "calls": 6
+        },
+        "savedPercent": {
+          "tokens": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "ms": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "calls": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "digest": "d4ed9bcdb0820687c567bb4f3e5447c73a3eadf0cfbdf0159c1610719f4bf3e3"
+      },
+      "paired": {
+        "tokens": {
+          "better": 0,
+          "worse": 0,
+          "equal": 200,
+          "deltaPP": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "ms": {
+          "better": 0,
+          "worse": 0,
+          "equal": 200,
+          "deltaPP": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        },
+        "calls": {
+          "better": 0,
+          "worse": 0,
+          "equal": 200,
+          "deltaPP": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          }
+        }
+      },
       "tasks": 1,
       "rank": "tie",
       "seeds": 200,
@@ -75,6 +202,66 @@
       "digest": "d4ed9bcdb0820687c567bb4f3e5447c73a3eadf0cfbdf0159c1610719f4bf3e3"
     },
     "gemini-3.5-flash": {
+      "firstRoundTokens": {
+        "tasks": 85,
+        "rank": "b",
+        "seeds": 200,
+        "totals": {
+          "tokens": 1390774865,
+          "ms": 276972000,
+          "calls": 510
+        },
+        "savedPercent": {
+          "tokens": {
+            "min": 13.720780106275503,
+            "median": 17.408692707428244,
+            "max": 21.414166123860745
+          },
+          "ms": {
+            "min": 9.755029389252343,
+            "median": 12.646585214389901,
+            "max": 15.409138829917826
+          },
+          "calls": {
+            "min": 6.666666666666667,
+            "median": 8.627450980392156,
+            "max": 10.588235294117647
+          }
+        },
+        "digest": "ba81102d197b276f92389e35ebe448b0009848b0e88f5afc130c0536c8acf935"
+      },
+      "paired": {
+        "tokens": {
+          "better": 200,
+          "worse": 0,
+          "equal": 0,
+          "deltaPP": {
+            "min": 4.391217193877026,
+            "median": 9.70294437266811,
+            "max": 15.311256937333274
+          }
+        },
+        "ms": {
+          "better": 200,
+          "worse": 0,
+          "equal": 0,
+          "deltaPP": {
+            "min": 1.3345753361350603,
+            "median": 5.0228723481073905,
+            "max": 9.203674017590226
+          }
+        },
+        "calls": {
+          "better": 139,
+          "worse": 42,
+          "equal": 19,
+          "deltaPP": {
+            "min": -2.352941176470588,
+            "median": 0.7843137254901951,
+            "max": 3.529411764705883
+          }
+        }
+      },
       "tasks": 85,
       "rank": "b",
       "seeds": 200,
@@ -103,6 +290,66 @@
       "digest": "e814704edb23ca59b7911d66db5745c2cab8a8b493f908f8eb61f3409a5640b3"
     },
     "minimax-m3": {
+      "firstRoundTokens": {
+        "tasks": 73,
+        "rank": "b",
+        "seeds": 200,
+        "totals": {
+          "tokens": 1703770024,
+          "ms": 645116000,
+          "calls": 438
+        },
+        "savedPercent": {
+          "tokens": {
+            "min": 26.844343518042784,
+            "median": 30.709372458122317,
+            "max": 36.797130197661
+          },
+          "ms": {
+            "min": 24.3615721823672,
+            "median": 27.872971682612118,
+            "max": 32.14085528804122
+          },
+          "calls": {
+            "min": 18.264840182648403,
+            "median": 20.54794520547945,
+            "max": 23.28767123287671
+          }
+        },
+        "digest": "02d42f11ae99fc865e13a01bec52ad335d33481bc45672718cc03bbeffc895b9"
+      },
+      "paired": {
+        "tokens": {
+          "better": 200,
+          "worse": 0,
+          "equal": 0,
+          "deltaPP": {
+            "min": 3.7763483975933596,
+            "median": 11.462446119430025,
+            "max": 20.288054439910724
+          }
+        },
+        "ms": {
+          "better": 200,
+          "worse": 0,
+          "equal": 0,
+          "deltaPP": {
+            "min": 2.8290105965438777,
+            "median": 8.346537676944921,
+            "max": 17.077579846105195
+          }
+        },
+        "calls": {
+          "better": 170,
+          "worse": 11,
+          "equal": 19,
+          "deltaPP": {
+            "min": -2.2831050228310517,
+            "median": 1.3698630136986303,
+            "max": 4.566210045662103
+          }
+        }
+      },
       "tasks": 73,
       "rank": "b",
       "seeds": 200,

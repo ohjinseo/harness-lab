@@ -102,3 +102,60 @@ test("missing token records and conflicting accounting never appear as savings",
   assert.equal(usage(turn.replace("7", "-1")), null);
   assert.equal(usage(turn.replace("7", String(Number.MAX_SAFE_INTEGER))), null);
 });
+
+import { tokenOrder } from "../experiment/budget.mjs";
+import { compare } from "../experiment/runner.mjs";
+
+test("schedule uses the first round only and preserves input order on incomplete costs", () => {
+  const row = (a, b) => ({ a: { tokens: a }, b: { tokens: b } });
+  assert.deepEqual(
+    tokenOrder([row(1, 9), row(3, 2), row(0, 5)]).indices,
+    [1, 2, 0],
+  );
+  assert.deepEqual(tokenOrder([row(1, 9), row(null, 1), row(0, 0)]), {
+    indices: [0, 1, 2],
+    policy: "input-missing-usage",
+  });
+});
+
+test("live rank runs cheaper tasks first without changing A/B alternation", async () => {
+  const script = `const fs=require("node:fs");
+ const prompt=fs.readFileSync(0,"utf8");
+ fs.writeFileSync("solution.js","function solve(){return 1}");
+ console.log(JSON.stringify({type:"usage",tokens:prompt.startsWith("high")?90:10}));`;
+  const arms = ["a", "b"].map((name) => ({
+    name,
+    instructions: name,
+    command: [process.execPath, "-e", script],
+  }));
+  const tasks = ["high", "low"].map((id) => ({
+    id,
+    prompt: id,
+    starter: "function solve(){}",
+    tests: [{ name: "one", input: 0, expected: 1 }],
+  }));
+  const cfg = {
+    arms,
+    repeats: 2,
+    timeoutMs: 4000,
+    rankOrder: "first-round-tokens",
+  };
+  const r = await rankOnly(cfg, tasks);
+  assert.deepEqual(
+    r.trials.map((t) => [t.task, t.order]),
+    [
+      ["high", "ab"],
+      ["low", "ba"],
+      ["low", "ab"],
+      ["high", "ba"],
+    ],
+  );
+  assert.equal(r.ranking.order, "first-round-tokens");
+  assert.equal(r.ranking.rank, "tie");
+  assert.equal(r.observedUsage.total.tokens, 400);
+  await assert.rejects(compare(cfg, tasks), /rankOrder/);
+  await assert.rejects(
+    rankOnly({ ...cfg, rankOrder: "invalid" }, tasks),
+    /rankOrder/,
+  );
+});

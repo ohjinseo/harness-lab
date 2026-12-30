@@ -1,4 +1,4 @@
-import { FixedBudget, observedUsage, solved } from "./budget.mjs";
+import { FixedBudget, observedUsage, solved, tokenOrder } from "./budget.mjs";
 import { execute } from "./process.mjs";
 export { usage } from "./process.mjs";
 import { validProject, withProjects, validateOfflineTasks } from "./github.mjs";
@@ -136,6 +136,12 @@ export async function rankOnly(config, tasks) {
 }
 async function runPair(config, tasks, ranking) {
   validate(config, tasks);
+  if (
+    config.rankOrder !== undefined &&
+    (!ranking || config.rankOrder !== "first-round-tokens")
+  )
+    throw Error("rankOrder requires rank mode and first-round-tokens");
+
   const run = async (projects) => {
     const { arms, repeats, timeoutMs } = config;
     const budget = ranking ? new FixedBudget(tasks.length * repeats) : null;
@@ -162,8 +168,12 @@ async function runPair(config, tasks, ranking) {
       ),
       trials: [],
     };
+    let schedule = { indices: tasks.map((_, i) => i), policy: "input" };
     for (let repeat = 1; repeat <= repeats; repeat++) {
-      for (const [idx, t] of tasks.entries()) {
+      if (repeat === 2 && config.rankOrder === "first-round-tokens")
+        schedule = tokenOrder(report.trials);
+      for (const idx of schedule.indices) {
+        const t = tasks[idx];
         const order = (idx + repeat) % 2 ? "ab" : "ba";
         const trial = {
           task: t.id,
@@ -186,7 +196,7 @@ async function runPair(config, tasks, ranking) {
         if (budget?.push(solved(trial.a), solved(trial.b)))
           return {
             ...report,
-            ranking: budget.result(),
+            ranking: { ...budget.result(), order: schedule.policy },
             observedUsage: observedUsage(report.trials),
           };
       }
