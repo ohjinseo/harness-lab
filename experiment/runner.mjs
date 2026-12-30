@@ -1,4 +1,4 @@
-import { FixedBudget, solved } from "./budget.mjs";
+import { FixedBudget, observedUsage, solved } from "./budget.mjs";
 import { execute } from "./process.mjs";
 export { usage } from "./process.mjs";
 import { validProject, withProjects, validateOfflineTasks } from "./github.mjs";
@@ -184,7 +184,11 @@ async function runPair(config, tasks, ranking) {
               );
         report.trials.push(trial);
         if (budget?.push(solved(trial.a), solved(trial.b)))
-          return { ...report, ranking: budget.result() };
+          return {
+            ...report,
+            ranking: budget.result(),
+            observedUsage: observedUsage(report.trials),
+          };
       }
     }
     return { ...report, summary: summarize(report) };

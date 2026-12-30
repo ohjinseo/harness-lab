@@ -78,3 +78,27 @@ test("rank-only really skips launches and cannot enter repeated-run inference", 
   assert.equal(r.summary, undefined);
   assert.throws(() => readPanel(JSON.stringify(r)));
 });
+
+import { observedUsage } from "../experiment/budget.mjs";
+import { usage } from "../experiment/process.mjs";
+test("missing token records and conflicting accounting never appear as savings", () => {
+  const r = observedUsage([
+    { a: { ms: 1, tokens: 0 }, b: { ms: 3, tokens: 4 } },
+    { a: { ms: 2, tokens: null }, b: { ms: 4, tokens: 5 } },
+  ]);
+  assert.equal(r.total.calls, 4);
+  assert.equal(r.total.ms, 10);
+  assert.equal(r.total.tokens, null);
+  assert.equal(r.total.tokensMeasured, 3);
+  assert.equal(r.a.tokens, null);
+  assert.equal(r.b.tokens, 9);
+  const turn =
+    '{"type":"turn.completed","usage":{"input_tokens":7,"output_tokens":3}}';
+  const snapshot = '{"type":"usage","tokens":6}';
+  assert.equal(usage(turn + "\n" + turn), 20);
+  assert.equal(usage(snapshot + "\n" + snapshot), 6);
+  assert.equal(usage(turn + "\n" + snapshot), null);
+  assert.equal(usage(turn + '\n{"type":"turn.completed"}'), null);
+  assert.equal(usage(turn.replace("7", "-1")), null);
+  assert.equal(usage(turn.replace("7", String(Number.MAX_SAFE_INTEGER))), null);
+});

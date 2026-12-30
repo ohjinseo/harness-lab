@@ -48,3 +48,33 @@ export function solved(arm) {
     throw Error("Cannot rank unresolved execution or contract errors");
   return Number(arm.checks.every((c) => c === "PASS"));
 }
+
+// Only the prefix actually launched is billable evidence. Never extrapolate
+// the cost of an unobserved suffix or report a partial sum as a total.
+export function observedUsage(trials) {
+  function totals(arms) {
+    const result = { calls: arms.length };
+    for (const field of ["ms", "tokens"]) {
+      let total = 0,
+        known = 0;
+      for (const arm of arms) {
+        const value = arm[field];
+        if (value == null) continue;
+        if (
+          !Number.isSafeInteger(value) ||
+          value < 0 ||
+          !Number.isSafeInteger(total + value)
+        )
+          throw Error("Invalid usage measurement");
+        total += value;
+        known++;
+      }
+      result[field] = known === arms.length ? total : null;
+      result[field + "Measured"] = known;
+    }
+    return result;
+  }
+  const a = trials.map((t) => t.a),
+    b = trials.map((t) => t.b);
+  return { a: totals(a), b: totals(b), total: totals([...a, ...b]) };
+}

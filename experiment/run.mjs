@@ -58,6 +58,10 @@ await writeFile(dest, JSON.stringify(report, null, 2) + "\n", {
   mode: 0o600,
 });
 if (ranking) {
+  const { calls, ms, tokens, tokensMeasured } = report.observedUsage.total;
+  console.log(
+    `실제 실행 ${calls}회 · 실행 시간 합계 ${ms ?? "미측정"}ms · 토큰 ${tokens ?? "합계 미확인"} (측정 ${tokensMeasured}/${calls}회)`,
+  );
   const {
     rank,
     plannedPairs,

@@ -1,0 +1,145 @@
+{
+  "coverage": {
+    "Crux__Claude-Opus-4.6": {
+      "all": 445,
+      "usable": 353,
+      "mixed_oracle": 3,
+      "noScore": 39,
+      "noUsage": 42,
+      "mixed_codex": 3,
+      "mixed_claude-code": 2,
+      "mixed_factory-droid": 3
+    },
+    "WozCode__Claude-Opus-4.6": {
+      "all": 445,
+      "usable": 442,
+      "noScore": 2,
+      "noUsage": 1
+    }
+  },
+  "terminal": {
+    "tasks": 39,
+    "rank": "a",
+    "seeds": 200,
+    "totals": {
+      "tokens": 614417819,
+      "ms": 212169790,
+      "calls": 390
+    },
+    "savedPercent": {
+      "tokens": {
+        "min": 4.013219382232793,
+        "median": 6.981397783972799,
+        "max": 13.986917752461864
+      },
+      "ms": {
+        "min": 3.0906134186210017,
+        "median": 7.068773787257838,
+        "max": 13.99589310052105
+      },
+      "calls": {
+        "min": 5.128205128205129,
+        "median": 7.17948717948718,
+        "max": 9.23076923076923
+      }
+    },
+    "digest": "11eb1b29e77156855d415490301902acd4c30a43c387a2c1be6a0a8cdc861c41"
+  },
+  "skills": {
+    "opus-4.8": {
+      "tasks": 1,
+      "rank": "tie",
+      "seeds": 200,
+      "totals": {
+        "tokens": 9918149,
+        "ms": 26614500,
+        "calls": 6
+      },
+      "savedPercent": {
+        "tokens": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "ms": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "calls": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        }
+      },
+      "digest": "d4ed9bcdb0820687c567bb4f3e5447c73a3eadf0cfbdf0159c1610719f4bf3e3"
+    },
+    "gemini-3.5-flash": {
+      "tasks": 85,
+      "rank": "b",
+      "seeds": 200,
+      "totals": {
+        "tokens": 1390774865,
+        "ms": 276972000,
+        "calls": 510
+      },
+      "savedPercent": {
+        "tokens": {
+          "min": 4.098337080602906,
+          "median": 7.789990617927941,
+          "max": 14.552220499038139
+        },
+        "ms": {
+          "min": 4.608805222188525,
+          "median": 7.652921594962668,
+          "max": 11.36020969628699
+        },
+        "calls": {
+          "min": 5.882352941176471,
+          "median": 7.8431372549019605,
+          "max": 10.196078431372548
+        }
+      },
+      "digest": "e814704edb23ca59b7911d66db5745c2cab8a8b493f908f8eb61f3409a5640b3"
+    },
+    "minimax-m3": {
+      "tasks": 73,
+      "rank": "b",
+      "seeds": 200,
+      "totals": {
+        "tokens": 1703770024,
+        "ms": 645116000,
+        "calls": 438
+      },
+      "savedPercent": {
+        "tokens": {
+          "min": 10.63951287125122,
+          "median": 19.33699577167816,
+          "max": 30.447461669862083
+        },
+        "ms": {
+          "min": 12.386749049783294,
+          "median": 19.307767905306953,
+          "max": 26.28545873920349
+        },
+        "calls": {
+          "min": 15.981735159817351,
+          "median": 19.17808219178082,
+          "max": 21.91780821917808
+        }
+      },
+      "digest": "202aca794d18f54f4ca7f9a799b41428b702d13189499c324931f416ffd789c7"
+    }
+  },
+  "withoutMixed": {
+    "pairs": 2415,
+    "requests": 1716880,
+    "saved": 278720,
+    "savedFraction": 0.16234099063417362,
+    "medianSaved": 0.14606741573033707,
+    "identical": 2415,
+    "decided": 2403,
+    "nextNonTies": 2376,
+    "nextAccuracy": 0.9337121212121212
+  }
+}

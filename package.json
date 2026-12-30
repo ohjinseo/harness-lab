@@ -28,7 +28,8 @@
     "benchmark:skills": "python3 -B benchmark/skills/check.py && uv run --no-project --python 3.13 --with-requirements benchmark/scale/requirements.txt python -B benchmark/skills/audit.py",
     "compare:offline": "node --experimental-strip-types experiment/run.mjs --macos-offline",
     "rank": "node --experimental-strip-types experiment/run.mjs --rank-only",
-    "benchmark:stop": "uv run --no-project --python 3.13 python -B benchmark/stop/audit.py"
+    "benchmark:stop": "uv run --no-project --python 3.13 python -B benchmark/stop/audit.py",
+    "benchmark:cost": "uv run --no-project --python 3.13 --with-requirements benchmark/scale/requirements.txt python -B benchmark/cost/study.py"
   },
   "type": "module",
   "dependencies": {

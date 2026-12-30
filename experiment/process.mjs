@@ -2,21 +2,32 @@ import { offlineNode } from "./offline.mjs";
 import { realpathSync } from "node:fs";
 import { spawn } from "node:child_process";
 export function usage(output) {
-  let tokens = null;
+  let tokens = null,
+    source = null;
+  const valid = (x) => Number.isSafeInteger(x) && x >= 0;
   for (const line of output.split("\n")) {
+    let event;
     try {
-      const event = JSON.parse(line);
-      if (event.type === "turn.completed") {
-        const u = event.usage;
-        const n = u.input_tokens + u.output_tokens;
-        if (Number.isSafeInteger(n) && n >= 0) tokens = (tokens ?? 0) + n;
-      } else if (
-        event.type === "usage" &&
-        Number.isSafeInteger(event.tokens) &&
-        event.tokens >= 0
+      event = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (event?.type === "turn.completed") {
+      const u = event.usage;
+      if (
+        source === "snapshot" ||
+        !valid(u?.input_tokens) ||
+        !valid(u?.output_tokens)
       )
-        tokens = event.tokens;
-    } catch {}
+        return null;
+      tokens = (tokens ?? 0) + u.input_tokens + u.output_tokens;
+      if (!valid(tokens)) return null;
+      source = "turn";
+    } else if (event?.type === "usage") {
+      if (source === "turn" || !valid(event.tokens)) return null;
+      tokens = event.tokens;
+      source = "snapshot";
+    }
   }
   return tokens;
 }
