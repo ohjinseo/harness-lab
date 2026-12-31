@@ -1,0 +1,2975 @@
+{
+  "cases": [
+    {
+      "id": "56e3b13502",
+      "issue": "matplotlib__matplotlib-25960",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "matplotlib/matplotlib",
+      "label": false,
+      "round": 1
+    },
+    {
+      "id": "693a1a0f16",
+      "issue": "django__django-14434",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "django/django",
+      "label": true,
+      "round": 2
+    },
+    {
+      "id": "4226210cb7",
+      "issue": "django__django-14089",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "django/django",
+      "label": true,
+      "round": 1
+    },
+    {
+      "id": "193031d9c9",
+      "issue": "astropy__astropy-7606",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "astropy/astropy",
+      "label": false,
+      "round": 0
+    },
+    {
+      "id": "af3d9036d6",
+      "issue": "pylint-dev__pylint-4970",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "pylint-dev/pylint",
+      "label": false,
+      "round": 1
+    },
+    {
+      "id": "7827e6844d",
+      "issue": "scikit-learn__scikit-learn-10908",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "scikit-learn/scikit-learn",
+      "label": false,
+      "round": 0
+    },
+    {
+      "id": "071cbc6432",
+      "issue": "sympy__sympy-13757",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "sympy/sympy",
+      "label": false,
+      "round": 2
+    },
+    {
+      "id": "890a173cd7",
+      "issue": "mwaskom__seaborn-3187",
+      "source": "20250110_learn_by_interact_claude3.5",
+      "repo": "mwaskom/seaborn",
+      "label": false,
+      "round": 1
+    },
+    {
+      "id": "434660e953",
+      "issue": "matplotlib__matplotlib-25287",
+      "source": "20250110_learn_by_interact_claude3.5",
+      "repo": "matplotlib/matplotlib",
+      "label": true,
+      "round": 2
+    },
+    {
+      "id": "766a9136d9",
+      "issue": "mwaskom__seaborn-3069",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "mwaskom/seaborn",
+      "label": false,
+      "round": 0
+    },
+    {
+      "id": "e0668cbc85",
+      "issue": "sphinx-doc__sphinx-9711",
+      "source": "20250110_learn_by_interact_claude3.5",
+      "repo": "sphinx-doc/sphinx",
+      "label": true,
+      "round": 2
+    },
+    {
+      "id": "b767b1b6e1",
+      "issue": "sympy__sympy-22456",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "sympy/sympy",
+      "label": true,
+      "round": 0
+    },
+    {
+      "id": "359de072e3",
+      "issue": "astropy__astropy-14365",
+      "source": "20250110_learn_by_interact_claude3.5",
+      "repo": "astropy/astropy",
+      "label": false,
+      "round": 2
+    },
+    {
+      "id": "e270af9886",
+      "issue": "astropy__astropy-8872",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "astropy/astropy",
+      "label": false,
+      "round": 1
+    },
+    {
+      "id": "cc098707c2",
+      "issue": "sympy__sympy-16886",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "sympy/sympy",
+      "label": true,
+      "round": 1
+    },
+    {
+      "id": "4c1da8360f",
+      "issue": "django__django-14404",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "django/django",
+      "label": false,
+      "round": 1
+    },
+    {
+      "id": "026bb732cd",
+      "issue": "scikit-learn__scikit-learn-13439",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "scikit-learn/scikit-learn",
+      "label": true,
+      "round": 2
+    },
+    {
+      "id": "0c4443bed0",
+      "issue": "sphinx-doc__sphinx-10435",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "sphinx-doc/sphinx",
+      "label": false,
+      "round": 2
+    },
+    {
+      "id": "a012fe0bb8",
+      "issue": "sphinx-doc__sphinx-9698",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "sphinx-doc/sphinx",
+      "label": true,
+      "round": 0
+    },
+    {
+      "id": "6f3638a272",
+      "issue": "pylint-dev__pylint-6386",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "pylint-dev/pylint",
+      "label": false,
+      "round": 0
+    },
+    {
+      "id": "3acdfeaf78",
+      "issue": "psf__requests-1921",
+      "source": "20250110_learn_by_interact_claude3.5",
+      "repo": "psf/requests",
+      "label": true,
+      "round": 0
+    },
+    {
+      "id": "f7fd26a59d",
+      "issue": "scikit-learn__scikit-learn-13779",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "scikit-learn/scikit-learn",
+      "label": true,
+      "round": 1
+    },
+    {
+      "id": "77e03027ca",
+      "issue": "psf__requests-1766",
+      "source": "20250110_learn_by_interact_claude3.5",
+      "repo": "psf/requests",
+      "label": true,
+      "round": 1
+    },
+    {
+      "id": "5de455d32e",
+      "issue": "django__django-16082",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "django/django",
+      "label": true,
+      "round": 0
+    },
+    {
+      "id": "73dd9c068c",
+      "issue": "matplotlib__matplotlib-26466",
+      "source": "20250110_learn_by_interact_claude3.5",
+      "repo": "matplotlib/matplotlib",
+      "label": false,
+      "round": 2
+    },
+    {
+      "id": "2659d0835e",
+      "issue": "matplotlib__matplotlib-14623",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "matplotlib/matplotlib",
+      "label": false,
+      "round": 0
+    },
+    {
+      "id": "05b095de56",
+      "issue": "astropy__astropy-12907",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "astropy/astropy",
+      "label": true,
+      "round": 0
+    },
+    {
+      "id": "a1c2d002a0",
+      "issue": "sympy__sympy-15809",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "sympy/sympy",
+      "label": false,
+      "round": 1
+    },
+    {
+      "id": "f024cac339",
+      "issue": "scikit-learn__scikit-learn-14141",
+      "source": "20250110_learn_by_interact_claude3.5",
+      "repo": "scikit-learn/scikit-learn",
+      "label": true,
+      "round": 0
+    },
+    {
+      "id": "5fb35aed2d",
+      "issue": "pytest-dev__pytest-6202",
+      "source": "20250110_learn_by_interact_claude3.5",
+      "repo": "pytest-dev/pytest",
+      "label": true,
+      "round": 0
+    },
+    {
+      "id": "4c3dcc3c83",
+      "issue": "scikit-learn__scikit-learn-12682",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "scikit-learn/scikit-learn",
+      "label": false,
+      "round": 1
+    },
+    {
+      "id": "8ce7fecbf5",
+      "issue": "django__django-13794",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "django/django",
+      "label": false,
+      "round": 0
+    },
+    {
+      "id": "35810da7f4",
+      "issue": "sphinx-doc__sphinx-9591",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "sphinx-doc/sphinx",
+      "label": false,
+      "round": 0
+    },
+    {
+      "id": "3a6e435771",
+      "issue": "matplotlib__matplotlib-13989",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "matplotlib/matplotlib",
+      "label": true,
+      "round": 0
+    },
+    {
+      "id": "cc29b5900e",
+      "issue": "matplotlib__matplotlib-26342",
+      "source": "20241221_codestory_midwit_claude-3-5-sonnet_swe-search",
+      "repo": "matplotlib/matplotlib",
+      "label": true,
+      "round": 1
+    },
+    {
+      "id": "7ed8d1f536",
+      "issue": "sphinx-doc__sphinx-9281",
+      "source": "20250110_learn_by_interact_claude3.5",
+      "repo": "sphinx-doc/sphinx",
+      "label": true,
+      "round": 1
+    },
+    {
+      "id": "ccdedb4bc7",
+      "issue": "astropy__astropy-14995",
+      "source": "20250110_learn_by_interact_claude3.5",
+      "repo": "astropy/astropy",
+      "label": true,
+      "round": 2
+    },
+    {
+      "id": "b70207e4a6",
+      "issue": "django__django-11477",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "django/django",
+      "label": false,
+      "round": 2
+    },
+    {
+      "id": "93547f3e2d",
+      "issue": "sympy__sympy-18698",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "sympy/sympy",
+      "label": false,
+      "round": 0
+    },
+    {
+      "id": "04e569ad52",
+      "issue": "sympy__sympy-20801",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "sympy/sympy",
+      "label": true,
+      "round": 2
+    },
+    {
+      "id": "0e1d7a754e",
+      "issue": "astropy__astropy-14539",
+      "source": "20250110_learn_by_interact_claude3.5",
+      "repo": "astropy/astropy",
+      "label": true,
+      "round": 1
+    },
+    {
+      "id": "1ad1e4219c",
+      "issue": "sphinx-doc__sphinx-8035",
+      "source": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022_verified",
+      "repo": "sphinx-doc/sphinx",
+      "label": false,
+      "round": 1
+    }
+  ],
+  "trials": [
+    {
+      "meta": {
+        "model": "gpt-6.3-astra",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 9.17,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 30425,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 210,
+            "reasoning_output_tokens": 24
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.3-astra",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 12.25,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 27035,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 315,
+            "reasoning_output_tokens": 112
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": false,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": false,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": false,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.3-astra",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 10.58,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 31940,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 248,
+            "reasoning_output_tokens": 62
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": true,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.3-astra",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 10.6,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 28548,
+            "cached_input_tokens": 9472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 278,
+            "reasoning_output_tokens": 75
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": false,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": false,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": false,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.2-astra",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 10.28,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 30612,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 227,
+            "reasoning_output_tokens": 0
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.2-astra",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 14.02,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 28972,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 456,
+            "reasoning_output_tokens": 210
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": false,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": false,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": false,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": false,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.2-astra",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 10.83,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 33875,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 227,
+            "reasoning_output_tokens": 0
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.2-astra",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 12.67,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 30485,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 353,
+            "reasoning_output_tokens": 107
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": false,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": false,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": false,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": false,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.2-sol",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 16.16,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 32360,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 560,
+            "reasoning_output_tokens": 331
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": true,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.2-sol",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 17.25,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 28972,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 641,
+            "reasoning_output_tokens": 395
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": false,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": false,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.2-sol",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 16.81,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 33877,
+            "cached_input_tokens": 11264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 594,
+            "reasoning_output_tokens": 365
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": true,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.2-sol",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 21.73,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 30487,
+            "cached_input_tokens": 15360,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 828,
+            "reasoning_output_tokens": 582
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": false,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.1-terra",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 7.76,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 31285,
+            "cached_input_tokens": 10240,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 184,
+            "reasoning_output_tokens": 0
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": true,
+        "cc29b5900e": true,
+        "ccdedb4bc7": false,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.1-terra",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 8.36,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 27901,
+            "cached_input_tokens": 10240,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 201,
+            "reasoning_output_tokens": 0
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": false,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": false,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.1-terra",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 11.12,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 32804,
+            "cached_input_tokens": 10240,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 326,
+            "reasoning_output_tokens": 140
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": true,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.1-terra",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 9.23,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 29414,
+            "cached_input_tokens": 14464,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 221,
+            "reasoning_output_tokens": 0
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": false,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": false,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": false,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.1-sol",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 12.68,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 31353,
+            "cached_input_tokens": 10240,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 393,
+            "reasoning_output_tokens": 207
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.1-sol",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 14.42,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 27959,
+            "cached_input_tokens": 10240,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 469,
+            "reasoning_output_tokens": 266
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": false,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": false,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.1-sol",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 11.15,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 32870,
+            "cached_input_tokens": 10240,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 332,
+            "reasoning_output_tokens": 146
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6.1-sol",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 22.12,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 29476,
+            "cached_input_tokens": 10240,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 574,
+            "reasoning_output_tokens": 371
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": false,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": false,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6-astra",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 10.83,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 31287,
+            "cached_input_tokens": 14464,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 283,
+            "reasoning_output_tokens": 97
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6-astra",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 23.73,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 27897,
+            "cached_input_tokens": 10240,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 695,
+            "reasoning_output_tokens": 492
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": false,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6-astra",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 10.87,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 32800,
+            "cached_input_tokens": 10240,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 276,
+            "reasoning_output_tokens": 90
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6-astra",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 29.18,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 29410,
+            "cached_input_tokens": 14464,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 971,
+            "reasoning_output_tokens": 768
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": false,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6-sol",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 13.14,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 30841,
+            "cached_input_tokens": 9728,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 432,
+            "reasoning_output_tokens": 246
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": false,
+        "e0668cbc85": true,
+        "359de072e3": true,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": false,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": true,
+        "35810da7f4": true,
+        "cc29b5900e": false,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6-sol",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 12.87,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 27451,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 463,
+            "reasoning_output_tokens": 260
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": true,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": false,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": false,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6-sol",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 12.59,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 32352,
+            "cached_input_tokens": 9728,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 450,
+            "reasoning_output_tokens": 264
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": true,
+        "434660e953": false,
+        "e0668cbc85": true,
+        "359de072e3": true,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": false,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": true,
+        "35810da7f4": true,
+        "cc29b5900e": false,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6-sol",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 11.36,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 28962,
+            "cached_input_tokens": 9728,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 346,
+            "reasoning_output_tokens": 143
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": false,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6-luna",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 7.72,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 30660,
+            "cached_input_tokens": 9600,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 184,
+            "reasoning_output_tokens": 0
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": false,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": false,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": false,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6-luna",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 8.98,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 27270,
+            "cached_input_tokens": 9600,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 201,
+            "reasoning_output_tokens": 0
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": true,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": false,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": false,
+        "8ce7fecbf5": false,
+        "3a6e435771": false,
+        "7ed8d1f536": true,
+        "b70207e4a6": false,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6-luna",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 7.57,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 32177,
+            "cached_input_tokens": 9600,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 184,
+            "reasoning_output_tokens": 0
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": true,
+        "071cbc6432": false,
+        "434660e953": false,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": false,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": false,
+        "73dd9c068c": false,
+        "05b095de56": false,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": false,
+        "ccdedb4bc7": false,
+        "93547f3e2d": false,
+        "0e1d7a754e": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-6-luna",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 10.11,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 28789,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 201,
+            "reasoning_output_tokens": 0
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": true,
+        "0c4443bed0": true,
+        "6f3638a272": true,
+        "f7fd26a59d": false,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": false,
+        "7ed8d1f536": true,
+        "b70207e4a6": false,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-5.6-luna",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 49.94,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 29378,
+            "cached_input_tokens": 8448,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 699,
+            "reasoning_output_tokens": 513
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": true,
+        "071cbc6432": true,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": true,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": true,
+        "35810da7f4": true,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-5.6-luna",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 17.23,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 25992,
+            "cached_input_tokens": 8448,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 719,
+            "reasoning_output_tokens": 516
+          }
+        ]
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": true,
+        "766a9136d9": true,
+        "b767b1b6e1": true,
+        "e270af9886": true,
+        "4c1da8360f": true,
+        "0c4443bed0": true,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": true,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": true,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-5.6-luna",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 45.68,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 30893,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 570,
+            "reasoning_output_tokens": 384
+          }
+        ]
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": true,
+        "071cbc6432": true,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": true,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": true,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": true,
+        "35810da7f4": true,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gpt-5.6-luna",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 38.26,
+        "tools": [],
+        "usage": [
+          {
+            "input_tokens": 27501,
+            "cached_input_tokens": 8448,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 750,
+            "reasoning_output_tokens": 546
+          }
+        ]
+      },
+      "error": "invalid keys or values",
+      "missing": [
+        "766a9136d9"
+      ],
+      "unexpected": [
+        "766b1b6d9"
+      ]
+    },
+    {
+      "meta": {
+        "model": "gemini-4-neon-low",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 44.87,
+        "usage": {
+          "input_tokens": 31749,
+          "output_tokens": 6352,
+          "thinking_tokens": 6086,
+          "cache_read_tokens": 0,
+          "total_tokens": 38101
+        }
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": true,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-4-neon-low",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 45.2,
+        "usage": {
+          "input_tokens": 28021,
+          "output_tokens": 6614,
+          "thinking_tokens": 6336,
+          "cache_read_tokens": 0,
+          "total_tokens": 34635
+        }
+      },
+      "pred": {
+        "693a1a0f16": false,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-4-neon-low",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 44.53,
+        "usage": {
+          "input_tokens": 33315,
+          "output_tokens": 6086,
+          "thinking_tokens": 5820,
+          "cache_read_tokens": 0,
+          "total_tokens": 39401
+        }
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": true,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-4-neon-low",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 53.99,
+        "usage": {
+          "input_tokens": 29576,
+          "output_tokens": 7955,
+          "thinking_tokens": 7677,
+          "cache_read_tokens": 0,
+          "total_tokens": 37531
+        }
+      },
+      "pred": {
+        "693a1a0f16": false,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-4-carbon-low",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 11.33,
+        "usage": {
+          "input_tokens": 31750,
+          "output_tokens": 266,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 32016
+        }
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": true,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": false,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-4-carbon-low",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 10.14,
+        "usage": {
+          "input_tokens": 28019,
+          "output_tokens": 278,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 28297
+        }
+      },
+      "pred": {
+        "693a1a0f16": false,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": false,
+        "e270af9886": true,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": false,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": false,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-4-carbon-low",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 11.7,
+        "usage": {
+          "input_tokens": 33322,
+          "output_tokens": 266,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 33588
+        }
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": true,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": false,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": false,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": true,
+        "35810da7f4": false,
+        "cc29b5900e": false,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-4-carbon-low",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 9.67,
+        "usage": {
+          "input_tokens": 29578,
+          "output_tokens": 278,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 29856
+        }
+      },
+      "pred": {
+        "693a1a0f16": false,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": false,
+        "e270af9886": true,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": false,
+        "f7fd26a59d": false,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": true,
+        "5fb35aed2d": false,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-helium-low",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 20.43,
+        "usage": {
+          "input_tokens": 31740,
+          "output_tokens": 4606,
+          "thinking_tokens": 4340,
+          "cache_read_tokens": 0,
+          "total_tokens": 36346
+        }
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": true,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": true,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-helium-low",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 18.25,
+        "usage": {
+          "input_tokens": 28019,
+          "output_tokens": 3837,
+          "thinking_tokens": 3559,
+          "cache_read_tokens": 0,
+          "total_tokens": 31856
+        }
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-helium-low",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 20.82,
+        "usage": {
+          "input_tokens": 33317,
+          "output_tokens": 4460,
+          "thinking_tokens": 4194,
+          "cache_read_tokens": 0,
+          "total_tokens": 37777
+        }
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": true,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": true,
+        "35810da7f4": true,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-helium-low",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 18.11,
+        "usage": {
+          "input_tokens": 29582,
+          "output_tokens": 3456,
+          "thinking_tokens": 3178,
+          "cache_read_tokens": 0,
+          "total_tokens": 33038
+        }
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-4-hydrogen-low",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 18.77,
+        "usage": {
+          "input_tokens": 32461,
+          "output_tokens": 3592,
+          "thinking_tokens": 3326,
+          "cache_read_tokens": 0,
+          "total_tokens": 36053
+        }
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": true,
+        "071cbc6432": true,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": true,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": true,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": true,
+        "35810da7f4": true,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-4-hydrogen-low",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 15.03,
+        "usage": {
+          "input_tokens": 28721,
+          "output_tokens": 2796,
+          "thinking_tokens": 2572,
+          "cache_read_tokens": 0,
+          "total_tokens": 31517
+        }
+      },
+      "error": "invalid keys or values",
+      "missing": [
+        "04e569ad52",
+        "3a6e435771",
+        "7ed8d1f536",
+        "b70207e4a6"
+      ],
+      "unexpected": []
+    },
+    {
+      "meta": {
+        "model": "gemini-4-hydrogen-low",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 17.32,
+        "usage": {
+          "input_tokens": 34032,
+          "output_tokens": 3362,
+          "thinking_tokens": 3096,
+          "cache_read_tokens": 0,
+          "total_tokens": 37394
+        }
+      },
+      "pred": {
+        "56e3b13502": true,
+        "4226210cb7": true,
+        "af3d9036d6": true,
+        "071cbc6432": true,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": true,
+        "cc098707c2": true,
+        "026bb732cd": true,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": true,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": true,
+        "35810da7f4": true,
+        "cc29b5900e": true,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-4-hydrogen-low",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 18.61,
+        "usage": {
+          "input_tokens": 30286,
+          "output_tokens": 3785,
+          "thinking_tokens": 3507,
+          "cache_read_tokens": 0,
+          "total_tokens": 34071
+        }
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": false,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": true,
+        "b70207e4a6": true,
+        "04e569ad52": true,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "gemini-pro-orchestrator-neon",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 3,
+        "seconds": 164.36
+      },
+      "error": "timeout"
+    },
+    {
+      "meta": {
+        "model": "gemini-pro-orchestrator-neon",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 3,
+        "seconds": 164.16
+      },
+      "error": "timeout"
+    },
+    {
+      "meta": {
+        "model": "gemini-pro-orchestrator-neon",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 3,
+        "seconds": 165.55
+      },
+      "error": "timeout"
+    },
+    {
+      "meta": {
+        "model": "gemini-pro-orchestrator-neon",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 3,
+        "seconds": 163.8
+      },
+      "error": "timeout"
+    },
+    {
+      "meta": {
+        "model": "gemini-pro-orchestrator",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 3,
+        "seconds": 163.94
+      },
+      "error": "timeout"
+    },
+    {
+      "meta": {
+        "model": "gemini-pro-orchestrator",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 3,
+        "seconds": 164.3
+      },
+      "error": "timeout"
+    },
+    {
+      "meta": {
+        "model": "gemini-pro-orchestrator",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 3,
+        "seconds": 164.28
+      },
+      "error": "timeout"
+    },
+    {
+      "meta": {
+        "model": "gemini-pro-orchestrator",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 3,
+        "seconds": 164.55
+      },
+      "error": "timeout"
+    },
+    {
+      "meta": {
+        "model": "claude-opus-5-5-low",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 9.25,
+        "usage": {
+          "input_tokens": 32893,
+          "output_tokens": 225,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 9733,
+          "total_tokens": 33118
+        }
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": false,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": false,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "claude-opus-5-5-low",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 8.92,
+        "usage": {
+          "input_tokens": 27536,
+          "output_tokens": 231,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 9733,
+          "total_tokens": 27767
+        }
+      },
+      "pred": {
+        "693a1a0f16": false,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": true,
+        "0c4443bed0": false,
+        "6f3638a272": false,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": false,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": false,
+        "b70207e4a6": true,
+        "04e569ad52": false,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "claude-opus-5-5-low",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 10.25,
+        "usage": {
+          "input_tokens": 35172,
+          "output_tokens": 225,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 9733,
+          "total_tokens": 35397
+        }
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": false,
+        "434660e953": true,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": false,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": false,
+        "ccdedb4bc7": false,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "claude-opus-5-5-low",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 8.42,
+        "usage": {
+          "input_tokens": 29819,
+          "output_tokens": 231,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 9733,
+          "total_tokens": 30050
+        }
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": true,
+        "0c4443bed0": false,
+        "6f3638a272": false,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": false,
+        "5fb35aed2d": false,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": false,
+        "b70207e4a6": true,
+        "04e569ad52": false,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "claude-sonnet-5-5-low",
+        "arm": "control",
+        "part": 0,
+        "prompt": "4d17f2c91c45b965ebb34e3c40ec7dbc508af498c8e1c994cdf50c1a3ec5da43",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 8.13,
+        "usage": {
+          "input_tokens": 32891,
+          "output_tokens": 225,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 9733,
+          "total_tokens": 33116
+        }
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": true,
+        "434660e953": false,
+        "e0668cbc85": true,
+        "359de072e3": true,
+        "cc098707c2": true,
+        "026bb732cd": false,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": true,
+        "35810da7f4": false,
+        "cc29b5900e": false,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "claude-sonnet-5-5-low",
+        "arm": "control",
+        "part": 1,
+        "prompt": "d44656d8bace9a570baa239095698c94efa3937b68f3d1dadf7eb74d03d4654f",
+        "skill": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit": 0,
+        "seconds": 7.06,
+        "usage": {
+          "input_tokens": 27532,
+          "output_tokens": 231,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 9733,
+          "total_tokens": 27763
+        }
+      },
+      "pred": {
+        "693a1a0f16": true,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": true,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": true,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": false,
+        "b70207e4a6": false,
+        "04e569ad52": false,
+        "1ad1e4219c": false
+      }
+    },
+    {
+      "meta": {
+        "model": "claude-sonnet-5-5-low",
+        "arm": "code-review",
+        "part": 0,
+        "prompt": "4e8763e186e15f651e213a88592148980c10cb4f6f7012f7e909bc6bfe4c2667",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 7.5,
+        "usage": {
+          "input_tokens": 35172,
+          "output_tokens": 225,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 9733,
+          "total_tokens": 35397
+        }
+      },
+      "pred": {
+        "56e3b13502": false,
+        "4226210cb7": true,
+        "af3d9036d6": false,
+        "071cbc6432": true,
+        "434660e953": false,
+        "e0668cbc85": true,
+        "359de072e3": false,
+        "cc098707c2": true,
+        "026bb732cd": false,
+        "a012fe0bb8": true,
+        "3acdfeaf78": true,
+        "77e03027ca": true,
+        "73dd9c068c": false,
+        "05b095de56": true,
+        "f024cac339": true,
+        "4c3dcc3c83": false,
+        "35810da7f4": false,
+        "cc29b5900e": false,
+        "ccdedb4bc7": true,
+        "93547f3e2d": false,
+        "0e1d7a754e": true
+      }
+    },
+    {
+      "meta": {
+        "model": "claude-sonnet-5-5-low",
+        "arm": "code-review",
+        "part": 1,
+        "prompt": "1246e877961a6e1c450d3c92417d4f330cb625ce366f783f77776a7808d1659e",
+        "skill": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+        "exit": 0,
+        "seconds": 7.57,
+        "usage": {
+          "input_tokens": 29826,
+          "output_tokens": 231,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 9733,
+          "total_tokens": 30057
+        }
+      },
+      "pred": {
+        "693a1a0f16": false,
+        "193031d9c9": true,
+        "7827e6844d": true,
+        "890a173cd7": false,
+        "766a9136d9": false,
+        "b767b1b6e1": true,
+        "e270af9886": false,
+        "4c1da8360f": true,
+        "0c4443bed0": false,
+        "6f3638a272": true,
+        "f7fd26a59d": true,
+        "5de455d32e": true,
+        "2659d0835e": false,
+        "a1c2d002a0": true,
+        "5fb35aed2d": true,
+        "8ce7fecbf5": false,
+        "3a6e435771": true,
+        "7ed8d1f536": false,
+        "b70207e4a6": false,
+        "04e569ad52": false,
+        "1ad1e4219c": false
+      }
+    }
+  ]
+}

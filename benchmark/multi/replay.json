@@ -1,0 +1,114 @@
+[
+  {
+    "issue": "pylint-dev__pylint-4970",
+    "commit": "40cc2ffd7887959157aaf469e09585ec2be7f528",
+    "tests": [
+      "tests/checkers/unittest_similar.py::test_set_duplicate_lines_to_zero"
+    ],
+    "published": false,
+    "base": "fail",
+    "fixed": "pass",
+    "candidate": "fail"
+  },
+  {
+    "issue": "mwaskom__seaborn-3187",
+    "commit": "22cdfb0c93f8ec78492d87edb810f10cb7f57a31",
+    "tests": [
+      "tests/_core/test_plot.py::TestLegend::test_legend_has_no_offset",
+      "tests/test_relational.py::TestRelationalPlotter::test_legend_has_no_offset"
+    ],
+    "published": false,
+    "base": "fail",
+    "fixed": "pass",
+    "candidate": "fail"
+  },
+  {
+    "issue": "mwaskom__seaborn-3069",
+    "commit": "54cab15bdacfaa05a88fbc5502a5b322d99f148e",
+    "tests": [
+      "tests/_core/test_plot.py::TestScaling::test_nominal_x_axis_tweaks",
+      "tests/_core/test_plot.py::TestScaling::test_nominal_y_axis_tweaks"
+    ],
+    "published": false,
+    "base": "fail",
+    "fixed": "pass",
+    "candidate": "fail"
+  },
+  {
+    "issue": "sphinx-doc__sphinx-9711",
+    "commit": "81a4fd973d4cfcb25d01a7b0be62cdb28f82406d",
+    "tests": [
+      "tests/test_extension.py::test_needs_extensions"
+    ],
+    "published": true,
+    "base": "fail",
+    "fixed": "pass",
+    "candidate": "pass"
+  },
+  {
+    "issue": "sphinx-doc__sphinx-10435",
+    "commit": "f1061c012e214f16fd8790dec3c283d787e3daa8",
+    "tests": [
+      "tests/test_build_latex.py::test_latex_code_role"
+    ],
+    "published": false,
+    "base": "fail",
+    "fixed": "pass",
+    "candidate": "fail"
+  },
+  {
+    "issue": "sphinx-doc__sphinx-9698",
+    "commit": "f050a7775dfc9000f55d023d36d925a8d02ccfa8",
+    "tests": [
+      "tests/test_domain_py.py::test_pymethod_options"
+    ],
+    "published": true,
+    "base": "fail",
+    "fixed": "pass",
+    "candidate": "pass"
+  },
+  {
+    "issue": "pylint-dev__pylint-6386",
+    "commit": "754b487f4d892e3d4872b6fc7468a71db4e31c13",
+    "tests": [
+      "tests/config/test_config.py::test_short_verbose"
+    ],
+    "published": false,
+    "base": "fail",
+    "fixed": "pass",
+    "candidate": "fail"
+  },
+  {
+    "issue": "sphinx-doc__sphinx-9591",
+    "commit": "9ed054279aeffd5b1d0642e2d24a8800389de29f",
+    "tests": [
+      "tests/test_domain_py.py::test_pyproperty"
+    ],
+    "published": false,
+    "base": "fail",
+    "fixed": "pass",
+    "candidate": "fail"
+  },
+  {
+    "issue": "sphinx-doc__sphinx-9281",
+    "commit": "8ec06e9a1bd862cd713b9db748e039ccc7b3e15b",
+    "tests": [
+      "tests/test_util_inspect.py::test_object_description_enum"
+    ],
+    "published": true,
+    "base": "fail",
+    "fixed": "pass",
+    "candidate": "pass"
+  },
+  {
+    "issue": "sphinx-doc__sphinx-8035",
+    "commit": "5e6da19f0e44a0ae83944fb6ce18f18f781e1a6e",
+    "tests": [
+      "tests/test_ext_autodoc_private_members.py::test_private_members"
+    ],
+    "published": false,
+    "base": "fail",
+    "fixed": "pass",
+    "candidate": "pass"
+  }
+]
